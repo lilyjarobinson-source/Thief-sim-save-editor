@@ -1,0 +1,221 @@
+Story 0 - autodone:true:false
+Story 1 - pickup crowbar:true:true
+Story 2 - equip crowbar:true:true
+Story 2b quickslot crowbar:true:false
+Story 3 - destroy fence:true:false
+Story 4 - crouch:true:false
+Story 5 - avoid light:true:false
+Story 6 - pickup flashlight:true:true
+Story 7 - break window:true:false
+Story 7b - toggle flash:true:false
+Story 8 - steal stuff:true:true
+Story 9 - go to the car:true:true
+Story 10 - go inside the car:true:false
+Story 11 - start the engine:true:false
+Story 12 - drive home:true:false
+Story 13 - go forward:true:false
+Story 13a - HOME sleep:true:true
+Story 14 - HOME check computer:true:true
+Story 16 - HOME check computer 3 tools:true:true
+Story 16a - HOME check computer 3 stealyourforums buy hints:true:true
+Story 17 - HOME check computer 3 stealyourforums:true:true
+Story 18 - HOME check computer 3 hints 2:true:true
+Story 20 - HOME rob 109:true:true
+Story 20a - sell old tv at auction:true:true
+Story 20b - sell old tv at auction 1:true:true
+Story 20c - check RAT:true:true
+Story 20d - accept a job:true:true
+Story 20e - finish a job:true:true
+Story 20f - learn lockpicking lvl 1:true:false
+Story 20g - buy self made lockpick:true:false
+Story 20h - open training lock lvl 1:true:true
+Story 21 - spy on the tenants:true:true
+Story 21a - steal box 111:true:true
+Story 21b - send box 111:true:false
+Story 22 - break a window:true:true
+Story 23 - learn lockpicking lvl 2:true:false
+Story 23a - open standard training lock:true:false
+Story 24 - break a toilet:true:true
+Story 25 - learn agility lvl 2:true:true
+Story 26 - break a car window:true:true
+Story 27 - learn lockpicking lvl 3:true:true
+Story 28 - break a tv:true:true
+Story 29 - learn Apprisal lvl 2:true:true
+Story 30 - steal jewelry:true:true
+Story 31 - disassemble jewelry:true:true
+Story 32 - learn lockpicking lvl 4:true:true
+Story 32a -open safe at home:true:false
+Story 33 - steal documents from safe:true:true
+Story 33b - mark the camera:true:false
+Story 34 - steal electronics:true:true
+Story 35 - learn electronics:true:false
+Story 36 - hack electronics:true:true
+Story 36a - send electronics:true:true
+Story 37 - learn car theft:true:true
+Story 38 - steal old pickup:true:true
+Story 41 - pick up a package from mailbox:true:true
+Story 42 - deliver the package to 204:true:true
+Story 43 - learn electronics 2:true:true
+Story 43a - disable test alarm:true:false
+Story 44 - Buy a micro camera:true:true
+Story 45 - micro camera plant  in 206:true:true
+Story 45a - sleep:true:false
+Story 45b - micro camera take 206:true:true
+Story 45c - send micro camera:true:false
+Story 46 - learn car steal 2:true:false
+Story 47 - steal new pickup:true:false
+Story 48 - learn climb:true:false
+Story 49 - learn car steal 3:true:false
+Story 50 - buy car stealer:true:false
+Story 51 - clone vulcan key 205:true:true
+Story 51a - steal vulcan from rich 2 205:true:false
+Story 51aa - go to the computer:true:false
+Story 51aaa - accept contract:true:false
+Story 51b - steal replica:true:false
+Story 51c - send replica:true:false
+Story 52 - learn electronic 3:true:true
+Story 58b - buy hacker laptop:true:false
+Story 55 - swap rich 1 painting:true:true
+Story 56 - steal painting:true:false
+Story 56a - send painting via BlackBay 1:true:true
+Story 56b new - buy a house:true:false
+Story 57 - pick up the papers:false:true
+Story 58 new - cutscen ending:false:false
+Story 58b - buy hacker laptop:true:false
+Story 58c - go to a marked location in industrial zone:true:false
+Story 59 new - drive and mark building:true:false
+Story 60 new - hack the 303 gate:true:false
+Story 61 - steal hard drive:true:false
+Story 62 hack hard drive:true:false
+Story 63 put hard drive to evidence box:true:false
+Story 64 check the pin board:true:false
+Story 65 steal account details from warehoues safe:true:false
+Story 66 put account details to the evidence box:true:false
+Story 67 steal key card from motorshop:true:false
+Story 68 learn electronics lvl 4:true:false
+Story 69 new - hack the 303 server on the top floor:true:false
+Story 70 put the pendrive with data to the evidence box:true:false
+Story 71 check the pin board:true:false
+Story 72 steal explosives from the motorshop:true:false
+Story 73 put the bomb in the garage workbench:true:false
+Story 74 check the pin board:true:false
+Story 75 steal the explosive charge detonator:true:false
+Story 76 assemble the explosive charge at the garage workbench:true:false
+Story 77 learn electronics 5:true:false
+Story 78 buy advanced hacking laptop:true:false
+Story 79 plant the evidence:true:false
+Story 80 plant the charge:true:false
+Story 81 go to the detonation spot:true:false
+Story 999 - Freeplay:false:false
+Farm story 1 drive to location:true:false
+Farm story 2 steal farm 401 4 custom pesticides:true:false
+Farm story 2b sell farm 401 4 custom pesticides:true:false
+Farm story 3 steal farm 401 2 generator:true:false
+Farm story 3b sell farm 401 2 generator:true:false
+Farm story 5 steal farm 402 2 boxes invoices:true:false
+Farm story 5b sell farm 402 2 boxes invoices:true:false
+Farm story 6 steal farm 403 4 special seeds:true:false
+Farm story 6b sell farm 403 4 special seeds:true:false
+Farm story 7 steal farm 403 2 custom fertilizer:true:false
+Farm story 7b sell farm 403 2 custom fertilizer:true:false
+Farm story 8 get reputation:true:false
+Farm story 9 buy round lockpick:true:false
+Farm story 10 test round lockpick:true:false
+Farm story 11 steal 401 yellow tractor:true:false
+Farm story 12 steal 402 red tractor:true:false
+Farm story 13 steal 403 black tractor:true:false
+Farm story 14 done:false:false
+StolenGamez contract story 1 killer block:true:false
+StolenGamez contract story 1b killer block:true:false
+StolenGamez contract story 2 fat max:true:false
+StolenGamez contract story 2b fat max:true:false
+StolenGamez contract story 3 Toiletnator:true:false
+StolenGamez contract story 3b Toiletnator:true:false
+StolenGamez contract story 4 Space Force:true:false
+StolenGamez contract story 4b Space Force:true:false
+StolenGamez contract story 5 Grasshopper:true:false
+StolenGamez contract story 5b Grasshopper:true:false
+StolenGamez contract story 6 done:false:false
+Luxury DLC story 1 to parking:true:false
+Luxury DLC story 2 steal Surpluss Skateboard 701:true:false
+Luxury DLC story 3 sell Surpluss Skateboard 701:true:false
+Luxury DLC story 4 steal Surpluss Suitcase 701:true:false
+Luxury DLC story 5 sell Surpluss Suitcase 701:true:false
+Luxury DLC story 6 earn rep:true:false
+Luxury DLC story 6a buy window remote:true:false
+Luxury DLC story 6b test window remote:true:false
+Luxury DLC story 7 steal Bronze dagger 703:true:false
+Luxury DLC story 8 sell Bronze dagger 703:true:false
+Luxury DLC story 9 steal Brass Shield 703:true:false
+Luxury DLC story 10 sell Brass Shield 703:true:false
+Luxury DLC story 11 earn rep:true:false
+Luxury DLC story 11a buy decrypt dev:true:false
+Luxury DLC story 11b test decrypt:true:false
+Luxury DLC story 12 steal Roman lamp 704:true:false
+Luxury DLC story 13 sell Roman lamp 704:true:false
+Luxury DLC story 14 steal Warrior statue 704:true:false
+Luxury DLC story 15 sell Warrior statue 704:true:false
+Luxury DLC story 15b steal car key:true:false
+Luxury DLC story 16 steal car:true:false
+Luxury DLC story 17 earn rep:true:false
+Luxury DLC story 17a buy keycard dublicator:true:false
+Luxury DLC story 17b test keycard dublicator:true:false
+Luxury DLC story 18 copy garage card from 701:true:false
+Luxury DLC story 18b steal car gold key 701:true:false
+Luxury DLC story 19 steal car gold from 701:true:false
+Luxury DLC story 19b steal luxardo key 702_:true:false
+Luxury DLC story 19c steal luxardo from 702_:true:false
+Luxury DLC story 20 steal Sekhmet statue 702:true:false
+Luxury DLC story 21 sell Sekhmet statue 702:true:false
+Luxury DLC story 22 steal Egyptian box 702:true:false
+Luxury DLC story 23 sell Egyptian box 702:true:false
+Luxury DLC story 24 done:false:false
+Trains story 1 drive to location:true:false
+Trains story 2 steal train minitures:true:false
+Trains story 3 sell train minitures:true:false
+Trains story 4 steal train schematics:true:false
+Trains story 5 sell train schematics:true:false
+Trains story 6 get reputation:true:false
+Trains story 7 buy bolt cutters:true:false
+Trains story 8 test bolt cutters:true:false
+Trains story 8a open train gate:true:false
+Trains story 9 steal blue train:true:false
+Trains story 9a open train gate:true:false
+Trains story 10 steal green train:true:false
+Trains story 11 done:false:false
+Shopping DLC story 1 to parking 800:true:false
+Shopping DLC story 2 steal usb flash:true:false
+Shopping DLC story 3 sell usb flash:true:false
+Shopping DLC story 4 steal gift cards:true:false
+Shopping DLC story 5 sell gift cards:true:false
+Shopping DLC story 6 steal binder 805:true:false
+Shopping DLC story 7 sell binder 805:true:false
+Shopping DLC story 8 805 steal cash register:true:false
+Shopping DLC story 8b 805 sell cash register:true:false
+Shopping DLC story 9 earn rep:true:false
+Shopping DLC story 10 buy saw:true:false
+Shopping DLC story 11 test saw:true:false
+Shopping DLC story 12 804 steal key card:true:false
+Shopping DLC story 13 804 steal portable safe:true:false
+Shopping DLC story 14 804 sell portable safe:true:false
+Shopping DLC story 14a 804 steal van key:true:false
+Shopping DLC story 14b 804 steal transport van:true:false
+Shopping DLC story 15 earn rep:true:false
+Shopping DLC story 16 buy grappling hook:true:false
+Shopping DLC story 17 test grappling hook:true:false
+Shopping DLC story 18 803 steal cash register boxes:true:false
+Shopping DLC story 19 803 sell cash register boxes:true:false
+Shopping DLC story 19a 801 steal key:true:false
+Shopping DLC story 20 801 steal goocci box:true:false
+Shopping DLC story 21 801 sell goocci box:true:false
+Shopping DLC story 22 802 steal signed football:true:false
+Shopping DLC story 23 802 sell signed football:true:false
+Shopping DLC story 24 earn rep:true:false
+Shopping DLC story 25 buy camera jammer:true:false
+Shopping DLC story 26 test camera jammer:true:false
+Shopping DLC story 27 806 steal keycard:true:false
+Shopping DLC story 28 806 steal box of u phones:true:false
+Shopping DLC story 29 806 sell box of u phones:true:false
+Shopping DLC story 30 806 steal truck key:true:false
+Shopping DLC story 31 806 steal truck:true:false
+Shopping DLC story 32 done:false:false

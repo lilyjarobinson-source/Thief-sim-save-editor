@@ -1,0 +1,5 @@
+/*.ini
+/.idea/
+/__pycache__/
+/editor_data/loadedProfile.txt
+/editor_data/savePath.txt
