@@ -11,16 +11,15 @@ class itemsFileMenu(menu):
         self.itemIndex = -1
 
     def assignIconFunctions(self):
-        self.icons["loadFileButton"].bindFunction(self.reload)
-        self.icons["saveFileButton"].bindFunction(self.saveFile)
-        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu(2))
+        self.icons["loadButton"].bindFunction(self.reload)
+        self.icons["saveButton"].bindFunction(self.saveFile)
         self.icons["itemList"].bindFunctionToChange(self.loadItem)
         self.icons["filterResetButton"].bindFunction(self.resetFilters)
         self.icons["filterApplyButton"].bindFunction(self.getFilters)
         self.icons["filtersDisplayListbox"].bindFunctionToChange(self.removeFilter)
-        self.icons["mapButton"].bindFunction(lambda : self.main.loadMenuWithItem(11, True, False, self.returnSelectedItemId()))
-        self.icons["masterListButton"].bindFunction(lambda : self.main.loadMenuWithItem(7, True, False, self.returnSelectedItemId()))
-        self.icons["stolenItemsButton"].bindFunction(lambda : self.main.loadMenuWithItem(15, True, False, self.returnSelectedItemId()))
+        self.icons["mapButton"].bindFunction(lambda : self.main.loadMenuWithItem("locationViewMenu", False, self.returnSelectedItemId()))
+        self.icons["masterListButton"].bindFunction(lambda : self.main.loadMenuWithItem("masterListMenu", False, self.returnSelectedItemId()))
+        self.icons["stolenItemsButton"].bindFunction(lambda : self.main.loadMenuWithItem("savedStolenItemsMenu", False, self.returnSelectedItemId()))
         self.icons["setAllButton"].bindFunction(self.setAllTo)
         self.icons["spoofButton"].bindFunction(self.spoofItems)
         self.icons["spoofSetPlaceholderButton"].bindFunction(self.setSpoofPlaceholder)
@@ -29,7 +28,6 @@ class itemsFileMenu(menu):
         self.icons["copyPositionButton"].bindFunction(self.main.copyItemPosition)
         self.icons["pastePositionButton"].bindFunction(self.main.pasteItemPosition)
         self.icons["exportDisplayedItemsAsSaveButton"].bindFunction(self.exportDisplayAsSave)
-        self.icons["previousMenuButton"].bindFunction(lambda : self.main.changeMenu(self.returnPreviousIndex()))
         self.icons["itemAssetNameEntry"].bindFunctionToKeypress(self.saveItem)
         self.icons["position xEntry"].bindFunctionToKeypress(self.saveItem)
         self.icons["position yEntry"].bindFunctionToKeypress(self.saveItem)
@@ -44,67 +42,23 @@ class itemsFileMenu(menu):
         self.icons["storagedInEntry"].bindFunctionToKeypress(self.saveItem)
         
         self.icons["filterEntryBox"].bindFunctionToKeypress(self.getFilters)
-        self.icons["filterTypeOptionMenu"].bindFunctionToKeypress(self.getFilters)
+        self.icons["filterTypeOptionMenu"].bindFunctionToChange(self.getFilters)
 
-        self.icons["sortTermOptionBox"].bindFunctionToKeypress(self.sortItems)
-        self.icons["sortTypeOptionBox"].bindFunctionToKeypress(self.sortItems)
+        self.icons["sortTermOptionBox"].bindFunctionToChange(self.sortItems)
+        self.icons["sortTypeOptionBox"].bindFunctionToChange(self.sortItems)
 
     def initialise(self, kwargs):
         self.icons["fileEntry"].set("items")
         self.reload()
         self.getFilters()
         
-        if "inbound" in kwargs:
+        if "itemId" in kwargs:
             if kwargs["itemId"] != "":
                 self.loadItem(kwargs["itemId"])
-
-            if kwargs["inbound"]:
-                self.icons["previousMenuButton"].raiseObj()
-                self.icons["loadFileButton"].place([304, 1], [75, 19])
-                self.icons["saveFileButton"].place([380, 1], [75, 19])
-                self.previousIndex = previousIndex
-            else:
-                self.icons["saveFileButton"].raiseObj()
-                self.icons["loadFileButton"].place([304, 1], [100, 19])
-                self.icons["saveFileButton"].place([405, 1], [100, 19])
-        else:
-            self.icons["saveFileButton"].raiseObj()
-            self.icons["loadFileButton"].place([304, 1], [100, 19])
-            self.icons["saveFileButton"].place([405, 1], [100, 19])
-        
     
     def reload(self):
-        targetFile = self.icons["fileEntry"].get()
-        self.location = self.path + "/" + targetFile
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
-
-        self.preData = contents[0:3] 
-        contents = contents[3:].split("[")
-        contents[1] = contents[1].split("]")[0]
-        items = contents[1].split("itemAssetName")
-        self.savedItems = []
-        for i in items[1:]:
-            item = i.split(",")
-            itemToSave = {"itemAssetName":"","id":"","position":{"x":0.0,"y":0.0,"z":0.0},"rotation":{"x":0.0,"y":0.0,"z":0.0},"parentName":"","stealableCarName":"","isPicked":"","durability":0.0,"storagedIn":""}
-            for x in range(len(item)):
-                item[x] = item[x].split('"')
-            itemToSave["itemAssetName"] = item[0][2]
-            itemToSave["id"] = item[1][3]
-            itemToSave["position"]["x"] = item[2][4][1:]
-            itemToSave["position"]["y"] = item[3][2][1:]
-            itemToSave["position"]["z"] = item[4][2][1:-1]
-            itemToSave["rotation"]["x"] = item[5][4][1:]
-            itemToSave["rotation"]["y"] = item[6][2][1:]
-            itemToSave["rotation"]["z"] = item[7][2][1:-1]
-            itemToSave["parentName"] = item[8][3]
-            itemToSave["stealableCarName"] = item[9][3]
-            itemToSave["isPicked"] = item[10][2][1:]
-            itemToSave["durability"] = item[11][2][1:]
-            itemToSave["storagedIn"] = item[12][3]
-            self.savedItems.append(itemToSave)
-        self.applyFilters()
+        self.savedItems = self.main.itemsDataManager.loadItems(self.icons["fileEntry"].get())
+        self.sortItems()
     
     def loadItem(self, givenId=""):
         if givenId == "":
@@ -150,7 +104,7 @@ class itemsFileMenu(menu):
                 self.savedItems[x]["storagedIn"] = self.icons["storagedInEntry"].get()
                 break
         
-        self.applyFilters()
+        self.sortItems()
 
     def saveFile(self):
         for i in self.displayItems:
@@ -158,27 +112,9 @@ class itemsFileMenu(menu):
                 if i["id"] == self.savedItems[x]["id"]:
                     self.savedItems[x] = i
                     break
-        contents = self.preData + '{"savedItems":['
-        for i in self.savedItems:
-            contents += '{"itemAssetName":"'
-            contents += i["itemAssetName"] + '","id":"'
-            contents += i["id"] + '","position":{"x":'
-            contents += i["position"]["x"] + ',"y":'
-            contents += i["position"]["y"] + ',"z":'
-            contents += i["position"]["z"] + '},"rotation":{"x":'
-            contents += i["rotation"]["x"] + ',"y":'
-            contents += i["rotation"]["y"] + ',"z":'
-            contents += i["rotation"]["z"] + '},"parentName":"'
-            contents += i["parentName"] + '","stealableCarName":"'
-            contents += i["stealableCarName"] + '","isPicked":'
-            contents += i["isPicked"] + ',"durability":'
-            contents += i["durability"] + ',"storagedIn":"'
-            contents += i["storagedIn"] + '"},'
-        contents += '],"savedStolenItems":[]}'
-        file = open(self.location, "w")
-        file.write(contents)
-        file.close()
-        self.hashFunction()
+        
+        self.main.itemsDataManager.saveItems(self.savedItems, self.icons["fileEntry"].get())
+
 
     def getFilters(self):
         filterTerm = self.icons["filterOptionMenu"].get()
@@ -199,7 +135,7 @@ class itemsFileMenu(menu):
                 else:
                     filterLabelContent = filtersKeys[i] + " " + self.filters[filtersKeys[i]][1] + " " + self.filters[filtersKeys[i]][0] + "\n"
                 self.icons["filtersDisplayListbox"].append(filterLabelContent)
-        self.applyFilters()
+        self.sortItems()
 
     def applyFilters(self):
         filtersKeys = list(self.filters.keys())
@@ -233,8 +169,6 @@ class itemsFileMenu(menu):
                         criteria += 1
             if criteria == len(self.filters):
                 self.displayItems.append(i)
-
-        self.refreshList()
         
         self.icons["itemCountLabel"].set(len(self.displayItems))
     
@@ -243,7 +177,7 @@ class itemsFileMenu(menu):
 
         self.filters = {}
 
-        self.applyFilters()
+        self.sortItems()
 
     def removeFilter(self):
         filterIndex = self.icons["filtersDisplayListbox"].getIndex()
@@ -251,7 +185,7 @@ class itemsFileMenu(menu):
             filterToRemove = self.icons["filtersDisplayListbox"].getItemFromIndex(filterIndex[0]).split(" ")[0]
             self.filters.pop(filterToRemove)
             self.icons["filtersDisplayListbox"].delete(filterIndex[0])
-        self.applyFilters()
+        self.sortItems()
 
     def setSpoofPlaceholder(self):
         index = self.icons["itemList"].getIndex()
@@ -291,7 +225,7 @@ class itemsFileMenu(menu):
 
     def setAllTo(self):
         dataPoint = self.icons["setAllOptionMenu"].get()
-        if dataPoint == "":
+        if dasortItemstaPoint == "":
             return None
         data = self.icons["setAllEntry"].get()
         
@@ -312,7 +246,7 @@ class itemsFileMenu(menu):
                     break
 
         
-        self.applyFilters()
+        self.sortItems()
 
     def copyPosition(self):
         position = []
@@ -336,7 +270,6 @@ class itemsFileMenu(menu):
             for file in files:
                 existingFiles.append(file)
 
-
         fileName = ""
         keys = list(self.filters.keys())
         if "id" in keys:
@@ -351,31 +284,13 @@ class itemsFileMenu(menu):
         if "parentName" in keys:
             fileName += " from " + self.filters["parentName"][0]
         
-            
-        contents = self.preData + '{"savedItems":['
-        for i in self.displayItems:
-            contents += '{"itemAssetName":"'
-            contents += i["itemAssetName"] + '","id":"'
-            contents += i["id"] + '","position":{"x":'
-            contents += i["position"]["x"] + ',"y":'
-            contents += i["position"]["y"] + ',"z":'
-            contents += i["position"]["z"] + '},"rotation":{"x":'
-            contents += i["rotation"]["x"] + ',"y":'
-            contents += i["rotation"]["y"] + ',"z":'
-            contents += i["rotation"]["z"] + '},"parentName":"'
-            contents += i["parentName"] + '","stealableCarName":"'
-            contents += i["stealableCarName"] + '","isPicked":'
-            contents += i["isPicked"] + ',"durability":'
-            contents += i["durability"] + ',"storagedIn":"'
-            contents += i["storagedIn"] + '"},'
-        contents += '],"savedStolenItems":[]}'
         file = open("editor_data/out/" + fileName, "w")
-        file.write(contents)
+        file.write(self.main.itemsDataManager.formatData(self.displayItems))
         file.close()
 
     def copyId(self):
         subprocess.run("clip", text=True, input=self.icons["idDisplayLabel"].get())
-
+        
     def sortItems(self):
         key = self.icons["sortTermOptionBox"].get()
         ascending = self.icons["sortTypeOptionBox"].get()
@@ -383,9 +298,8 @@ class itemsFileMenu(menu):
             ascending = True
         else:
             ascending = False
-        if key == "Unsorted":
-            self.applyFilters()
-        else:
+        self.applyFilters()
+        if key != "Unsorted":
             if key.split(" ")[0].endswith("tion"):
                 if key[0] == "p":
                     key1 = "position"
@@ -395,10 +309,8 @@ class itemsFileMenu(menu):
             else:
                 key1 = key
                 key2 = None
-            self.applyFilters()
             self.displayItems = self.sortFunction(self.displayItems, key1, key2, ascending)
-            
-            self.refreshList()
+        self.refreshList()
 
     def refreshList(self):
         self.icons["itemList"].clear()

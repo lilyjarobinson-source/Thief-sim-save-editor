@@ -1,37 +1,42 @@
 from ThiefMenu import menu
 class stealableVehicalMenu(menu):
+    def __init__(self):
+        super().__init__()
+        self.vehicalOnLifter = None
+        self.vehicals = []
+        self.parts = []
+        self.loadedVehical = None
+    
+    def assignIconFunctions(self):
+        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu("mainMenu"))
+        self.icons["vehicalsListBox"].bindFunctionToChange(self.loadVehcial)
+
     def initialise(self, kwargs):
-        pass
+        self.reload()
     
     def reload(self):
         self.loadFile()
+        self.populateVehicalsList()
     
     def getReloadFunction(self):
         return self.reload
+
+    def populateVehicalsList(self):
+        self.icons["vehicalsListBox"].clear()
+        for i in self.vehicals:
+            self.icons["vehicalsListBox"].append(i["id"])
     
-    def loadFile(self, root):
-        self.location = self.path + "\\playerdata"
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
+    def loadFile(self):
+        self.vehicalOnLifter = self.main.playerDataManager.loadData("currentStolenCarId")
+        self.vehicals = self.main.playerDataManager.loadData("savedStealableCar")
+        self.parts = self.main.playerDataManager.loadData("savedCarParts")
 
-        self.preData = contents[0:3]
-
-        savedPlayerCars = contents.split("savedVehicles")[1].split("savedVehicleSkins")[0].split("}")
-        savedVanSkins = contents.split("savedVehicleSkins")[1].split("savedHouses")[0].split("}")
+    def loadVehcial(self):
+        index = self.icons["vehicalsListBox"].getIndex()
+        if len(index) == 0:
+            return None
+        self.loadedVehical = self.vehicals[index[0]]
+        self.icons["vehicalNameLabel"].set(self.loadedVehical["id"])
+        self.icons["wasStolenOptionBox"].setSelectedOption(self.loadedVehical["wasStolen"])
+        self.icons["timeStolenEntry"].set(self.loadedVehical["timeStolen"])
         
-        self.savedPlayerCars = []
-        for i in savedPlayerCars:
-            item = {"id" : "", "isBought" : "", "currentSkinName" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][2:]
-            item["isBought"] = i.split("isBought")[1].split(",")[0][2:]
-            item["currentSkinName"] = i.split("currentSkinName")[1].split(",")[0][3:-1]
-            self.savedPlayerCars.append(item)
-            
-        self.savedVanSkins = []
-        for i in savedVanSkins:
-            item = {"nameId" : "", "isBought" : ""}
-            item["nameId"] = i.split("nameId")[1].split(",")[0][3:-1]
-            item["isBought"] = i.split("isBought")[1].split(",")[0][2:]
-            self.savedVanSkins.append(item)
-    

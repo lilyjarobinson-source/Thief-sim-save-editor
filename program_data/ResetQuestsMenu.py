@@ -33,11 +33,11 @@ class resetQuestsMenu(menu):
         self.loadedQuest = None
     
     def assignIconFunctions(self):
-        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu(2))
-        self.icons["previousMenuButton"].bindFunction(lambda : self.main.loadMenuWithItem(masterListMenu.returnPreviousIndex(), False, True, masterListMenu.returnSelectedItemId()))
+        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu("mainMenu"))
+        #self.icons["previousMenuButton"].bindFunction(lambda : self.main.loadMenuWithItem(masterListMenu.returnPreviousIndex(), False, True, masterListMenu.returnSelectedItemId()))
         
-        self.icons["loadFileButton"].bindFunction(self.reload)
-        self.icons["saveFileButton"].bindFunction(self.saveFile)
+        self.icons["loadButton"].bindFunction(self.reload)
+        self.icons["saveButton"].bindFunction(self.saveFile)
         
         self.icons["questList"].bindFunctionToChange(self.loadquest)
         
@@ -45,7 +45,7 @@ class resetQuestsMenu(menu):
         self.icons["filterApplyButton"].bindFunction(self.getFilters)
         self.icons["filtersDisplayListbox"].bindFunctionToChange(self.removeFilter)
         self.icons["filterEntryBox"].bindFunctionToKeypress(self.getFilters)
-        self.icons["filterTypeOptionMenu"].bindFunctionToKeypress(self.getFilters)
+        self.icons["filterTypeOptionMenu"].bindFunctionToChange(self.getFilters)
 
         self.icons["resetToUnknownButton"].bindFunction(self.resetQuestToUnknown)
         self.icons["resetProgressButton"].bindFunction(self.resetQuestProgress)
@@ -65,40 +65,11 @@ class resetQuestsMenu(menu):
         self.loadDefaultFile()
 
     def loadItemsFile(self):
-        self.location = self.path + "/items"
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
+        self.savedItems = self.main.itemsDataManager.loadItems()
 
-        self.preData = contents[0:3] 
-        contents = contents[3:].split("[")
-        contents[1] = contents[1].split("]")[0]
-        items = contents[1].split("itemAssetName")
-        self.savedItems = []
-        for i in items[1:]:
-            item = i.split(",")
-            itemToSave = {"itemAssetName":"","id":"","position":{"x":0.0,"y":0.0,"z":0.0},"rotation":{"x":0.0,"y":0.0,"z":0.0},"parentName":"","stealableCarName":"","isPicked":"","durability":0.0,"storagedIn":""}
-            for x in range(len(item)):
-                item[x] = item[x].split('"')
-            itemToSave["itemAssetName"] = item[0][2]
-            itemToSave["id"] = item[1][3]
-            itemToSave["position"]["x"] = item[2][4][1:]
-            itemToSave["position"]["y"] = item[3][2][1:]
-            itemToSave["position"]["z"] = item[4][2][1:-1]
-            itemToSave["rotation"]["x"] = item[5][4][1:]
-            itemToSave["rotation"]["y"] = item[6][2][1:]
-            itemToSave["rotation"]["z"] = item[7][2][1:-1]
-            itemToSave["parentName"] = item[8][3]
-            itemToSave["stealableCarName"] = item[9][3]
-            itemToSave["isPicked"] = item[10][2][1:]
-            itemToSave["durability"] = item[11][2][1:]
-            itemToSave["storagedIn"] = item[12][3]
-            self.savedItems.append(itemToSave)
-
-    def save(self):
+    def saveFile(self):
         self.saveItemsFile()
         self.saveQuests()
-        self.hashFunction()
             
     def saveItemsFile(self):
         for i in self.displayItems:
@@ -106,56 +77,13 @@ class resetQuestsMenu(menu):
                 if i["id"] == self.savedItems[x]["id"]:
                     self.savedItems[x] = i
                     break
-        contents = self.preData + '{"savedItems":['
-        for i in self.savedItems:
-            contents += '{"itemAssetName":"'
-            contents += i["itemAssetName"] + '","id":"'
-            contents += i["id"] + '","position":{"x":'
-            contents += i["position"]["x"] + ',"y":'
-            contents += i["position"]["y"] + ',"z":'
-            contents += i["position"]["z"] + '},"rotation":{"x":'
-            contents += i["rotation"]["x"] + ',"y":'
-            contents += i["rotation"]["y"] + ',"z":'
-            contents += i["rotation"]["z"] + '},"parentName":"'
-            contents += i["parentName"] + '","stealableCarName":"'
-            contents += i["stealableCarName"] + '","isPicked":'
-            contents += i["isPicked"] + ',"durability":'
-            contents += i["durability"] + ',"storagedIn":"'
-            contents += i["storagedIn"] + '"},'
-        contents += '],"savedStolenItems":[]}'
-        file = open(f"{self.path}/items", "w")
-        file.write(contents)
-        file.close()
+        self.main.itemsDataManager.saveItems(self.savedItems)
 
     def loadDefaultFile(self):
         file = open("editor_data/masterList.txt", "r")
         contents = file.read()
         file.close()
-
-        self.preData = contents[0:3] 
-        contents = contents[3:].split("[")
-        contents[1] = contents[1].split("]")[0]
-        items = contents[1].split("itemAssetName")
-        self.defaultSavedItems = []
-        for i in items[1:]:
-            item = i.split(",")
-            itemToSave = {"itemAssetName":"","id":"","position":{"x":0.0,"y":0.0,"z":0.0},"rotation":{"x":0.0,"y":0.0,"z":0.0},"parentName":"","stealableCarName":"","isPicked":"","durability":0.0,"storagedIn":""}
-            for x in range(len(item)):
-                item[x] = item[x].split('"')
-            itemToSave["itemAssetName"] = item[0][2]
-            itemToSave["id"] = item[1][3]
-            itemToSave["position"]["x"] = item[2][4][1:]
-            itemToSave["position"]["y"] = item[3][2][1:]
-            itemToSave["position"]["z"] = item[4][2][1:-1]
-            itemToSave["rotation"]["x"] = item[5][4][1:]
-            itemToSave["rotation"]["y"] = item[6][2][1:]
-            itemToSave["rotation"]["z"] = item[7][2][1:-1]
-            itemToSave["parentName"] = item[8][3]
-            itemToSave["stealableCarName"] = item[9][3]
-            itemToSave["isPicked"] = item[10][2][1:]
-            itemToSave["durability"] = item[11][2][1:]
-            itemToSave["storagedIn"] = item[12][3]
-            self.defaultSavedItems.append(itemToSave)
+        self.defaultSavedItems = self.main.itemsDataManager.parseItems(self.main.readEditorFile("masterList"))
 
 
     def loadItem(self):
@@ -246,8 +174,7 @@ class resetQuestsMenu(menu):
         self.applyFilters()
 
     def initialiseQuests(self):
-        self.location = "default saves/playerdata full story"
-        file = open(self.location, "r")
+        file = open("default saves/playerdata full story", "r")
         contents = file.read()
         file.close()
 
@@ -265,20 +192,12 @@ class resetQuestsMenu(menu):
             self.hints.append(quest(Id, isKnown, isDone, wasSeen))
 
     def createQuestData(self):
-        file = open(self.path + "/playerdata", "r")
-        contents = file.read()
-        file.close()
 
-        contents = contents.split("savedHouseHints")[1].split("savedStealableCar")[0].split("}")
-        contents.pop(-1)
+        contents = self.main.playerDataManager.loadData("savedHouseHints")
         
         hints = []
-        for i in contents:
-            Id = i.split('"id"')[1].split(",")[0][2:-1]
-            isKnown = i.split("isKnown")[1].split(",")[0][2:]
-            isDone = i.split("isDone")[1].split(",")[0][2:]
-            wasSeen = i.split("wasSeen")[1].split(",")[0][2:]
-            hints.append(quest(Id, isKnown, isDone, wasSeen))
+        for i in contents:            
+            hints.append(quest(i["id"], i["isKnown"], i["isDone"], i["wasSeen"]))
 
         file = open("editor_data/quests.txt", "r")
         contents = file.read()
@@ -302,6 +221,8 @@ class resetQuestsMenu(menu):
         
         
     def loadQuests(self):
+        self.createQuestData()
+        '''
         try:
             file = open("editor_data/" + self.path + " quests.txt", "r")
             contents = file.read()
@@ -315,30 +236,10 @@ class resetQuestsMenu(menu):
                 self.quests.append(quest(i[0], i[1], i[2], i[3], items))
         except:
             self.createQuestData()
+        #'''
 
     def saveQuests(self):
-        file = open(self.path + "/playerdata", "r")
-        contents = file.read()
-        file.close()
-
-        contentsBefore = contents.split("savedHouseHints")[0]
-        contentsAfter = contents.split("savedStealableCar")[1]
-        savedHouseHintsString = contents.split("savedHouseHints")[1].split("savedStealableCar")[0].split("}")
-        savedHouseHintsString.pop(-1)
-        
-        savedHouseHints = []
-        for i in savedHouseHintsString:
-            item = {"id" : "", "isKnown" : "", "isDone" : "", "wasSeen" : "", "currentProgress" : "", "cameraUnlockDay" : "", "cameraUnlockHour" : ""}
-            item["id"] = i.split('"id"')[1].split(",")[0][2:-1]
-            item["isKnown"] = i.split("isKnown")[1].split(",")[0][2:]
-            item["isDone"] = i.split("isDone")[1].split(",")[0][2:]
-            item["wasSeen"] = i.split("wasSeen")[1].split(",")[0][2:]
-            item["currentProgress"] = i.split("currentProgress")[1].split(",")[0][2:]
-            item["cameraUnlockDay"] = i.split("cameraUnlockDay")[1].split(",")[0][2:]
-            item["cameraUnlockHour"] = i.split("cameraUnlockHour")[1].split(",")[0][2:]
-            savedHouseHints.append(item)
-
-
+        savedHouseHints = self.main.playerDataManager.loadData("savedHouseHints")
         for i in self.quests:
             for x in range(len(savedHouseHints)):
                 if i.Id == savedHouseHints[x]["id"]:
@@ -346,18 +247,8 @@ class resetQuestsMenu(menu):
                     savedHouseHints[x]["isDone"] = i.isDone
                     savedHouseHints[x]["wasSeen"] = i.wasSeen
 
+        self.main.playerDataManager.saveData(savedHouseHints, "savedHouseHints")
 
-        contentsToSave = contentsBefore + 'savedHouseHints":['
-        for i in savedHouseHints:
-            contentsToSave += '{"id":"' + i["id"] + '","isKnown":' + i["isKnown"] + ',"isDone":' + i["isDone"] + ',"wasSeen":' + i["wasSeen"] + ',"currentProgress":' + i["currentProgress"] + ',"cameraUnlockDay":' + i["cameraUnlockDay"] + ',"cameraUnlockHour":' + i["cameraUnlockHour"] + '},'
-        contentsToSave = contentsToSave[:-1] + '],'
-        contentsToSave += '"savedStealableCar' + contentsAfter
-
-        file = open(self.path + "/playerdata", "w")
-        file.write(contentsToSave)
-        file.close()
-
-        
     def loadquest(self):
         self.itemIndex = self.icons["questList"].getIndex()
         if len(self.itemIndex) == 0:

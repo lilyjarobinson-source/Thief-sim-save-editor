@@ -1,8 +1,8 @@
-import sys
+from sys import path
 classPath = __file__.split(__file__.split("\\")[-1])[0]
-sys.path.append(classPath + "program_data")
-sys.path.append(classPath + "program_data/framework")
-from Menu import obj, button, label, entry, optionBox, listBox, canvas, image
+path.append(classPath + "program_data")
+path.append(classPath + "program_data/framework")
+
 from SetUpMenu import setUpMenu
 from ProfileSelectMenu import profileSelectMenu
 from MainMenu import mainMenu
@@ -22,29 +22,36 @@ from SavedStolenItemsMenu import savedStolenItemsMenu
 from PlayerVehicalsMenu import playerVehicalsMenu
 from ThiefMain import main
 
-setUpMenu = setUpMenu()
-profileSelectMenu = profileSelectMenu()
-mainMenu = mainMenu()
-itemsFileMenu = itemsFileMenu()
-playerDataFileMenu = playerDataFileMenu()
-otherFilesMenu = otherFilesMenu()
-cheatMenu = cheatMenu()
-masterListMenu = masterListMenu()
-resetItemsMenu = resetItemsMenu()
-resetQuestsMenu = resetQuestsMenu()
-storyMenu = storyMenu()
-locationViewMenu = locationViewMenu()
-themeMenu = themeMenu()
-stealableVehicalMenu = stealableVehicalMenu()
-settingsMenu = settingsMenu()
-savedStolenItemsMenu = savedStolenItemsMenu()
-playerVehicalsMenu = playerVehicalsMenu()
-
 main = main("Thief simulator save editor", "625x450")
 
-main.assignMenus([setUpMenu, profileSelectMenu, mainMenu, itemsFileMenu, playerDataFileMenu, otherFilesMenu, cheatMenu, masterListMenu, resetItemsMenu, resetQuestsMenu, storyMenu, locationViewMenu, themeMenu, stealableVehicalMenu, settingsMenu, savedStolenItemsMenu, playerVehicalsMenu])
-main.assignIconFileLocation(classPath + "program_data")
-main.activate()
-#main.changeMenu(3)
-#main.root.destroy()
+main.addMenus([
+    setUpMenu(),
+    profileSelectMenu(),
+    mainMenu(),
+    itemsFileMenu(),
+    playerDataFileMenu(),
+    otherFilesMenu(),
+    cheatMenu(),
+    masterListMenu(),
+    resetItemsMenu(),
+    resetQuestsMenu(),
+    storyMenu(),
+    locationViewMenu(),
+    themeMenu(),
+    stealableVehicalMenu(),
+    settingsMenu(),
+    savedStolenItemsMenu(),
+    playerVehicalsMenu()
+])
+
+main.assignMenuIcons(classPath + "program_data")
+
+for i in main.menus.values():
+    if "backButton" in i.icons:
+        i.icons["backButton"].bindFunction(main.back)
+        i.icons["forwardButton"].bindFunction(main.forward)
+    if "mainMenuButton" in i.icons:
+        i.icons["mainMenuButton"].bindFunction(lambda : main.changeMenu("mainMenu"))
+
+main.activate("setUpMenu")
 main.root.mainloop()

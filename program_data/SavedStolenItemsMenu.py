@@ -17,7 +17,8 @@ class savedStolenItemsMenu(menu):
         self.filters = {}
 
     def assignIconFunctions(self):
-        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu(2))
+        self.icons["loadButton"].bindFunction(self.reload)
+        self.icons["saveButton"].bindFunction(self.saveFile)
 
         self.icons["itemList"].bindFunctionToChange(self.loadItem)
 
@@ -25,115 +26,49 @@ class savedStolenItemsMenu(menu):
         self.icons["filterApplyButton"].bindFunction(self.getFilters)
         self.icons["filtersDisplayListbox"].bindFunctionToChange(self.removeFilter)
         self.icons["filterEntryBox"].bindFunctionToKeypress(self.getFilters)
+        
+        self.icons["loadItemInOptionBox"].bindFunctionToChange(self.setMenuChoice)
 
-        self.icons["loadInMapButtonDefault"].bindFunction(lambda : self.main.loadMenuWithItem(11, True, self.returnIfItemInMasterListWithArgs(True), self.returnSelectedItemId()))
-        self.icons["loadInMapButtonSaved"].bindFunction(lambda : self.main.loadMenuWithItem(11, True, self.returnIfItemInMasterListWithArgs(False), self.returnSelectedItemId()))
+        self.icons["loadItemInButton"].bindFunction(self.showItemIn)
         
-        self.icons["previousMenuButton"].bindFunction(lambda : self.main.changeMenu(self.returnPreviousIndex()))
-        
+        self.icons["removeFromListButton"].bindFunction(self.removeSingleItem)
+        self.icons["removeAllFromListButton"].bindFunction(self.removeDisplayedItems)
+
 
     def initialise(self, kwargs):
         self.reload()
-        self.getFilters()
-        if "inbound" in kwargs:
+        if "itemId" in kwargs:
             if kwargs["itemId"] != "":
                 self.loadItem(kwargs["itemId"])
-
-            if kwargs["inbound"]:
-                self.icons["previousMenuButton"].raiseObj()
-                self.icons["previousMenuButton"].place([456, 1], [49, 19])
-                self.previousIndex = kwargs["previousIndex"]
-            else:
-                self.icons["previousMenuButton"].place([506, 1], [49, 19])
-                self.icons["backButton"].raiseObj()
-        else:
-            self.icons["previousMenuButton"].place([506, 1], [49, 19])
-            self.icons["backButton"].raiseObj()
     
     def loadStolenItemsSaved(self):
-        self.location = self.path + "\\playerdata"
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
-
-        self.preData = contents[0:3]
-        isDoingTutorial = contents.split("isDoingTutorial")[1].split(",")[0][2:]
-
-        stolenItemsSaved = contents.split("stolenItemsSaved")[1].split("doorsSaved")[0].split("}")[:-1]
-        
-        self.stolenItemsSaved = []
-        for i in stolenItemsSaved:
-            item = {"id" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][3:-1]
-            self.stolenItemsSaved.append(item)
+        self.stolenItemsSaved = self.main.playerDataManager.loadData("stolenItemsSaved")
 
     def loadItemsFile(self):
-        self.location = self.path + "/items"
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
-
-        self.preData = contents[0:3] 
-        contents = contents[3:].split("[")
-        contents[1] = contents[1].split("]")[0]
-        items = contents[1].split("itemAssetName")
-        self.savedItems = []
-        for i in items[1:]:
-            item = i.split(",")
-            itemToSave = {"itemAssetName":"","id":"","position":{"x":0.0,"y":0.0,"z":0.0},"rotation":{"x":0.0,"y":0.0,"z":0.0},"parentName":"","stealableCarName":"","isPicked":"","durability":0.0,"storagedIn":""}
-            for x in range(len(item)):
-                item[x] = item[x].split('"')
-            itemToSave["itemAssetName"] = item[0][2]
-            itemToSave["id"] = item[1][3]
-            itemToSave["position"]["x"] = item[2][4][1:]
-            itemToSave["position"]["y"] = item[3][2][1:]
-            itemToSave["position"]["z"] = item[4][2][1:-1]
-            itemToSave["rotation"]["x"] = item[5][4][1:]
-            itemToSave["rotation"]["y"] = item[6][2][1:]
-            itemToSave["rotation"]["z"] = item[7][2][1:-1]
-            itemToSave["parentName"] = item[8][3]
-            itemToSave["stealableCarName"] = item[9][3]
-            itemToSave["isPicked"] = item[10][2][1:]
-            itemToSave["durability"] = item[11][2][1:]
-            itemToSave["storagedIn"] = item[12][3]
-            self.savedItems.append(itemToSave)
+        self.savedItems = self.main.itemsDataManager.loadItems()
 
     def loadDefaultFile(self):
-        file = open("editor_data/masterList.txt", "r")
-        contents = file.read()
-        file.close()
+        self.defaultSavedItems = self.main.itemsDataManager.parseItems(self.main.readEditorFile("masterList"))
 
-        contents = contents[3:].split("[")
-        contents[1] = contents[1].split("]")[0]
-        items = contents[1].split("itemAssetName")
-        self.defaultSavedItems = []
-        for i in items[1:]:
-            item = i.split(",")
-            itemToSave = {"itemAssetName":"","id":"","position":{"x":0.0,"y":0.0,"z":0.0},"rotation":{"x":0.0,"y":0.0,"z":0.0},"parentName":"","stealableCarName":"","isPicked":"","durability":0.0,"storagedIn":""}
-            for x in range(len(item)):
-                item[x] = item[x].split('"')
-            itemToSave["itemAssetName"] = item[0][2]
-            itemToSave["id"] = item[1][3]
-            itemToSave["position"]["x"] = item[2][4][1:]
-            itemToSave["position"]["y"] = item[3][2][1:]
-            itemToSave["position"]["z"] = item[4][2][1:-1]
-            itemToSave["rotation"]["x"] = item[5][4][1:]
-            itemToSave["rotation"]["y"] = item[6][2][1:]
-            itemToSave["rotation"]["z"] = item[7][2][1:-1]
-            itemToSave["parentName"] = item[8][3]
-            itemToSave["stealableCarName"] = item[9][3]
-            itemToSave["isPicked"] = item[10][2][1:]
-            itemToSave["durability"] = item[11][2][1:]
-            itemToSave["storagedIn"] = item[12][3]
-            self.defaultSavedItems.append(itemToSave)
+    def saveFile(self):
+        self.saveItemsFile()
+        self.saveStolenItemsSavedFile()
+
+    def saveItemsFile(self):
+        self.main.itemsDataManager.saveItems(self.savedItems, "items")
+    
+    def saveStolenItemsSavedFile(self):
+        self.main.playerDataManager.saveData(self.stolenItemsSaved, "stolenItemsSaved")
 
     def reload(self):
         self.loadStolenItemsSaved()
         self.loadDefaultFile()
         self.loadItemsFile()
         self.findItemNames()
+        self.getFilters()
 
     def findItemNames(self):
+        self.stolenItemsDictionary = {}        
         for i in self.stolenItemsSaved:
             self.itemDefault = None
             self.itemAsSaved = None
@@ -145,10 +80,10 @@ class savedStolenItemsMenu(menu):
                 if x["id"] == i["id"]:
                     self.itemAsSaved = x
                     break
-            if self.itemDefault != None:
-                self.stolenItemsDictionary.update({i["id"] : self.itemDefault})
-            elif self.itemAsSaved != None:
+            if self.itemAsSaved != None:
                 self.stolenItemsDictionary.update({i["id"] : self.itemAsSaved})
+            elif self.itemDefault != None:
+                self.stolenItemsDictionary.update({i["id"] : self.itemDefault})
             else:
                 self.stolenItemsDictionary.update({i["id"] : {"itemAssetName":"Unknown"}})
             
@@ -178,8 +113,6 @@ class savedStolenItemsMenu(menu):
             if i["id"] == self.itemId:
                 self.itemAsSaved = i
                 break
-        #print(self.itemDefault)
-        #print(self.itemAsSaved)
         self.populateItemDetails()
 
     def populateItemDetails(self):
@@ -295,20 +228,48 @@ class savedStolenItemsMenu(menu):
             self.icons["filtersDisplayListbox"].delete(filterIndex[0])
         self.applyFilters()
 
-    def returnSelectedItemId(self):
-        return self.itemId
+    def setMenuChoice(self):
+        self.icons["listLabel"].raiseObj()
+        match self.icons["loadItemInOptionBox"].get():
+            case "Item list":
+                self.icons["listLabel"].set("From items list")
+            case "Master list":
+                self.icons["listLabel"].set("From default list")
+            case "Map":
+                self.icons["listOptionBox"].raiseObj()
 
-    def returnIfItemInMasterListWithArgs(self, showDefault):
-        return showDefault if self.itemDefault != None and self.itemAsSaved != None else True if self.itemDefault != None else False if self.itemAsSaved != None else None
-    
-    def returnPreviousIndex(self):
-        return self.previousIndex
+    def showItemIn(self):
+        menuChoice = ""
+        fromMasterList = False
+        match self.icons["loadItemInOptionBox"].get():
+            case "Item list":
+                menuChoice = "itemsFileMenu"
+            case "Master list":
+                menuChoice = "masterListMenu"
+            case "Map":
+                menuChoice = "locationViewMenu"
+                fromMasterList = self.icons["listOptionBox"].get() == "From master list"
+        self.main.loadMenuWithItem(menuChoice, fromMasterList, self.itemId)
 
+    def removeSingleItem(self):
+        if self.itemId != None:
+            self.removeItem(self.itemId)
+            self.findItemNames()
+            self.applyFilters()
 
+    def removeItem(self, itemId):
+        for i in self.stolenItemsSaved:
+            if i["id"] == itemId:
+                self.stolenItemsSaved.remove(i)
+                break
 
-
-
-
+    def removeDisplayedItems(self):
+        for i in self.displayStolenItemsDictionary:
+            self.removeItem(i)
+        self.findItemNames()
+        self.applyFilters()
+        
+        
 
 
 

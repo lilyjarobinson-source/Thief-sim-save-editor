@@ -1,2 +1,2 @@
-changeWarning:True::True:False
-mapPointerIcon:Wojack::None:Wojack:Arrow
+Change warning:changeWarning:False::True:False
+Map pointer type:mapPointerIcon:Arrow::None:Wojack:Arrow

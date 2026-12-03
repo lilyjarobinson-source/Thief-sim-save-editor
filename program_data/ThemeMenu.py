@@ -26,7 +26,7 @@ class themeMenu(menu):
         self.isAffectedBySaveChange = False
     
     def assignIconFunctions(self):
-        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu(2))
+        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu("mainMenu"))
         self.icons["applyThemeButton"].bindFunction(self.useTheme)
         self.icons["saveThemeButton"].bindFunction(self.saveTheme)
         self.icons["loadThemeButton"].bindFunction(self.loadTheme)

@@ -1,4 +1,5 @@
-import os
+from subprocess import run
+from os import walk
 from ThiefMenu import menu
 
 class masterListMenu(menu):
@@ -10,11 +11,7 @@ class masterListMenu(menu):
         self.isAffectedBySaveChange = False
     
     def assignIconFunctions(self):
-        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu(2))
-        self.icons["previousMenuButton"].bindFunction(lambda : self.main.loadMenuWithItem(self.returnPreviousIndex(), False, True, self.returnSelectedItemId()))
-        
-        self.icons["loadFileButton"].bindFunction(self.loadDefaultFile)
-        self.icons["saveFileButton"].bindFunction(self.saveFile)
+        self.icons["loadButton"].bindFunction(self.loadDefaultFile)
         
         self.icons["itemList"].bindFunctionToChange(self.loadItem)
         
@@ -22,41 +19,28 @@ class masterListMenu(menu):
         self.icons["filterApplyButton"].bindFunction(self.getFilters)
         self.icons["filtersDisplayListbox"].bindFunctionToChange(self.removeFilter)
         self.icons["filterEntryBox"].bindFunctionToKeypress(self.getFilters)
-        self.icons["filterTypeOptionMenu"].bindFunctionToKeypress(self.getFilters)
+        self.icons["filterTypeOptionMenu"].bindFunctionToChange(self.getFilters)
         
-        #self.icons["copyIdButton"].bindFunction(self.loadDefaultFile)
+        self.icons["mapButton"].bindFunction(lambda : self.main.loadMenuWithItem("locationViewMenu", True, self.returnSelectedItemId()))
+        self.icons["itemsListButton"].bindFunction(lambda : self.main.loadMenuWithItem("itemsFileMenu", False, self.returnSelectedItemId()))
+        self.icons["stolenItemsButton"].bindFunction(lambda : self.main.loadMenuWithItem("savedStolenItemsMenu", True, self.returnSelectedItemId()))
+        
+        self.icons["copyIdButton"].bindFunction(self.copyId)
         self.icons["updateButton"].bindFunction(self.loadFiles)
         
         self.icons["ExportDisplayedItemsAsSaveButton"].bindFunction(self.exportDisplayAsSave)
 
-
-    
     def initialise(self, kwargs):
         self.loadDefaultFile()
         self.applyFilters()
         
-        if "inbound" in kwargs:
+        if "itemId" in kwargs:
             if kwargs["itemId"] != "":
                 self.loadItem(kwargs["itemId"])
 
-            if kwargs["inbound"]:
-                self.icons["previousMenuButton"].raiseObj()
-                self.icons["loadFileButton"].place([304, 1], [75, 19])
-                self.icons["saveFileButton"].place([380, 1], [75, 19])
-                self.previousIndex = kwargs["previousIndex"]
-            else:
-                self.icons["saveFileButton"].raiseObj()
-                self.icons["loadFileButton"].place([304, 1], [100, 19])
-                self.icons["saveFileButton"].place([405, 1], [100, 19])
-        else:
-            self.icons["saveFileButton"].raiseObj()
-            self.icons["loadFileButton"].place([304, 1], [100, 19])
-            self.icons["saveFileButton"].place([405, 1], [100, 19])
-
-
     def loadFiles(self):
         items = []
-        for root, dirs, files in os.walk("default savoes"):
+        for root, dirs, files in walk("default savoes"):
             for i in files:
                 items.append(i)
         
@@ -67,34 +51,8 @@ class masterListMenu(menu):
         self.applyFilters()
 
     def loadDefaultFile(self):
-        file = open("editor_data/masterList.txt", "r")
-        contents = file.read()
-        file.close()
-
-        self.preData = contents[0:3] 
-        contents = contents[3:].split("[")
-        contents[1] = contents[1].split("]")[0]
-        items = contents[1].split("itemAssetName")
-        self.defaultSavedItems = []
-        for i in items[1:]:
-            item = i.split(",")
-            itemToSave = {"itemAssetName":"","id":"","position":{"x":0.0,"y":0.0,"z":0.0},"rotation":{"x":0.0,"y":0.0,"z":0.0},"parentName":"","stealableCarName":"","isPicked":"","durability":0.0,"storagedIn":""}
-            for x in range(len(item)):
-                item[x] = item[x].split('"')
-            itemToSave["itemAssetName"] = item[0][2]
-            itemToSave["id"] = item[1][3]
-            itemToSave["position"]["x"] = item[2][4][1:]
-            itemToSave["position"]["y"] = item[3][2][1:]
-            itemToSave["position"]["z"] = item[4][2][1:-1]
-            itemToSave["rotation"]["x"] = item[5][4][1:]
-            itemToSave["rotation"]["y"] = item[6][2][1:]
-            itemToSave["rotation"]["z"] = item[7][2][1:-1]
-            itemToSave["parentName"] = item[8][3]
-            itemToSave["stealableCarName"] = item[9][3]
-            itemToSave["isPicked"] = item[10][2][1:]
-            itemToSave["durability"] = item[11][2][1:]
-            itemToSave["storagedIn"] = item[12][3]
-            self.defaultSavedItems.append(itemToSave)
+        self.defaultSavedItems = self.main.itemsDataManager.parseItems(self.main.readEditorFile("masterList"))
+        
         self.applyFilters()
 
     def saveFile(self):
@@ -121,9 +79,9 @@ class masterListMenu(menu):
             contents += i["durability"] + ',"storagedIn":"'
             contents += i["storagedIn"] + '"},'
         contents += '],"savedStolenItems":[]}'
-        file = open("masterList.txt", "w")
-        file.write(contents)
-        file.close()
+        #file = open("masterList.txt", "w")
+        #file.write(contents)
+        #file.close()
 
 
     def loadDefaultFileOld(self, targetFile=""):
@@ -270,7 +228,7 @@ class masterListMenu(menu):
 
     def exportDisplayAsSave(self):
         existingFiles = []
-        for root, dirs, files in os.walk("editor_data/out"):
+        for root, dirs, files in walk("editor_data/out"):
             for file in files:
                 existingFiles.append(file)
 
@@ -308,3 +266,7 @@ class masterListMenu(menu):
     
     def returnPreviousIndex(self):
         return self.previousIndex
+
+    def copyId(self):
+        run("clip", text=True, input=self.icons["idDisplayLabel"].get())
+        

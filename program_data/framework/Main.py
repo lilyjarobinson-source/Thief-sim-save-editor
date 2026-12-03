@@ -1,16 +1,16 @@
-from tkinter import *
+from tkinter import Tk
 from IconFileParser import iconFileParser
 from Keylogger import keylogger
-import threading
-from time import time
+from Stack import stack
+from threading import Thread
 class main:
     hexDigits = "0123456789abcdef"
     
     def __init__(self, title, geometry):
         self.title = title
         self.geometry = geometry
-        self.menus = []
-        self.currentMenuIndex = 0
+        self.menus = {}
+        self.currentMenuKey = 0
         self.currentMenu = None
         self.menuWasRunning = False
         self.root = None
@@ -20,8 +20,10 @@ class main:
         self.runableMenuThread = None
         self.isFullscreen = False
 
+        self.historyStack = None
+        self.futureStack = None
+
     def initialise(self):
-        self.iconFileParser.assignIconsToMenus(self.menus)
         self.root = Tk()
         self.root.title(self.title)
         self.root.geometry(self.geometry)
@@ -37,31 +39,35 @@ class main:
 
         self.root.bind("<KeyPress>", self.keylogger.onKeyEvent)
         self.root.bind("<KeyRelease>", self.keylogger.onKeyEvent)
+        
+        self.historyStack = stack()
+        self.futureStack = stack()
 
-    def assignIconFileLocation(self, location):
+    def assignMenuIcons(self, location):
         self.iconFileParser.assignIconFileLocaion(location)
-
-    def assignMenus(self, menus):
-        self.menus = menus
+        self.iconFileParser.assignIconsToMenus(self.menus)
 
     def addMenus(self, menus):
-        self.menus += menus
+        if isinstance(menus, dict):
+            for i in menus:
+                self.menus.update({i : menus[i]})
+        elif isinstance(menus, list):
+            for i in menus:
+                self.menus.update({i.name : i})
+        else:
+            self.menus.update({menus.name : menus})
 
-    def activate(self, startingMenuIndex=0):
-        if self.isDebugging:
-            start = time()
+    def activate(self, startingMenuKey):
         self.initialise()
         self.loadTheme()
-        self.currentMenuIndex = startingMenuIndex
-        self.currentMenu = self.menus[self.currentMenuIndex]
+        self.currentMenuKey = startingMenuKey
+        self.currentMenu = self.menus[self.currentMenuKey]
         self.currentMenu.activate(self, self.theme)
         self.startMenuRunning()
-        if self.isDebugging:
-            print("Activation : " + str(time() - start))
 
     def startMenuRunning(self):
-        if self.currentMenu.runable:
-            self.runableMenuThread = threading.Thread(target=self.currentMenu.startRunning)
+        if self.currentMenu.running and self.currentMenu.runable:
+            self.runableMenuThread = Thread(target=self.currentMenu.startRunning)
             self.runableMenuThread.start()
 
     def stopMenuRunning(self):
@@ -75,14 +81,30 @@ class main:
         self.currentMenu.activate(self, self.theme)
         self.startMenuRunning()
 
-    def changeMenu(self, targetIndex):
+    def changeMenu(self, targetMenu, ignoreHistory=True):
         self.loadTheme()
         self.stopMenuRunning()
         self.currentMenu.deactivate()
-        self.currentMenuIndex = targetIndex
-        self.currentMenu = self.menus[targetIndex]
+        if ignoreHistory:
+            if not self.futureStack.isEmpty():
+                self.futureStack.clear()
+            self.historyStack.push(self.currentMenu)
+        self.currentMenuKey = targetMenu
+        self.currentMenu = self.menus[targetMenu]
         self.currentMenu.activate(self, self.theme)
         self.startMenuRunning()
+
+    def back(self):
+        nextMenuRef = self.historyStack.pop()
+        if nextMenuRef != None:
+            self.futureStack.push(self.currentMenu)
+            self.changeMenu(nextMenuRef.name, False)
+        
+    def forward(self):
+        nextMenuRef = self.futureStack.pop()
+        if nextMenuRef != None:
+            self.historyStack.push(self.currentMenu)
+            self.changeMenu(nextMenuRef.name, False)
 
     def loadTheme(self):
         try:

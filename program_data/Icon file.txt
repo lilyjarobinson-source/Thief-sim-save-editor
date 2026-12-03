@@ -14,6 +14,8 @@ profile_3Button::button,,1,,145,,100,,19,,
 
 M:mainMenu
 programLabel::label,,1,,1,,200,,39,,Thief Simulator Save Editor
+forwardButton::button,,473,,1,,50,,19,,Forward
+backButton::button,,524,,1,,49,,19,,Back
 mainMenuLabel::label,,1,,60,,170,,19,,Main menu
 rawDataLabel::label,,1,,90,,160,,19,,Raw data menus
 itemMenuButton::button,,1,,115,,150,,19,,Edit items file
@@ -21,15 +23,15 @@ playerMenuButton::button,,1,,135,,150,,19,,Edit player data file
 otherMenuButton::button,,1,,155,,150,,19,,Edit other files
 specificDataLabel::label,,1,,185,,160,,19,,Specific data menus
 cheatMenuButton::button,,1,,210,,150,,19,,Cheat menu
-resetItemsMenuButton::button,,1,,230,,150,,19,,Reset items menu
-resetQuestsMenuButton::button,,1,,250,,150,,19,,Reset quests menu
-storyMenuButton::button,,1,,270,,150,,19,,Story menu
-carMenuButton::button,,1,,290,,150,,19,,Vehicals menu
-playerVehicalsMenuButton::button,,1,,310,,150,,19,,Player vehicals list
+savedStolenItemsMenuButton::button,,1,,230,,150,,19,,Stolen items menu
+resetItemsMenuButton::button,,1,,250,,150,,19,,Reset items menu
+resetQuestsMenuButton::button,,1,,270,,150,,19,,Reset quests menu
+storyMenuButton::button,,1,,290,,150,,19,,Story menu
+carMenuButton::button,,1,,310,,150,,19,,Vehicals menu
+playerVehicalsMenuButton::button,,1,,330,,150,,19,,Player vehicals menu
 viewingDataLabel::label,,171,,90,,160,,19,,Viewing data menus
 masterListMenuButton::button,,176,,115,,150,,19,,Default positions menu
 locationMenuButton::button,,176,,135,,150,,19,,Map
-savedStolenItemsMenuButton::button,,176,,155,,150,,19,,Stolen items list
 themeMenuButton::button,,574,,1,,50,,19,,Theme
 settingsMenuButton::button,,574,,21,,50,,19,,Settings
 openLocationButton::button,,1,,430,,100,,19,,Open save folder
@@ -38,14 +40,18 @@ profileLabel::label,,524,,410,,100,,19,,
 changeProfileButton::button,,524,,430,,100,,19,,Change profile
 
 M:itemsFileMenu,playerDataFileMenu,otherFilesMenu,cheatMenu,masterListMenu,resetItemsMenu,resetQuestsMenu,storyMenu,locationViewMenu,themeMenu,stealableVehicalMenu,settingsMenu,savedStolenItemsMenu,playerVehicalsMenu
-backButton::button,,506,,1,,118,,19,,Back to main menu
+mainMenuButton::button,,506,,1,,118,,19,,Back to main menu
+forwardButton::button,,405,,1,,50,,19,,Forward
+backButton::button,,456,,1,,49,,19,,Back
+
+M:itemsFileMenu,playerDataFileMenu,otherFilesMenu,cheatMenu,resetItemsMenu,resetQuestsMenu,storyMenu,stealableVehicalMenu,savedStolenItemsMenu,playerVehicalsMenu,settingsMenu
+saveButton::button,,304,,1,,50,,19,,Save
+loadButton::button,,355,,1,,49,,19,,Load
 
 M:itemsFileMenu
 itemsFileMenuLabel::label,,1,,1,,100,,19,,Items menu
 readingFromFileButton::label,,102,,1,,100,,19,,Reading from file
 fileEntry::entry,,203,,1,,100,,19
-loadFileButton::button,,304,,1,,100,,19,,Load File
-saveFileButton::button,,405,,1,,100,,19,,Save File
 itemsListLabel::label,,1,,31,,170,,19,,Items
 itemCountLabel::label,,172,,31,,30,,19,,
 itemList::listBox,,1,,51,,201,,259
@@ -105,14 +111,12 @@ exportDisplayedItemsAsSaveButton::button,,1,,430,,302,,19,,Export displayed item
 sortLabel::label,,1,,410,,50,,19,,Sort by
 sortTermOptionBox::optionBox,,52,,410,,150,,19,,Unsorted,,Unsorted,,itemAssetName,,position x,,position y,,position z,,rotation x,,rotation y,,rotation z,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
 sortTypeOptionBox::optionBox,,203,,410,,100,,19,,ascending,,ascending,,descending
-previousMenuButton::button,,456,,1,,49,,19,,Back
 
 M:playerDataFileMenu
 playerDataFileMenuLabel::label,,1,,1,,100,,19,,Player Data menu
 readingFromFileButton::label,,102,,1,,100,,19,,Reading from file
 fileEntry::entry,,203,,1,,100,,19
 loadFileButton::button,,304,,1,,100,,19,,Load File
-saveFileButton::button,,405,,1,,100,,19,,Save File
 whatIsShownLabel::label,,1,,31,,100,,19,,
 whatIsShownSwitchButton::button,,102,,31,,50,,19,,Switch
 multiVarListMenu::listBox,,1,,51,,199,,260
@@ -187,9 +191,8 @@ itemCountLabel::label,,201,,31,,30,,19,,
 copyIdButton::button,,232,,31,,71,,19,,Copy Id
 
 M:otherFilesMenu
-otherFileMenuLabel::label,,1,,1,,100,,19,,Other files menu
+otherFileMenuLabel::label,,1,,1,,302,,19,,Other files menu
 loadFileButtons::button,,304,,1,,100,,19,,Load Files
-saveFileButtons::button,,405,,1,,100,,19,,Save Files
 profileNameLabel::label,,1,,31,,201,,19,,Profile name
 nameLabel::label,,1,,51,,100,,19,,Name
 nameEntry::entry,,102,,51,,100,,19
@@ -225,9 +228,7 @@ copyPositionButton::button,,1,,101,,100,,19,,Copy position
 pastePositionButton::button,,102,,101,,100,,19,,Paste position
 
 M:cheatMenu
-cheatMenuLabel::label,,1,,1,,200,,19,,Cheats
-loadFileButtons::button,,304,,1,,100,,19,,Load Files
-saveFileButtons::button,,405,,1,,100,,19,,Save Files
+cheatMenuLabel::label,,1,,1,,302,,19,,Cheats
 openDoorsButton::button,,1,,51,,100,,19,,Open doors
 breakWindowsButton::button,,1,,71,,100,,19,,Break windows
 paranoiaButton::button,,1,,101,,100,,19,,Hard mode
@@ -236,11 +237,11 @@ forgetButton::button,,1,,151,,100,,19,,Forget routines
 learnButton::button,,1,,171,,100,,19,,Learn routines
 tpItemsButton::button,,1,,201,,300,,19,,Teleport all saved items to the player
 tpCarButton::button,,1,,221,,300,,19,,Teleport the current vehical to the player
+saveWhenButton::button,,506,,51,,118,,19,,Save manually
 
 M:masterListMenu
 cheatMenuLabel::label,,1,,1,,302,,19,,Default master list of items
-loadFileButton::button,,304,,1,,100,,19,,Load File
-saveFileButton::button,,405,,1,,100,,19,,Save File
+loadButton::button,,304,,1,,100,,19,,Load File
 itemsListLabel::label,,1,,31,,170,,19,,Items
 itemCountLabel::label,,172,,31,,30,,19,,
 itemList::listBox,,1,,51,,201,,259
@@ -280,12 +281,14 @@ filterEntryBox::entry,,1,,390,,201,,19
 filterTypeOptionMenu::optionBox,,203,,390,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
 updateButton::button,,423,,31,,100,,19,,UpdateList
 ExportDisplayedItemsAsSaveButton::button,,1,,320,,302,,19,,Export displayed items into save format
-previousMenuButton::button,,456,,1,,49,,19,,Back
+openInLabel::label,,314,,320,,49,,19,,Open in
+mapButton::button,,364,,320,,50,,19,,Map
+itemsListButton::button,,415,,320,,104,,19,,Items list
+stolenItemsButton::button,,520,,320,,104,,19,,Stolen items list
+copyIdButton::button,,524,,31,,100,,19,,Copy Id
 
 M:resetItemsMenu
 resetItemsMenuLabel::label,,1,,1,,302,,19,,Menu to reset items
-loadFileButton::button,,304,,1,,100,,19,,Load File
-saveFileButton::button,,405,,1,,100,,19,,Save File
 itemsListLabel::label,,1,,31,,170,,19,,Items
 itemCountLabel::label,,172,,31,,30,,19,,
 itemList::listBox,,1,,51,,201,,259
@@ -323,13 +326,12 @@ stealableCarNameDisplayLabel::label,,314,,231,,310,,19,,
 isPickedDisplayLabel::label,,314,,251,,310,,19,,
 durabilityDisplayLabel::label,,314,,271,,310,,19,,
 storagedInDisplayLabel::label,,314,,291,,310,,19,,
-resetItemButton::button,,314,,320,,100,,39,,Reset item
-resetAllButton::button,,415,,320,,209,,39,,Reset displayed items
+resetItemButton::button,,314,,350,,120,,19,,Reset item
+resetAllButton::button,,435,,350,,189,,19,,Reset displayed items
+
 
 M:resetQuestsMenu
 resetQuestsMenuLabel::label,,1,,1,,302,,19,,Menu to reset jobs
-loadFileButton::button,,304,,1,,100,,19,,Load File
-saveFileButton::button,,405,,1,,100,,19,,Save File
 questsLabel::label,,1,,31,,271,,19,,Quests
 questCountLabel::label,,273,,31,,30,,19,,
 questList::listBox,,1,,51,,302,,259
@@ -357,7 +359,7 @@ resetAllToUnknownButton::button,,304,,241,,321,,19,,Reset all quest to unKnown
 resetAllProgressButton::button,,304,,261,,321,,19,,Reset all quest progress
 
 M:storyMenu
-storyMenuLabel::label,,1,,1,,301,,19,,Menu to progress story and contracts
+storyMenuLabel::label,,1,,1,,302,,19,,Menu to progress story and contracts
 storyLabel::label,,1,,31,,170,,19,,Story events
 storyCountLabel::label,,172,,31,,30,,19,,
 questList::listBox,,1,,51,,352,,259
@@ -366,8 +368,6 @@ storyOptionMenu::optionBox,,354,,131,,270,,19,,Story,,Story,,Farm Contract,,Stol
 storyGoToLabel::label,,354,,51,,201,,19,,Complete story up to
 storyGoToOptionMenu::optionBox,,354,,71,,270,,19,,,,
 goToStoryButton::button,,556,,51,,68,,19,,Go
-loadButton::button,,303,,1,,100,,19,,load
-saveButton::button,,404,,1,,100,,19,,save
 filterOptionMenu::optionBox,,1,,371,,201,,19,,id,,id,,isDone,,dialogWasShown
 filterLabel::label,,1,,351,,100,,19,,Filters
 filterResetButton::button,,102,,351,,100,,19,,Reset filters
@@ -377,9 +377,9 @@ filterEntryBox::entry,,1,,391,,201,,19
 filterTypeOptionMenu::optionBox,,203,,391,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
 
 M:locationViewMenu
-locationMenuLabel::label,,1,,1,,301,,19,,View items in the world
-displayButton::button,,404,,1,,101,,19,,update
-resetButton::button,,303,,1,,100,,19,,reset
+locationMenuLabel::label,,1,,1,,302,,19,,View items in the world
+displayButton::button,,355,,1,,49,,19,,update
+resetButton::button,,304,,1,,50,,19,,reset
 canvas::canvas,,1,,21,,623,,328
 filterOptionMenu::optionBox,,1,,370,,201,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
 filterLabel::label,,1,,350,,100,,19,,Filters
@@ -390,16 +390,15 @@ filterEntryBox::entry,,1,,390,,201,,19
 filterTypeOptionMenu::optionBox,,203,,390,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
 locationOptionsLabel::label,,354,,350,,270,,19,,Choose scene
 locationOptionMenu::optionBox,,354,,370,,270,,19,,neighborhood1,,neighborhood1,,neighborhood2,,factory,,farm_scene,,Luxury_houses_scene,,shopping_center,,house,,hideout_scene,,pawn,,junkyard_done,,stolenAndSold,,All
-dsplayItemsButton::button,,354,,390,,135,,19,,
+displayItemsButton::button,,354,,390,,135,,19,,
 displayNameButton::button,,490,,390,,134,,19,,Show names
 displayPlayerButton::button,,354,,410,,135,,19,,
 displayPlayerNameButton::button,,490,,410,,134,,19,,
-dsplayVehicalButton::button,,354,,430,,135,,19,,
+displayVehicalButton::button,,354,,430,,135,,19,,
 displayVehicalNameButton::button,,490,,430,,134,,19,,
-previousMenuButton::button,,455,,1,,50,,19,,Back
 
 M:themeMenu
-themeMenuLabel::label,,1,,1,,301,,19,,Theme
+themeMenuLabel::label,,1,,1,,302,,19,,Theme
 themeNameLabel::label,,1,,30,,100,,19,,Theme name
 themeNameEntry::entry,,102,,30,,100,,19
 bgLabel::label,,1,,70,,100,,19,,Background
@@ -438,20 +437,24 @@ loadThemeButton::button,,524,,410,,100,,19,,Load Theme
 deleteThemeButton::button,,524,,430,,100,,19,,Delete Theme
 
 M:stealableVehicalMenu
+stealableVehicalMenuLabel::label,,1,,1,,302,,19,,Stealable vehicals
+vehicalsLabel::label,,1,,40,,100,,19,,Vehicals
+vehicalsListBox::listBox,,1,,60,,149,,200
+vehicalNameLabel::label,,151,,60,,172,,19,,
+wasStolenLabel::label,,151,,80,,100,,19,,Is stolen
+timeStolenLabel::label,,151,,100,,100,,19,,Times stolen
+wasStolenOptionBox::optionBox,,253,,80,,70,,19,,,,true,,false
+timeStolenEntry::entry,,253,,100,,70,,19,,,,
 
 M:settingsMenu
-settingsMenuLabel::label,,1,,1,,301,,19,,Settings
-saveButton::button,,506,,100,,118,,19,,save
-loadButton::button,,506,,200,,118,,19,,load
+settingsMenuLabel::label,,1,,1,,302,,19,,Settings
 settingsListBox::listBox,,1,,51,,201,,259
-settingNameDisplayLabelLabel::label,,203,,51,,120,,19,,Setting name
-settingNameDisplayLabel::label,,203,,71,,201,,19,,
-settingsFieldDisplayLabelLabel::label,,203,,101,,120,,19,,Setting value
-settingFieldDisplayOptionBox::optionBox,,203,,121,,201,,19,,,,
-settingDescriptionDisplayLabelLabel::label,,203,,151,,120,,19,,Setting description
-settingDescriptionDisplayLabel::label,,203,,171,,201,,69,,
+settingNameDisplayLabel::label,,203,,51,,201,,19,,
+settingFieldDisplayOptionBox::optionBox,,203,,71,,201,,19,,,,
+settingDescriptionDisplayLabel::label,,203,,91,,201,,69,,
 
 M:savedStolenItemsMenu
+savedStolenItemsMenuLabel::label,,1,,1,,302,,19,,Menu to view and removed stolen items
 itemsListLabel::label,,1,,31,,188,,19,,Stolen items
 itemCountLabel::label,,190,,31,,30,,19,,
 itemList::listBox,,1,,51,,219,,259
@@ -505,23 +508,26 @@ stealableCarNameAsSaved::label,,524,,231,,100,,19,,
 isPickedAsSaved::label,,524,,251,,100,,19,,
 durabilityAsSaved::label,,524,,271,,100,,19,,
 storagedInAsSaved::label,,524,,291,,100,,19,,
-filterOptionMenu::optionBox,,1,,340,,201,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
-filterLabel::label,,1,,320,,100,,19,,Filters
-filterResetButton::button,,102,,320,,100,,19,,Reset filters
-filterApplyButton::button,,203,,320,,100,,39,,Apply filter
-filtersDisplayListbox::listBox,,1,,380,,302,,29
-filterEntryBox::entry,,1,,360,,201,,19
-filterTypeOptionMenu::optionBox,,203,,360,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
-loadInMapButtonDefault::button,,423,,321,,201,,19,,Show in map from master list
-loadInMapButtonSaved::button,,423,,341,,201,,19,,Show in map from saved items
-previousMenuButton::button,,456,,1,,49,,19,,Back
+filterOptionMenu::optionBox,,1,,340,,213,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+filterLabel::label,,1,,320,,106,,19,,Filters
+filterResetButton::button,,108,,320,,106,,19,,Reset filters
+filterApplyButton::button,,215,,320,,106,,39,,Apply filter
+filtersDisplayListbox::listBox,,1,,380,,320,,29
+filterEntryBox::entry,,1,,360,,213,,19
+filterTypeOptionMenu::optionBox,,215,,360,,106,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
+loadItemInButton::button,,322,,320,,80,,19,,Show item in
+loadItemInOptionBox::optionBox,,403,,320,,90,,19,,Item list,,Item list,,Master list,,Map
+listOptionBox::optionBox,,494,,320,,130,,19,,From items,,From items,,From master list
+listLabel::label,,494,,320,,130,,19,,From items list
+removeFromListButton::button,,322,,340,,302,,19,,Remove item from stolen items
+removeAllFromListButton::button,,322,,360,,302,,19,,Remove displayed items from stolen items
 
 M:playerVehicalsMenu
-playerVehicalsMenuLabel::label,,1,,50,,100,,19,,Player vehicals
-hatchBackLabel::label,,1,,50,,150,,19,,Car 0
+playerVehicalsMenuLabel::label,,1,,1,,302,,19,,Player vehicals menu
+hatchBackLabel::label,,1,,50,,150,,19,,Hatchback
 hatchBackImg1::image,,1,,70,,150,,150
 hatchBackImg2::image,,1,,225,,150,,150
-vanLabel::label,,155,,50,,150,,19,,Car 1
+vanLabel::label,,155,,50,,150,,19,,Van
 vanImg1::image,,155,,70,,150,,150
 vanImg2::image,,155,,225,,150,,150
 vanSkinLabel::label,,306,,110,,302,,19,,Van skins

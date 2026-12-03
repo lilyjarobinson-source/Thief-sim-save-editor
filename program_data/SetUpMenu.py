@@ -18,9 +18,7 @@ class setUpMenu(menu):
 
     def checkForPath(self):
         try:
-            file = open("editor_data/savePath.txt", "r")
-            self.path = file.read()
-            file.close()
+            self.path = self.main.readEditorFile("savePath")
             self.icons["pathEntry"].set(self.path)
         except:
             pass
@@ -38,9 +36,7 @@ class setUpMenu(menu):
                         except:
                             pass
         if thiefPath:
-            file = open("editor_data/savePath.txt", "w")
-            file.write(self.path)
-            file.close()
+            self.main.writeEditorFile("savePath", self.path)
         else:
             self.icons["warningLabel"].set("Not a valid path, must have thief simulator profiles!")
         self.checkFileAndContinue()
@@ -49,9 +45,7 @@ class setUpMenu(menu):
     def checkFileAndContinue(self):
         pathExists = False
         try:
-            file = open("editor_data/savePath.txt", "r")
-            self.path = file.read()
-            file.close()
+            self.path = self.main.readEditorFile("savePath")
             if len(self.path) > 0:
                 pathExists = True
         except:

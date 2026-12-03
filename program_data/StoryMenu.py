@@ -6,19 +6,19 @@ class storyMenu(resetQuestsMenu):
         self.storyFilter = ""
     
     def assignIconFunctions(self):
-        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu(2))
+        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu("mainMenu"))
 
         self.icons["goToStoryButton"].bindFunction(self.goToStory)
         self.icons["loadButton"].bindFunction(self.reload)
         self.icons["saveButton"].bindFunction(self.saveStory)
 
-        self.icons["storyOptionMenu"].bindFunctionToKeypress(self.getStoryFilter)
+        self.icons["storyOptionMenu"].bindFunctionToChange(self.getStoryFilter)
         
         self.icons["filterResetButton"].bindFunction(self.resetFilters)
         self.icons["filterApplyButton"].bindFunction(self.getFilters)
         self.icons["filtersDisplayListbox"].bindFunctionToChange(self.removeFilter)
         self.icons["filterEntryBox"].bindFunctionToKeypress(self.getFilters)
-        self.icons["filterTypeOptionMenu"].bindFunctionToKeypress(self.getFilters)
+        self.icons["filterTypeOptionMenu"].bindFunctionToChange(self.getFilters)
         
     def initialise(self, kwargs):
         self.reload()
@@ -31,36 +31,8 @@ class storyMenu(resetQuestsMenu):
         self.loadDefaultFile()
     
     def loadFile(self):
-        self.location = self.path + "\\playerdata"
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
-
-        self.preData = contents[0:3]
-        isDoingTutorial = contents.split("isDoingTutorial")[1].split(",")[0][2:]
-
-        savedContracts = contents.split("savedContracts")[1].split("savedStory")[0].split("}")
-        savedStory = contents.split("savedStory")[1].split("savedTutorials")[0].split("}")
-
-        savedContracts.pop(-1)
-        savedStory.pop(-1)
-        
-        self.savedContracts = []
-        for i in savedContracts:
-            item = {"id" : "", "reputationPoints" : "", "isDone" : "", "isTaken" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][3:-1]
-            item["reputationPoints"] = i.split("reputationPoints")[1].split(",")[0][2:]
-            item["isDone"] = i.split("isDone")[1].split(",")[0][2:]
-            item["isTaken"] = i.split("isTaken")[1].split(",")[0][2:]
-            self.savedContracts.append(item)
-
-        self.savedStory = []
-        for i in savedStory:
-            item = {"id" : "", "isDone" : "", "dialogWasShown" : ""}
-            item["id"] = i.split('"id"')[1].split(",")[0][2:-1]
-            item["isDone"] = i.split("isDone")[1].split(",")[0][2:]
-            item["dialogWasShown"] = i.split("dialogWasShown")[1].split(",")[0][2:]
-            self.savedStory.append(item)
+        self.savedContracts = self.main.playerDataManager.loadData("savedContracts")
+        self.savedStory = self.main.playerDataManager.loadData("savedStory")
 
         file = open("editor_data/finished story.txt", "r")
         contents = file.read()
@@ -234,26 +206,7 @@ class storyMenu(resetQuestsMenu):
 
     def saveStory(self):
         self.saveQuests()
-        file = open(self.path + "/playerdata", "r")
-        contents = file.read()
-        file.close()
-
-        contentsBefore = contents.split("savedStory")[0]
-        contentsAfter = contents.split("savedTutorials")[1]
-        savedStoryString = contents.split("savedStory")[1].split("savedTutorials")[0].split("}")
-        savedStoryString.pop(-1)
-        
-        contentsToSave = contentsBefore + 'savedStory":['
-        for i in self.savedStory:
-            contentsToSave += '{"id":"' + i["id"] + '","isDone":' + i["isDone"] + ',"dialogWasShown":' + i["dialogWasShown"] + '},'
-        contentsToSave = contentsToSave[:-1] + '],'
-        contentsToSave += '"savedTutorials' + contentsAfter
-
-        file = open(self.path + "/playerdata", "w")
-        file.write(contentsToSave)
-        file.close()
-
-        self.hashFunction()
+        self.main.playerDataManager.saveData(self.savedStory, "savedStory")
                 
                 
     

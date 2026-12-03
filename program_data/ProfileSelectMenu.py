@@ -1,10 +1,10 @@
-import os
+from os import walk
 from ThiefMenu import menu
 class profileSelectMenu(menu):
     def __init__(self):
         super().__init__()
-        self.path = ""
         self.isAffectedBySaveChange = False
+        self.names = [" ", " ", " ", " "]
     
     def assignIconFunctions(self):
         self.icons["profile_0Button"].bindFunction(lambda : self.main.loadProfile("Profile_0"))
@@ -13,7 +13,6 @@ class profileSelectMenu(menu):
         self.icons["profile_3Button"].bindFunction(lambda : self.main.loadProfile("Profile_3"))
     
     def initialise(self, kwargs):
-        self.path = self.main.path
         self.names = [" ", " ", " ", " "]
         self.loadFiles()
 
@@ -24,7 +23,7 @@ class profileSelectMenu(menu):
 
     def loadFiles(self):
         profiles = []
-        for root, dirs, files in os.walk(self.path):
+        for root, dirs, files in walk(self.main.path):
             for i in dirs:
                 if i.startswith("Profile_") and len(i) == 9:
                     profiles.append(i)
@@ -35,7 +34,7 @@ class profileSelectMenu(menu):
 
     def loadFile(self, profile):
         try:
-            file = open(self.path + profile + "/name_", "r")
+            file = open(self.main.path + "/" + profile + "/name_", "r")
             nameData = file.read()
             file.close()
             return nameData[4:-1]

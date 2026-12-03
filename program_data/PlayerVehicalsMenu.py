@@ -17,12 +17,12 @@ class playerVehicalsMenu(menu):
         for i in ["Position", "Rotation"]:
             for x in ["X", "Y", "Z"]:
                 self.icons[f"vehical{i}{x}Entry"].bindFunctionToKeypress(self.saveVehicalTranlation)
-        self.icons["isBoughtOptionBox"].bindFunctionToKeypress(self.updateLoadedSkinData)
-        self.icons["currentVehicalOptionBox"].bindFunctionToKeypress(self.getCurrentVehicalToId)
-        self.icons["vanIsBoughtOptionBox"].bindFunctionToKeypress(self.setIsVanBought)
-        self.icons["vanCurrentSkinNameOptionBox"].bindFunctionToKeypress(self.equipSkinFromOptionBox)
+        self.icons["isBoughtOptionBox"].bindFunctionToChange(self.updateLoadedSkinData)
+        self.icons["currentVehicalOptionBox"].bindFunctionToChange(self.getCurrentVehicalToId)
+        self.icons["vanIsBoughtOptionBox"].bindFunctionToChange(self.setIsVanBought)
+        self.icons["vanCurrentSkinNameOptionBox"].bindFunctionToChange(self.equipSkinFromOptionBox)
         
-        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu(2))
+        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu("mainMenu"))
         self.icons["vanSkinListBox"].bindFunctionToChange(self.loadVanSkin)
         self.icons["skinShowButton"].bindFunction(lambda : self.displayPicture(True))
         self.icons["skinSelectButton"].bindFunction(self.equipSkin)
@@ -46,59 +46,11 @@ class playerVehicalsMenu(menu):
         self.loadVehicalPosition()
     
     def loadFile(self):
-        self.location = self.path + "\\playerdata"
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
-
-        self.preData = contents[0:3]
-
-        self.currentVehicleId = contents.split("currentVehicleId")[1].split(",")[0][2:]
-
-        savedPlayerVehicals = contents.split("savedVehicles")[1].split("savedVehicleSkins")[0].split("}")[:-1]
-        savedVanSkins = contents.split("savedVehicleSkins")[1].split("savedHouses")[0].split("}")[:-1]
-
-        savedStealableCar = contents.split("savedStealableCar")[1].split("savedCarParts")[0].split("}")[:-1]
-        savedCarParts = contents.split("savedCarParts")[1].split("savedContracts")[0].split("}")[:-1]
-
-        self.savedPlayerVehicals = []
-        for i in savedPlayerVehicals:
-            item = {"id" : "", "isBought" : "", "currentSkinName" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][2:]
-            item["isBought"] = i.split("isBought")[1].split(",")[0][2:]
-            item["currentSkinName"] = i.split("currentSkinName")[1].split(",")[0][3:-1]
-            self.savedPlayerVehicals.append(item)
-            
-        self.savedVanSkins = []
-        for i in savedVanSkins:
-            item = {"nameId" : "", "isBought" : ""}
-            item["nameId"] = i.split("nameId")[1].split(",")[0][3:-1]
-            item["isBought"] = i.split("isBought")[1].split(",")[0][2:]
-            self.savedVanSkins.append(item)
-
-        self.savedStealableCar = []
-        for i in savedStealableCar:
-            item = {"id" : "", "wasStolen" : "", "timeStolen" : ""}
-            item["id"] = i.split('"id"')[1].split(",")[0][2:-1]
-            item["wasStolen"] = i.split("wasStolen")[1].split(",")[0][2:]
-            item["timeStolen"] = i.split("timeStolen")[1].split(",")[0][2:]
-            self.savedStealableCar.append(item)
-
-        self.savedCarParts = []
-        for i in savedCarParts:
-            item = {"partName" : "", "carName" : "", "partId" : ""}
-            item["partName"] = i.split("partName")[1].split(",")[0][3:-1]
-            item["carName"] = i.split("carName")[1].split(",")[0][3:-1]
-            item["partId"] = i.split("partId")[1].split(",")[0][3:-1]
-            self.savedCarParts.append(item)
+        self.savedPlayerVehicals = self.main.playerDataManager.loadData("savedVehicles")
+        self.savedVanSkins = self.main.playerDataManager.loadData("savedVehicleSkins")
         
-        file = open(self.path + "/vehicleposition_", "r")
-        vehiclepositionData = file.read()[3:]
-        file.close()
-        
-        file = open(self.path + "/vehiclerotation_", "r")
-        vehiclerotationData = file.read()[3:]
-        file.close()
+        vehiclepositionData = self.main.readFile("vehicleposition_")[3:]
+        vehiclerotationData = self.main.readFile("vehiclerotation_")[3:]
 
         self.vehicalX = vehiclepositionData.split("x")[1].split(",")[0][2:]
         self.vehicalY = vehiclepositionData.split("y")[1].split(",")[0][2:]
@@ -155,15 +107,8 @@ class playerVehicalsMenu(menu):
             self.savePlayerData()
 
     def saveVehicalTranlation(self):
-        file = open(self.path + "/vehicleposition_", "w")
-        file.write(self.preData + '{"x":' + self.vehicalX + ',"y":' + self.vehicalY + ',"z":' + self.vehicalZ + '}')
-        file.close()
-        
-        file = open(self.path + "/vehiclerotation_", "w")
-        file.write(self.preData + '{"x":' + self.vehicalRotationX + ',"y":' + self.vehicalRotationY + ',"z":' + self.vehicalRotationZ + '}')
-        file.close()
-        
-        self.hashFunction()
+        self.main.writeFileStealth("vehicleposition_", "{" + f"\"x\":{self.vehicalX},\"y\":{self.vehicalY},\"z\":{self.vehicalZ}" + "}")
+        self.main.writeFile("vehiclerotation_", "{" + f"\"x\":{self.vehicalRotationX},\"y\":{self.vehicalRotationY},\"z\":{self.vehicalRotationZ}" + "}")
 
     def updateLoadedSkinData(self):
         if self.loadedSkin != None:
@@ -187,53 +132,10 @@ class playerVehicalsMenu(menu):
         
     def savePlayerData(self):
         self.getDataToSave()
-        
-        file = open(self.path + "/playerdata", "r")
-        content = file.read()
-        file.close()
 
-        contentsBefore = content.split("currentVehicleId")[0]
-        contentsAfter = content.split("isDoingTutorial")[1]
-        contentsToSave = contentsBefore + 'currentVehicleId":' + self.currentVehicleId + ',"isDoingTutorial' + contentsAfter
-        content = contentsToSave
-
-        contentsBefore = content.split("savedVehicles")[0]
-        contentsAfter = content.split("savedVehicleSkins")[1]
-        contentsToSave = contentsBefore + 'savedVehicles":['
-        for i in self.savedPlayerVehicals:
-            contentsToSave += '{"id":' + i["id"] + ',"isBought":' + i["isBought"] + ',"currentSkinName":"' + i["currentSkinName"] + '"},'
-        contentsToSave = contentsToSave[:-1] + '],'
-        contentsToSave += '"savedVehicleSkins' + contentsAfter
-        content = contentsToSave
-
-        contentsBefore = content.split("savedVehicleSkins")[0]
-        contentsAfter = content.split("savedHouses")[1]
-        contentsToSave = contentsBefore + 'savedVehicleSkins":['
-        for i in self.savedVanSkins:
-            contentsToSave += '{"nameId":"' + i["nameId"] + '","isBought":' + i["isBought"] + '},'
-        contentsToSave = contentsToSave[:-1] + '],'
-        contentsToSave += '"savedHouses' + contentsAfter
-            
-        '''
-        file = open(self.path + "/playerdata", "r")
-        contents = file.read()
-        file.close()
-        correct = True
-        for i in range(len(contentsToSave)):
-            if contentsToSave[i] != contents[i]:
-                print("different at : " + str(i) + "\nWhere :     " + str(contentsToSave[i-20:i+20]) + "\nShould be : " + str(contents[i-20:i+20]))
-                correct = False
-                break
-        print("Correct Yippee!") if correct else None
-        #'''
-
-        #'''
-        file = open(self.path + "/playerdata", "w")
-        file.write(contentsToSave)
-        file.close()
-        #'''
-
-        self.hashFunction()
+        self.main.playerDataManager.saveData(self.currentVehicleId, "currentVehicleId")
+        self.main.playerDataManager.saveData(self.savedPlayerVehicals, "savedVehicles")
+        self.main.playerDataManager.saveData(self.savedVanSkins, "savedVehicleSkins")
 
     def loadPictures(self):
         location = "editor_data/images/"

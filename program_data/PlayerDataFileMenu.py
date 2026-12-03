@@ -1,16 +1,19 @@
 from ThiefMenu import menu
 import subprocess
 class playerDataFileMenu(menu):
-    option = None
-    loadedItem = None
-    singleVarsShown = False
-    filters = {}
-    optionBoxIndexes = [12, 17]
-    filtersLoaded = False
+    def __init__(self):
+        super().__init__()
+        self.option = None
+        self.loadedItem = None
+        self.singleVarsShown = False
+        self.filters = {}
+        self.optionBoxIndexes = [12, 17]
+        self.filtersLoaded = False
 
     def assignIconFunctions(self):
-        self.icons["loadFileButton"].bindFunction(self.reload)
-        self.icons["saveFileButton"].bindFunction(self.saveFile)
+        self.icons["loadButton"].bindFunction(self.reload)
+        self.icons["saveButton"].bindFunction(self.saveFile)
+        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu("mainMenu"))
         self.icons["whatIsShownSwitchButton"].bindFunction(self.switchVariablesToLists)
         self.icons["multiVarListMenu"].bindFunctionToChange(self.getMultiVarOption)
         self.icons["multiVarContentsListMenu"].bindFunctionToChange(self.getMultiItemOption)
@@ -20,18 +23,15 @@ class playerDataFileMenu(menu):
         self.icons["filtersDisplayListbox"].bindFunctionToChange(self.removeFilter)
         self.icons["setAllButton"].bindFunction(self.setAllTo)
         self.icons["copyIdButton"].bindFunction(self.copyId)
+        self.icons["filterTypeOptionMenu"].bindFunctionToChange(self.getFilters)
+        self.icons["filterEntryBox"].bindFunctionToKeypress(self.getFilters)
     
     def initialise(self, kwargs):
         self.icons["fileEntry"].set("playerdata")
-        self.icons["filterTypeOptionMenu"].bindFunctionToKeypress(self.getFilters)
-        self.icons["filterEntryBox"].bindFunctionToKeypress(self.getFilters)
-        
-
 
         self.reload()
 
         self.loadSelectedMode()
-
         if self.option != None:
             self.loadMultiVarContents()
             if self.loadedItem != None:
@@ -44,319 +44,43 @@ class playerDataFileMenu(menu):
     def reload(self):
         targetFile = self.icons["fileEntry"].get()
         
-        self.location = self.path + "\\" + targetFile
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
-
-        self.preData = contents[0:3]
         self.dataSingleVariables = {
-            "cash" : contents.split("cash")[1].split(",")[0][2:],
-            "experience" : contents.split("experience")[1].split(",")[0][2:],
-            "skillPoints" : contents.split("skillPoints")[1].split(",")[0][2:],
-            "currentVehicleId" : contents.split("currentVehicleId")[1].split(",")[0][2:],
-            "isDoingTutorial" : contents.split("isDoingTutorial")[1].split(",")[0][2:],
-            "level" : contents.split("level")[1].split(",")[0][2:],
-            "hour" : contents.split("hour")[1].split(",")[0][2:],
-            "minutes" : contents.split("minutes")[1].split(",")[0][2:],
-            "day" : contents.split("day")[1].split(",")[0][2:],
-            "hardmode" : contents.split("hardmode")[1].split(",")[0][2:],
-            "isNewGamePlus" : contents.split("isNewGamePlus")[1].split(",")[0][2:],
-            "turnDay" : contents.split("turnDay")[1].split(",")[0][2:],
-            "savedKeyInCarStealer" : contents.split("savedKeyInCarStealer")[1].split(",")[0][3:-1],
-            "maxWarning" : contents.split("maxWarning")[1].split(",")[0][2:],
-            "timesNoticed" : contents.split("timesNoticed")[1].split(",")[0][2:],
-            "currentContract" : contents.split("currentContract")[1].split(",")[0][3:-1],
-            "isHousePurchased" : contents.split("isHousePurchased")[1].split(",")[0][2:],
-            "currentStolenCarId" : contents.split("currentStolenCarId")[1].split(":")[0][1:-2],
-        }
-
-        self.dataMultiVariables = {
-            "savedAuctions" : contents.split("savedAuctions")[1].split("savedSkills")[0],
-            "savedSkills" : contents.split("savedSkills")[1].split("savedLocations")[0],
-            "savedLocations" : contents.split("savedLocations")[1].split("savedAchievements")[0],
-            "savedAchievements" : contents.split("savedAchievements")[1].split("savedVehicles")[0],
-            "savedVehicles" : contents.split("savedVehicles")[1].split("savedVehicleSkins")[0],
-            "savedVehicleSkins" : contents.split("savedVehicleSkins")[1].split("savedHouses")[0],
-            "savedHouses" : contents.split("savedHouses")[1].split("savedHouseHints")[0],
-            "savedHouseHints" : contents.split("savedHouseHints")[1].split("savedStealableCar")[0],
-            "savedStealableCar" : contents.split("savedStealableCar")[1].split("savedCarParts")[0],
-            "savedCarParts" : contents.split("savedCarParts")[1].split("savedContracts")[0],
-            "savedContracts" : contents.split("savedContracts")[1].split("savedStory")[0],
-            "savedStory" : contents.split("savedStory")[1].split("savedTutorials")[0],
-            "savedTutorials" : contents.split("savedTutorials")[1].split("stolenItemsSaved")[0],
-            "stolenItemsSaved" : contents.split("stolenItemsSaved")[1].split("doorsSaved")[0],
-            "doorsSaved" : contents.split("doorsSaved")[1].split("wallsSaved")[0],
-            "wallsSaved" : contents.split("wallsSaved")[1].split("currentStolenCarId")[0],
+            "cash" : None,
+            "experience" : None,
+            "skillPoints" : None,
+            "currentVehicleId" : None,
+            "isDoingTutorial" : None,
+            "level" : None,
+            "hour" : None,
+            "minutes" : None,
+            "day" : None,
+            "hardmode" : None,
+            "isNewGamePlus" : None,
+            "turnDay" : None,
+            "savedKeyInCarStealer" : None,
+            "maxWarning" : None,
+            "timesNoticed" : None,
+            "currentContract" : None,
+            "isHousePurchased" : None,
+            "currentStolenCarId" : None,
         }
         
-        for i in self.dataMultiVariables.keys():
-            self.dataMultiVariables[i] = self.dataMultiVariables[i].split("}")[:-1]
-            
-        savedAuctions = []
-        for i in self.dataMultiVariables["savedAuctions"]:
-            item = {"id" : 0, "isFav" : "", "isDone" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][2:]
-            item["isFav"] = i.split("isFav")[1].split(",")[0][2:]
-            item["isDone"] = i.split("isDone")[1].split(",")[0][2:]
-            savedAuctions.append(item)
-        self.dataMultiVariables["savedAuctions"] = savedAuctions
+        self.dataMultiVariables = self.main.playerDataManager.loadData()
 
-        savedSkills = []
-        for i in self.dataMultiVariables["savedSkills"]:
-            item = {"id" : 0, "isBought" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][3:-1]
-            item["isBought"] = i.split("isBought")[1].split(",")[0][2:]
-            savedSkills.append(item)
-        self.dataMultiVariables["savedSkills"] = savedSkills
-
-        savedLocations = []
-        for i in self.dataMultiVariables["savedLocations"]:
-            item = {"id" : 0, "alertPercent" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][3:-1]
-            item["alertPercent"] = i.split("alertPercent")[1].split(",")[0][2:]
-            savedLocations.append(item)
-        self.dataMultiVariables["savedLocations"] = savedLocations
-
-        savedAchievements = []
-        for i in self.dataMultiVariables["savedAchievements"]:
-            item = {"id" : 0, "currentProgress" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][3:-1]
-            item["currentProgress"] = i.split("currentProgress")[1].split(",")[0][2:]
-            savedAchievements.append(item)
-        self.dataMultiVariables["savedAchievements"] = savedAchievements
-
-        savedVehicles = []
-        for i in self.dataMultiVariables["savedVehicles"]:
-            item = {"id" : 0, "isBought" : "", "currentSkinName" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][2:]
-            item["isBought"] = i.split("isBought")[1].split(",")[0][2:]
-            item["currentSkinName"] = i.split("currentSkinName")[1].split(",")[0][3:-1]
-            savedVehicles.append(item)
-        self.dataMultiVariables["savedVehicles"] = savedVehicles
-
-        savedVehicleSkins = []
-        for i in self.dataMultiVariables["savedVehicleSkins"]:
-            item = {"nameId" : "", "isBought" : ""}
-            item["nameId"] = i.split("nameId")[1].split(",")[0][3:-1]
-            item["isBought"] = i.split("isBought")[1].split(",")[0][2:]
-            savedVehicleSkins.append(item)
-        self.dataMultiVariables["savedVehicleSkins"] = savedVehicleSkins
-
-        savedHouses = []
-        for i in self.dataMultiVariables["savedHouses"]:
-            item = {"id" : "", "isKnown" : "", "paranoidPercent" : "", "isFav" : "", "firstRoutineSectionKnown" : "", "secondRoutineSectionKnown" : "", "thirdRoutineSectionKnown" : "", "fourthRoutineSectionKnown" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][3:-1]
-            item["isKnown"] = i.split("isKnown")[1].split(",")[0][2:]
-            item["paranoidPercent"] = i.split("paranoidPercent")[1].split(",")[0][2:]
-            item["isFav"] = i.split("isFav")[1].split(",")[0][2:]
-            item["firstRoutineSectionKnown"] = i.split("firstRoutineSectionKnown")[1].split(",")[0][2:]
-            item["secondRoutineSectionKnown"] = i.split("secondRoutineSectionKnown")[1].split(",")[0][2:]
-            item["thirdRoutineSectionKnown"] = i.split("thirdRoutineSectionKnown")[1].split(",")[0][2:]
-            item["fourthRoutineSectionKnown"] = i.split("fourthRoutineSectionKnown")[1].split(",")[0][2:]
-            savedHouses.append(item)
-        self.dataMultiVariables["savedHouses"] = savedHouses
-
-        savedHouseHints = []
-        for i in self.dataMultiVariables["savedHouseHints"]:
-            item = {"id" : "", "isKnown" : "", "isDone" : "", "wasSeen" : "", "currentProgress" : "", "cameraUnlockDay" : "", "cameraUnlockHour" : ""}
-            item["id"] = i.split('"id"')[1].split(",")[0][2:-1]
-            item["isKnown"] = i.split("isKnown")[1].split(",")[0][2:]
-            item["isDone"] = i.split("isDone")[1].split(",")[0][2:]
-            item["wasSeen"] = i.split("wasSeen")[1].split(",")[0][2:]
-            item["currentProgress"] = i.split("currentProgress")[1].split(",")[0][2:]
-            item["cameraUnlockDay"] = i.split("cameraUnlockDay")[1].split(",")[0][2:]
-            item["cameraUnlockHour"] = i.split("cameraUnlockHour")[1].split(",")[0][2:]
-            savedHouseHints.append(item)
-        self.dataMultiVariables["savedHouseHints"] = savedHouseHints
-
-        savedStealableCar = []
-        for i in self.dataMultiVariables["savedStealableCar"]:
-            item = {"id" : "", "wasStolen" : "", "timeStolen" : ""}
-            item["id"] = i.split('"id"')[1].split(",")[0][2:-1]
-            item["wasStolen"] = i.split("wasStolen")[1].split(",")[0][2:]
-            item["timeStolen"] = i.split("timeStolen")[1].split(",")[0][2:]
-            savedStealableCar.append(item)
-        self.dataMultiVariables["savedStealableCar"] = savedStealableCar
-
-        savedCarParts = []
-        for i in self.dataMultiVariables["savedCarParts"]:
-            item = {"partName" : "", "carName" : "", "partId" : ""}
-            item["partName"] = i.split("partName")[1].split(",")[0][3:-1]
-            item["carName"] = i.split("carName")[1].split(",")[0][3:-1]
-            item["partId"] = i.split("partId")[1].split(",")[0][3:-1]
-            savedCarParts.append(item)
-        self.dataMultiVariables["savedCarParts"] = savedCarParts
-
-        savedContracts = []
-        for i in self.dataMultiVariables["savedContracts"]:
-            item = {"id" : "", "reputationPoints" : "", "isDone" : "", "isTaken" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][3:-1]
-            item["reputationPoints"] = i.split("reputationPoints")[1].split(",")[0][2:]
-            item["isDone"] = i.split("isDone")[1].split(",")[0][2:]
-            item["isTaken"] = i.split("isTaken")[1].split(",")[0][2:]
-            savedContracts.append(item)
-        self.dataMultiVariables["savedContracts"] = savedContracts
-
-        savedStory = []
-        for i in self.dataMultiVariables["savedStory"]:
-            item = {"id" : "", "isDone" : "", "dialogWasShown" : ""}
-            item["id"] = i.split('"id"')[1].split(",")[0][2:-1]
-            item["isDone"] = i.split("isDone")[1].split(",")[0][2:]
-            item["dialogWasShown"] = i.split("dialogWasShown")[1].split(",")[0][2:]
-            savedStory.append(item)
-        self.dataMultiVariables["savedStory"] = savedStory
-
-        savedTutorials = []
-        for i in self.dataMultiVariables["savedTutorials"]:
-            item = {"id" : "", "isKnown" : "", "wasShown" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][3:-1]
-            item["isKnown"] = i.split("isKnown")[1].split(",")[0][2:]
-            item["wasShown"] = i.split("wasShown")[1].split(",")[0][2:]
-            savedTutorials.append(item)
-        self.dataMultiVariables["savedTutorials"] = savedTutorials
-
-        stolenItemsSaved = []
-        for i in self.dataMultiVariables["stolenItemsSaved"]:
-            item = {"id" : ""}
-            item["id"] = i.split("id")[1].split(",")[0][3:-1]
-            stolenItemsSaved.append(item)
-        self.dataMultiVariables["stolenItemsSaved"] = stolenItemsSaved
-
-        doorsSaved = []
-        for i in self.dataMultiVariables["doorsSaved"]:
-            item = {"id" : "", "isOpen" : "", "isLocked" : "", "isBroken" : "", "isTooled" : ""}
-            item["id"] = i.split('"id"')[1].split(",")[0][2:-1]
-            item["isOpen"] = i.split("isOpen")[1].split(",")[0][2:]
-            item["isLocked"] = i.split("isLocked")[1].split(",")[0][2:]
-            item["isBroken"] = i.split("isBroken")[1].split(",")[0][2:]
-            item["isTooled"] = i.split("isTooled")[1].split(",")[0][2:]
-            doorsSaved.append(item)
-        self.dataMultiVariables["doorsSaved"] = doorsSaved
-
-        wallsSaved = []
-        for i in self.dataMultiVariables["wallsSaved"]:
-            item = {"id" : "", "wallpaperName" : ""}
-            item["id"] = i.split('"id"')[1].split(",")[0][2:-1]
-            item["wallpaperName"] = i.split("wallpaperName")[1].split(",")[0][3:-1]
-            wallsSaved.append(item)
-        self.dataMultiVariables["wallsSaved"] = wallsSaved
+        for i in self.dataSingleVariables:
+            self.dataSingleVariables[i] = self.dataMultiVariables.pop(i)
 
 
     def saveFile(self):
-        content = self.preData + "{"
-        keysFromSingle = list(self.dataSingleVariables.keys())
-        keysFromMulti = list(self.dataMultiVariables.keys())
+        dataDict = self.main.playerDataManager.loadData()
         
-        for i in range(12):
-            content += '"' + keysFromSingle[i] + '":' + self.dataSingleVariables[keysFromSingle[i]] + ","
-        content += '"savedKeyInCarStealer":"' + self.dataSingleVariables["savedKeyInCarStealer"] + '",'
-        for i in range(13, 15):
-            content += '"' + keysFromSingle[i] + '":' + self.dataSingleVariables[keysFromSingle[i]] + ","
-        content += '"currentContract":"' + self.dataSingleVariables["currentContract"] + '",'
-        for i in range(16, 17):
-            content += '"' + keysFromSingle[i] + '":' + self.dataSingleVariables[keysFromSingle[i]] + ","
+        for i in self.dataSingleVariables:
+            dataDict[i] = self.dataSingleVariables[i]
 
-        
-        content += '"savedAuctions":['
-        for i in self.dataMultiVariables["savedAuctions"]:
-            content += '{"id":' + i["id"] + ',"isFav":' + i["isFav"] + ',"isDone":' + i["isDone"] + '},'
-        content = content[:-1] + '],'
+        for i in self.dataMultiVariables:
+            dataDict[i] = self.dataMultiVariables[i]
 
-        content += '"savedSkills":['
-        for i in self.dataMultiVariables["savedSkills"]:
-            content += '{"id":"' + i["id"] + '","isBought":' + i["isBought"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"savedLocations":['
-        for i in self.dataMultiVariables["savedLocations"]:
-            content += '{"id":"' + i["id"] + '","alertPercent":' + i["alertPercent"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"savedAchievements":['
-        for i in self.dataMultiVariables["savedAchievements"]:
-            content += '{"id":"' + i["id"] + '","currentProgress":' + i["currentProgress"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"savedVehicles":['
-        for i in self.dataMultiVariables["savedVehicles"]:
-            content += '{"id":' + i["id"] + ',"isBought":' + i["isBought"] + ',"currentSkinName":"' + i["currentSkinName"] + '"},'
-        content = content[:-1] + '],'
-
-        content += '"savedVehicleSkins":['
-        for i in self.dataMultiVariables["savedVehicleSkins"]:
-            content += '{"nameId":"' + i["nameId"] + '","isBought":' + i["isBought"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"savedHouses":['
-        for i in self.dataMultiVariables["savedHouses"]:
-            content += '{"id":"' + i["id"] + '","isKnown":' + i["isKnown"] + ',"paranoidPercent":' + i["paranoidPercent"] + ',"isFav":' + i["isFav"] + ',"firstRoutineSectionKnown":' + i["firstRoutineSectionKnown"] + ',"secondRoutineSectionKnown":' + i["secondRoutineSectionKnown"] + ',"thirdRoutineSectionKnown":' + i["thirdRoutineSectionKnown"] + ',"fourthRoutineSectionKnown":' + i["fourthRoutineSectionKnown"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"savedHouseHints":['
-        for i in self.dataMultiVariables["savedHouseHints"]:
-            content += '{"id":"' + i["id"] + '","isKnown":' + i["isKnown"] + ',"isDone":' + i["isDone"] + ',"wasSeen":' + i["wasSeen"] + ',"currentProgress":' + i["currentProgress"] + ',"cameraUnlockDay":' + i["cameraUnlockDay"] + ',"cameraUnlockHour":' + i["cameraUnlockHour"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"savedStealableCar":['
-        for i in self.dataMultiVariables["savedStealableCar"]:
-            content += '{"id":"' + i["id"] + '","wasStolen":' + i["wasStolen"] + ',"timeStolen":' + i["timeStolen"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"savedCarParts":['
-        for i in self.dataMultiVariables["savedCarParts"]:
-            content += '{"partName":"' + i["partName"] + '","carName":"' + i["carName"] + '","partId":"' + i["partId"] + '"},'
-        content = content[:-1] + '],'
-
-        content += '"savedContracts":['
-        for i in self.dataMultiVariables["savedContracts"]:
-            content += '{"id":"' + i["id"] + '","reputationPoints":' + i["reputationPoints"] + ',"isDone":' + i["isDone"] + ',"isTaken":' + i["isTaken"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"savedStory":['
-        for i in self.dataMultiVariables["savedStory"]:
-            content += '{"id":"' + i["id"] + '","isDone":' + i["isDone"] + ',"dialogWasShown":' + i["dialogWasShown"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"savedTutorials":['
-        for i in self.dataMultiVariables["savedTutorials"]:
-            content += '{"id":"' + i["id"] + '","isKnown":' + i["isKnown"] + ',"wasShown":' + i["wasShown"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"stolenItemsSaved":['
-        for i in self.dataMultiVariables["stolenItemsSaved"]:
-            content += '{"id":"' + i["id"] + '"},'
-        content = content[:-1] + '],'
-
-        content += '"doorsSaved":['
-        for i in self.dataMultiVariables["doorsSaved"]:
-            content += '{"id":"' + i["id"] + '","isOpen":' + i["isOpen"] + ',"isLocked":' + i["isLocked"] + ',"isBroken":' + i["isBroken"] + ',"isTooled":' + i["isTooled"] + '},'
-        content = content[:-1] + '],'
-
-        content += '"wallsSaved":['
-        for i in self.dataMultiVariables["wallsSaved"]:
-            content += '{"id":"' + i["id"] + '","wallpaperName":"' + i["wallpaperName"] + '"},'
-        content = content[:-1] + '],'
-
-        content += '"currentStolenCarId":"' + self.dataSingleVariables["currentStolenCarId"] + '"}'
-
-        '''
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
-        correct = True
-        for i in range(len(content)):
-            if content[i] != contents[i]:
-                print("different at : " + str(i) + "\nWhere :     " + str(content[i-20:i+20]) + "\nShould be : " + str(contents[i-20:i+20]))
-                correct = False
-                break
-        print("Correct Yippee!") if correct else None
-        #'''
-        file = open(self.location, "w")
-        file.write(content)
-        file.close()
-
-        self.hashFunction()
+        self.main.playerDataManager.saveData(dataDict)
 
     def switchVariablesToLists(self):
         self.singleVarsShown = not self.singleVarsShown
@@ -419,9 +143,11 @@ class playerDataFileMenu(menu):
             self.icons["singleVarLabel"+str(i+1)].set(keysList[i])
             if i in self.optionBoxIndexes:
                 self.icons["singleVarEntry"+str(i+1)].setSelectedOption(self.dataSingleVariables[keysList[i]])
+
+                self.icons["singleVarEntry"+str(i+1)].bindFunctionToChange(self.saveData)
             else:
                 self.icons["singleVarEntry"+str(i+1)].set(self.dataSingleVariables[keysList[i]])
-            self.icons["singleVarEntry"+str(i+1)].bindFunctionToKeypress(self.saveData)
+                self.icons["singleVarEntry"+str(i+1)].bindFunctionToKeypress(self.saveData)
 
     def loadMultiVariables(self):
         self.icons["whatIsShownLabel"].set("Showing lists")

@@ -1,22 +1,23 @@
 from ThiefMenu import menu
 class otherFilesMenu(menu):
     def assignIconFunctions(self):
-        self.icons["loadFileButtons"].bindFunction(self.reload)
-        self.icons["saveFileButtons"].bindFunction(self.saveFiles)
+        self.icons["loadButton"].bindFunction(self.reload)
+        self.icons["saveButton"].bindFunction(self.saveFiles)
         self.icons["slotsList"].bindFunctionToChange(self.loadSlottedItem)
         self.icons["copyPositionButton"].bindFunction(self.main.copyItemPosition)
         self.icons["pastePositionButton"].bindFunction(self.main.pasteItemPosition)
-        self.icons["nameEntry"].bindFunctionToKeypress(lambda index : self.saveItem("name"))
-        self.icons["positionXEntry"].bindFunctionToKeypress(lambda index : self.saveItem("playX"))
-        self.icons["positionYEntry"].bindFunctionToKeypress(lambda index : self.saveItem("playY"))
-        self.icons["positionZEntry"].bindFunctionToKeypress(lambda index : self.saveItem("playZ"))
-        self.icons["sceneEntry"].bindFunctionToKeypress(lambda index : self.saveItem("scene"))
-        self.icons["vehicalPositionXEntry"].bindFunctionToKeypress(lambda index : self.saveItem("vehX"))
-        self.icons["vehicalPositionYEntry"].bindFunctionToKeypress(lambda index : self.saveItem("vehY"))
-        self.icons["vehicalPositionZEntry"].bindFunctionToKeypress(lambda index : self.saveItem("vehZ"))
-        self.icons["vehicalRotationXEntry"].bindFunctionToKeypress(lambda index : self.saveItem("vehRX"))
-        self.icons["vehicalRotationYEntry"].bindFunctionToKeypress(lambda index : self.saveItem("vehRY"))
-        self.icons["vehicalRotationZEntry"].bindFunctionToKeypress(lambda index : self.saveItem("vehRZ"))
+        self.icons["nameEntry"].bindFunctionToKeypress(lambda : self.saveItem("name"))
+        self.icons["positionXEntry"].bindFunctionToKeypress(lambda : self.saveItem("playX"))
+        self.icons["positionYEntry"].bindFunctionToKeypress(lambda : self.saveItem("playY"))
+        self.icons["positionZEntry"].bindFunctionToKeypress(lambda : self.saveItem("playZ"))
+        self.icons["sceneEntry"].bindFunctionToKeypress(lambda : self.saveItem("scene"))
+        self.icons["vehicalPositionXEntry"].bindFunctionToKeypress(lambda : self.saveItem("vehX"))
+        self.icons["vehicalPositionYEntry"].bindFunctionToKeypress(lambda : self.saveItem("vehY"))
+        self.icons["vehicalPositionZEntry"].bindFunctionToKeypress(lambda : self.saveItem("vehZ"))
+        self.icons["vehicalRotationXEntry"].bindFunctionToKeypress(lambda : self.saveItem("vehRX"))
+        self.icons["vehicalRotationYEntry"].bindFunctionToKeypress(lambda : self.saveItem("vehRY"))
+        self.icons["vehicalRotationZEntry"].bindFunctionToKeypress(lambda : self.saveItem("vehRZ"))
+        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu("mainMenu"))
 
     def initialise(self, kwargs):
         self.reload()
@@ -30,44 +31,24 @@ class otherFilesMenu(menu):
         
 
     def reload(self):
-        file = open(self.path + "/name_", "r")
-        nameData = file.read()
-        file.close()
-        
-        file = open(self.path + "/position_", "r")
-        positionData = file.read()[3:]
-        file.close()
-        
-        file = open(self.path + "/scene_", "r")
-        self.sceneData = file.read()[4:-1]
-        file.close()
-        
-        file = open(self.path + "/slottedItems", "r")
-        slottedItemsData = file.read()[3:]
-        file.close()
-        
-        file = open(self.path + "/vehicleposition_", "r")
-        vehiclepositionData = file.read()[3:]
-        file.close()
-        
-        file = open(self.path + "/vehiclerotation_", "r")
-        vehiclerotationData = file.read()[3:]
-        file.close()
-        
-        self.preData = nameData[:3]
-        self.nameData = nameData[4:-1]
+        self.nameData = self.main.readFile("name_")[4:-1]
+        positionData = self.main.readFile("position_")[3:]
+        self.sceneData = self.main.readFile("scene_")[4:-1]
+        slottedItemsData = self.main.readFile("slottedItems")[3:]
+        vehiclePositionData = self.main.readFile("vehicleposition_")[3:]
+        vehicleRotationData = self.main.readFile("vehiclerotation_")[3:]
 
         self.playerX = positionData.split("x")[1].split(",")[0][2:]
         self.playerY = positionData.split("y")[1].split(",")[0][2:]
         self.playerZ = positionData.split("z")[1].split(",")[0][2:-1]
 
-        self.vehicalX = vehiclepositionData.split("x")[1].split(",")[0][2:]
-        self.vehicalY = vehiclepositionData.split("y")[1].split(",")[0][2:]
-        self.vehicalZ = vehiclepositionData.split("z")[1].split(",")[0][2:-1]
+        self.vehicalX = vehiclePositionData.split("x")[1].split(",")[0][2:]
+        self.vehicalY = vehiclePositionData.split("y")[1].split(",")[0][2:]
+        self.vehicalZ = vehiclePositionData.split("z")[1].split(",")[0][2:-1]
 
-        self.vehicalRotationX = vehiclerotationData.split("x")[1].split(",")[0][2:]
-        self.vehicalRotationY = vehiclerotationData.split("y")[1].split(",")[0][2:]
-        self.vehicalRotationZ = vehiclerotationData.split("z")[1].split(",")[0][2:-1]
+        self.vehicalRotationX = vehicleRotationData.split("x")[1].split(",")[0][2:]
+        self.vehicalRotationY = vehicleRotationData.split("y")[1].split(",")[0][2:]
+        self.vehicalRotationZ = vehicleRotationData.split("z")[1].split(",")[0][2:-1]
 
         slottedItemsData = slottedItemsData.split("}")[:-2]
         self.slottedItemsData = []
@@ -96,44 +77,24 @@ class otherFilesMenu(menu):
         self.icons["vehicalRotationZEntry"].set(self.vehicalRotationZ)
 
     def saveFiles(self):
-        file = open(self.path + "/name_", "w")
-        file.write(self.preData + '"' + self.nameData + '"')
-        file.close()
+        self.main.writeFileStealth("name_", f"\"{self.nameData}\"")
+        self.main.writeFileStealth("position_", "{" + f"\"x\":{self.playerX},\"y\":{self.playerY},\"z\":{self.playerZ}" + "}")
+        self.main.writeFileStealth("scene_", f"\"{self.sceneData}\"")
         
-        
-        file = open(self.path + "/position_", "w")
-        file.write(self.preData + '{"x":' + self.playerX + ',"y":' + self.playerY + ',"z":' + self.playerZ + '}')
-        file.close()
-        
-        file = open(self.path + "/scene_", "w")
-        file.write(self.preData + '"' + self.sceneData + '"')
-        file.close()
-        
-        content = self.preData + '{"savedItems":['
+        content = "{\"savedItems\":["
         for i in self.slottedItemsData:
-            content += '{"slotId":' + i["slotId"] + ',"itemId":"' + i["itemId"] + '"},'
-        file = open(self.path + "/slottedItems", "w")
-        file.write(content[:-1] + ']}')
-        file.close()
-        
-        file = open(self.path + "/vehicleposition_", "w")
-        file.write(self.preData + '{"x":' + self.vehicalX + ',"y":' + self.vehicalY + ',"z":' + self.vehicalZ + '}')
-        file.close()
-        
-        file = open(self.path + "/vehiclerotation_", "w")
-        file.write(self.preData + '{"x":' + self.vehicalRotationX + ',"y":' + self.vehicalRotationY + ',"z":' + self.vehicalRotationZ + '}')
-        file.close()
-        
-        self.hashFunction()
-    
+            content += "{" + f"\"slotId\":{i['slotId']},\"itemId\":\"{i['itemId']}\"" + "},"
+        self.main.writeFileStealth("slottedItems", f"{content[:-1]}]" + "}")
+        self.main.writeFileStealth("vehicleposition_", "{" + f"\"x\":{self.vehicalX},\"y\":{self.vehicalY},\"z\":{self.vehicalZ}" + "}")
+        self.main.writeFile("vehiclerotation_", "{" + f"\"x\":{self.vehicalRotationX},\"y\":{self.vehicalRotationY},\"z\":{self.vehicalRotationZ}" + "}")
 
-    def loadSlottedItem(self, root):
+    def loadSlottedItem(self):
         if not self.quickAccessEntryLoaded:
-            self.icons["slotIdLabel"].activate(root, self.theme)
-            self.icons["itemIdLabel"].activate(root, self.theme)
-            self.icons["slotIdDisplayLabel"].activate(root, self.theme)
-            self.icons["itemIdEntry"].activate(root, self.theme)
-            self.icons["itemIdEntry"].bindFunctionToKeypress(lambda index : self.saveItem("slot"))
+            self.icons["slotIdLabel"].activate(self.main.root, self.theme)
+            self.icons["itemIdLabel"].activate(self.main.root, self.theme)
+            self.icons["slotIdDisplayLabel"].activate(self.main.root, self.theme)
+            self.icons["itemIdEntry"].activate(self.main.root, self.theme)
+            self.icons["itemIdEntry"].bindFunctionToKeypress(lambda : self.saveItem("slot"))
             self.quickAccessEntryLoaded = True
         self.itemIndex = self.icons["slotsList"].getIndex()
         if len(self.itemIndex) == 0:

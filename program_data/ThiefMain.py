@@ -1,103 +1,80 @@
-import sys
+from sys import path
 classPath = __file__.split(__file__.split("\\")[-2])[0]
-sys.path.append(classPath + "program_data/framework")
+path.append(classPath + "program_data/framework")
 from Main import main
 from sorting import Sort
 from time import time
+from PlayerDataManager import playerDataManager
+from ItemsDataManager import itemsDataManager
+from tkinter import Tk, Label, Button
 
 class main(main):
-    itemPosition = None
-    profile = ""
-    oldHash = 0
-    changeRaised = False
-    sortClass = Sort()
-    settingsDictionary = {}
-    path = ""
-
     def __init__(self, title, geometry):
         super().__init__(title, geometry)
+        self.itemPosition = None
+        self.profile = ""
+        self.oldHash = 0
+        self.changeRaised = False
+        self.sortClass = Sort()
+        self.settingsDictionary = {}
+        self.path = ""
+        self.playerDataManager = playerDataManager(self)
+        self.itemsDataManager = itemsDataManager(self)
 
     def initialise(self):
         super().initialise()
         #self.root.iconbitmap(classPath + "/editor_data/images/icon32.ico")
-        self.root.bind('<FocusIn>', lambda event: self.checkSaveChange())
+        self.root.bind('<FocusIn>', lambda event : self.checkSaveChange())
         self.root.resizable(False, False)
 
-    def activate(self):
-        self.initialise()
+    def activate(self, startingMenuKey):
         self.loadSettings()
-        self.loadTheme()
-        self.currentMenu = self.menus[self.currentMenuIndex]
-        self.currentMenu.activate(self, self.theme, self.path + "/" + self.profile, self.updateHash, self.sortClass.sortListByKey, self.getSettings)
-
-
+        super().activate(startingMenuKey)
+        
     def reloadMenu(self):
         self.loadSettings()
-        self.loadTheme()
-        self.currentMenu.deactivate()
-        self.currentMenu.activate(self, self.theme, self.path + "/" + self.profile, self.updateHash, self.sortClass.sortListByKey, self.getSettings)
+        super().reloadMenu()
 
-    def changeMenu(self, targetIndex):
+    def changeMenu(self, targetMenu, ignoreHistory=True):
         self.loadSettings()
-        self.loadTheme()
-        self.menus[self.currentMenuIndex].deactivate()
-        self.currentMenuIndex = targetIndex
-        self.currentMenu = self.menus[targetIndex]
-        self.currentMenu.activate(self, self.theme, self.path + "/" + self.profile, self.updateHash, self.sortClass.sortListByKey, self.getSettings)
-
+        super().changeMenu(targetMenu, ignoreHistory)
+        
     def loadProfile(self, profile):
         self.profile = profile
         try:
-            file = open(self.path + "/" + self.profile + "/name_", "r")
-            nameData = file.read()
-            file.close()
+            self.readFile("name_")
         except:
             self.changeProfile()
             return None
-        file = open("editor_data/loadedProfile.txt", "w")
-        file.write(profile)
-        file.close()
-        self.changeMenu(2)
-        
+        self.writeEditorFile("loadedProfile", profile)
+        self.changeMenu("mainMenu")
 
     def checkForProfile(self):
         try:
-            file = open("editor_data/loadedProfile.txt", "r")
-            profile = file.read()
-            file.close()
+            profile = self.readEditorFile("loadedProfile")
         except:
-            file = open("editor_data/loadedProfile.txt", "w")
-            file.write("None")
             profile = "None"
-            file.close()
+            self.writeEditorFile("loadedProfile", profile)
         if profile != "None":
             self.loadProfile(profile)
         else:
-            self.changeMenu(1)
+            self.changeMenu("profileSelectMenu")
 
     def changeProfile(self):
-        file = open("editor_data/loadedProfile.txt", "w")
-        file.write("None")
-        file.close()
-        self.profile = ""
-        self.changeMenu(1)
+        self.profile = "None"
+        self.writeEditorFile("loadedProfile", self.profile)
+        self.playerDataManager.profile = ""
+        self.changeMenu("profileSelectMenu")
 
     def changeSavePath(self):
-        file = open("editor_data/savePath.txt", "w")
-        file.write("")
-        file.close()
-        self.path = ""
-        file = open("editor_data/loadedProfile.txt", "w")
-        file.write("None")
-        file.close()
-        self.profile = ""
-        self.changeMenu(0)
+        self.writeEditorFile("savePath", "")
+        self.profile = "None"
+        self.writeEditorFile("loadedProfile", self.profile)
+        self.changeMenu("setUpMenu")
 
     def getSavePath(self):
         try:
-            file = open("editor_data/savePath.txt", "r")
-            self.path = file.read()
-            file.close()
+            self.path = self.readEditorFile("savePath")
             return self.path
         except:
             return None
@@ -111,7 +88,7 @@ class main(main):
         self.currentMenu.pastePosition(self.itemPosition)
 
     def checkSaveChange(self):
-        if self.currentMenu.isAffectedBySaveChange:
+        if self.currentMenu.isAffectedBySaveChange and self.settingsDictionary["changeWarning"]["value"] == "True":
             if self.changeRaised:
                 try:
                     self.errorRoot.state()
@@ -124,7 +101,7 @@ class main(main):
                 newHash = self.hashSave()
                 if self.oldHash != newHash and not (self.oldHash == 0 or self.oldHash == None):
                     self.raiseChange()
-                self.oldHash = newHash
+                self.updateHash()
 
     def raiseChange(self):
         self.changeRaised = True
@@ -147,53 +124,89 @@ class main(main):
         newHash = self.hashSave()
         self.changeRaised = False
         self.errorRoot.destroy()
+
+    def readFile(self, fileName):
+        file = open(f"{self.getPath()}/{fileName}", "r")
+        data = file.read()
+        file.close()
+        return data
+
+    def readEditorFile(self, fileName):
+        file = open(f"editor_data/{fileName}.txt", "r")
+        data = file.read()
+        file.close()
+        return data
+
+    def writeFile(self, fileName, content):
+        #'''
+        file = open(f"{self.getPath()}/{fileName}", "r")
+        contents = file.read()[3:]
+        file.close()
+        correct = True
+        for i in range(len(content)):
+            if content[i] != contents[i]:
+                print("different at : " + str(i) + "\nWhere :     " + str(content[i-20:i+20]) + "\nShould be : " + str(contents[i-20:i+20]))
+                correct = False
+                break
+        print("Correct Yippee!") if correct else None
+        #'''
+        #self.writeFileStealth(fileName, content)
+        self.updateHash()
+
+    def writeFileStealth(self, fileName, content):
+        file = open(self.getPath() + "/" + fileName, "w")
+        file.write("ï»¿" + content)
+        file.close()
+
+    def writeEditorFile(self, fileName, content):
+        file = open(f"editor_data/{fileName}.txt", "w")
+        file.write(content)
+        file.close()
         
     def updateHash(self):
         self.oldHash = self.hashSave()
+        print("Hash updated!")
 
     def hashSave(self):
         if len(self.path) > 0 and len(self.profile) > 0:
             files = ["items", "playerdata", "name_", "position_", "scene_", "slottedItems", "vehicleposition_", "vehiclerotation_"]
             hashTotal = ""
             for i in files:
-                file = open(self.path + "\\" + self.profile + "\\" + i, "r")
-                contents = file.read()
-                file.close()
-
-                hashTotal += contents
+                hashTotal += self.readFile(i)
             return hash(hashTotal)
 
     def assignSortingClass(self, sort):
         self.sort = sort
 
     def loadSettings(self):
-        self.settingsDictionary = {}
-        file = open("editor_data/settings.txt", "r")
-        contents = file.read()
-        file.close()
+        self.settingsDictionary = self.parseSettings(self.readEditorFile("settings"))
 
+    def parseSettings(self, contents):
+        settingsDictionary = {}
         contents = contents.split("\n")[:-1]
         for i in contents:
             i = i.split(":")
-            item = {"value" : i[1], "description" : i[2], "possibleValues" : []}
-            for x in range(3, len(i)):
+            item = {"name": i[0], "id" : i[1], "value" : i[2], "description" : i[3], "possibleValues" : []}
+            for x in range(4, len(i)):
                 item["possibleValues"].append(i[x])
-            self.settingsDictionary.update({i[0] : item})
+            settingsDictionary.update({item["id"] : item})
+        return settingsDictionary
 
     def getSettings(self):
         return self.settingsDictionary
 
-    def loadMenuWithItem(self, menuIndex, inbound, default, itemId):
+    def loadMenuWithItem(self, menuKey, default, itemId):
         if itemId == None or default == None:
             return None
         self.loadSettings()
         self.loadTheme()
-        self.menus[self.currentMenuIndex].deactivate()
-        previousIndex = self.currentMenuIndex
-        self.currentMenuIndex = menuIndex
-        self.currentMenu = self.menus[menuIndex]
-        self.currentMenu.activate(self, self.theme, self.path + "/" + self.profile, self.updateHash, self.sortClass.sortListByKey, self.getSettings, inbound = inbound, default = default, itemId = itemId, previousIndex = previousIndex)
-        
+        self.currentMenu.deactivate()
+        if not self.futureStack.isEmpty():
+            self.futureStack.clear()
+        self.historyStack.push(self.currentMenu)
+        self.currentMenuKey = menuKey
+        self.currentMenu = self.menus[menuKey]
+        self.currentMenu.activate(self, self.theme, default = default, itemId = itemId)
 
     def loadTheme(self):
         try:
@@ -244,5 +257,8 @@ class main(main):
                 "canvasTx" : "#000000",
             }
         self.changeBgColour(self.theme["bg"])
+
+    def getPath(self):
+        return f"{self.path}/{self.profile}"
             
 

@@ -15,92 +15,86 @@ class camera:
         return [newX, newY]
 
 class locationViewMenu(menu):
-    displayItems = []
-    savedItems = []
-    filters = {}
-    canvasDisplayList = []
-    displayNames = False
-    defaultItems = False
-    
-    showPlayer = False
-    showPlayerName = False
-    showVehical = False
-    showVehicalName = False
+    def __init__(self):
+        super().__init__()
+        self.displayItems = []
+        self.savedItems = []
+        self.filters = {}
+        self.canvasDisplayList = []
+        self.displayNames = False
+        self.defaultItems = False
+        
+        self.showPlayer = False
+        self.showPlayerName = False
+        self.showVehical = False
+        self.showVehicalName = False
 
-    scene = ""
-    locationFilter = ""
-    
-    playerX = 0
-    playerY = 0
-    playerZ = 0
+        self.scene = ""
+        self.locationFilter = ""
+        
+        self.playerX = 0
+        self.playerY = 0
+        self.playerZ = 0
 
-    playerCameraPos = [0,0]
+        self.playerCameraPos = [0,0]
 
-    vehicalX = 0
-    vehicalY = 0
-    vehicalZ = 0
+        self.vehicalX = 0
+        self.vehicalY = 0
+        self.vehicalZ = 0
 
-    vehicalCameraPos = [0,0]
+        self.vehicalCameraPos = [0,0]
 
-    vehicalRotationX = 0
-    vehicalRotationY = 0
-    vehicalRotationY = 0
+        self.vehicalRotationX = 0
+        self.vehicalRotationY = 0
+        self.vehicalRotationY = 0
 
-    camera = camera()
+        self.camera = camera()
 
-    itemSelected = False
-    selectedItemIndex = -1
-    noneItemSelected = True
-    playerClosest = False
-    selectedItemDataString = ""
+        self.itemSelected = False
+        self.selectedItemIndex = -1
+        self.noneItemSelected = True
+        self.playerClosest = False
+        self.selectedItemDataString = ""
 
-    
-    relevantSettings = ["mapPointerIcon"]
-    showArrow = False
-    showWojack = False
-    wojack = None
+        
+        self.relevantSettings = ["mapPointerIcon"]
+        self.showArrow = False
+        self.showWojack = False
+        self.wojack = None
 
-    previousIndex = -1
-
-    oldMousePos = [0, 0]
+        self.oldMousePos = [0, 0]
     
     def assignIconFunctions(self):
-        self.icons["backButton"].bindFunction(lambda : self.main.changeMenu(2))
-
         self.icons["displayButton"].bindFunction(self.updateCanvas)
         self.icons["resetButton"].bindFunction(self.resetCanvas)
 
-        self.icons["dsplayItemsButton"].bindFunction(self.toggleDisplayedFile)
+        self.icons["displayItemsButton"].bindFunction(self.toggleDisplayedFile)
         self.icons["displayNameButton"].bindFunction(self.toggleDisplayNames)
 
         self.icons["displayPlayerButton"].bindFunction(self.togglePlayer)
         self.icons["displayPlayerNameButton"].bindFunction(self.togglePlayerName)
 
-        self.icons["dsplayVehicalButton"].bindFunction(self.toggleVehical)
+        self.icons["displayVehicalButton"].bindFunction(self.toggleVehical)
         self.icons["displayVehicalNameButton"].bindFunction(self.toggleVehicalName)
-
-        self.icons["previousMenuButton"].bindFunction(lambda : self.main.loadMenuWithItem(self.returnPreviousIndex(), False, self.returnIfItemInMasterList(), self.returnSelectedItemId()))
 
         self.icons["canvas"].obj.bind('<ButtonPress-3>', self.dragCanvasStart)
         self.icons["canvas"].obj.bind('<B3-Motion>', lambda event : self.drag(event))
         self.icons["canvas"].obj.bind('<MouseWheel>', self.zoom)
         self.icons["canvas"].obj.bind('<Button-1>', self.selectItem)
 
-        self.icons["locationOptionMenu"].bindFunctionToKeypress(self.getLocationFilter)
+        self.icons["locationOptionMenu"].bindFunctionToChange(self.getLocationFilter)
 
         self.icons["filterResetButton"].bindFunction(self.resetFilters)
         self.icons["filterApplyButton"].bindFunction(self.getFilters)
         self.icons["filtersDisplayListbox"].bindFunctionToChange(self.removeFilter)
         self.icons["filterEntryBox"].bindFunctionToKeypress(self.getFilters)
-        self.icons["filterTypeOptionMenu"].bindFunctionToKeypress(self.getFilters)
+        self.icons["filterTypeOptionMenu"].bindFunctionToChange(self.getFilters)
     
     def initialise(self, kwargs):
-        inbound = kwargs["inbound"] if "inbound" in kwargs else False
-
-        
         settings = self.queryRelevantSettings()
         self.showWojack = False
         self.showArrow = False
+        print(settings)
         if len(settings) > 0:
             if settings["mapPointerIcon"] == "Wojack":
                 self.showWojack = True
@@ -122,10 +116,7 @@ class locationViewMenu(menu):
         self.toggleVehicalName()
         self.reload()
         
-        if inbound:
-            self.icons["displayButton"].place([404, 1], [50, 19])
-            self.icons["previousMenuButton"].raiseObj()
-            self.previousIndex = kwargs["previousIndex"]
+        if "itemId" in kwargs:
             self.defaultItems = kwargs["default"]
             
             itemIndex = None
@@ -135,46 +126,48 @@ class locationViewMenu(menu):
                     break
             
             self.resetFilters()
-            self.locationFilter = self.savedItems[itemIndex]["storagedIn"]
-            self.applyFilters()
-            
-            for x in range(len(self.displayItems)):
-                if self.displayItems[x]["id"] == kwargs["itemId"]:
-                    itemIndex = x
-                    break
-            
-            self.camera.position = [-float(self.displayItems[itemIndex]["position"]["x"]), float(self.displayItems[itemIndex]["position"]["z"])]
-            self.camera.zoomScale = 1
-                    
-            self.itemSelected = True
-            self.noneItemSelected = False
-            self.selectedItemIndex = itemIndex
-            selectedItemId = self.canvasDisplayList[itemIndex][3]
-            self.selectedItemDataString = ""
-            for i in self.displayItems:
-                if i["id"] == selectedItemId:
-                    for x in i.keys():
-                        if type(i[x]) == dict:
-                            self.selectedItemDataString += x + " x : " + i[x]["x"] + "\n"
-                            self.selectedItemDataString += x + " y : " + i[x]["y"] + "\n"
-                            self.selectedItemDataString += x + " z : " + i[x]["z"] + "\n"
-                        else:
-                            self.selectedItemDataString += x + " : " + i[x] + "\n"
-                    break
+            if itemIndex != None:
+                self.locationFilter = self.savedItems[itemIndex]["storagedIn"]
+                self.applyFilters()
+                
+                for x in range(len(self.displayItems)):
+                    if self.displayItems[x]["id"] == kwargs["itemId"]:
+                        itemIndex = x
+                        break
+                
+                self.camera.position = [-float(self.displayItems[itemIndex]["position"]["x"]), float(self.displayItems[itemIndex]["position"]["z"])]
+                self.camera.zoomScale = 1
+                        
+                self.itemSelected = True
+                self.noneItemSelected = False
+                self.selectedItemIndex = itemIndex
+                selectedItemId = self.canvasDisplayList[itemIndex][3]
+                self.selectedItemDataString = ""
+                for i in self.displayItems:
+                    if i["id"] == selectedItemId:
+                        for x in i.keys():
+                            if type(i[x]) == dict:
+                                self.selectedItemDataString += x + " x : " + i[x]["x"] + "\n"
+                                self.selectedItemDataString += x + " y : " + i[x]["y"] + "\n"
+                                self.selectedItemDataString += x + " z : " + i[x]["z"] + "\n"
+                            else:
+                                self.selectedItemDataString += x + " : " + i[x] + "\n"
+                        break
+            else:
+                self.locationFilter = self.scene
+                self.applyFilters()
             self.updateCanvas()
         
         else:
-            self.icons["displayButton"].place([404, 1], [101, 19])
-            self.icons["displayButton"].raiseObj()
             self.locationFilter = self.scene
         
         self.icons["locationOptionMenu"].setSelectedOption(self.locationFilter)
             
         if self.defaultItems:
-            self.icons["dsplayItemsButton"].set("load items file")
+            self.icons["displayItemsButton"].set("load items file")
             self.loadDefaultFile()
         else:
-            self.icons["dsplayItemsButton"].set("load default items file")
+            self.icons["displayItemsButton"].set("load default items file")
             self.loadFile()
 
     def checkLoadedFile(self):
@@ -188,96 +181,30 @@ class locationViewMenu(menu):
             self.defaultItems = True
 
     def loadFile(self):
-        self.location = self.path + "\\items"
-        file = open(self.location, "r")
-        contents = file.read()
-        file.close()
-
-        self.preData = contents[0:3] 
-        contents = contents[3:].split("[")
-        contents[1] = contents[1].split("]")[0]
-        items = contents[1].split("itemAssetName")
-        self.savedItems = []
-        for i in items[1:]:
-            item = i.split(",")
-            itemToSave = {"itemAssetName":"","id":"","position":{"x":0.0,"y":0.0,"z":0.0},"rotation":{"x":0.0,"y":0.0,"z":0.0},"parentName":"","stealableCarName":"","isPicked":"","durability":0.0,"storagedIn":""}
-            for x in range(len(item)):
-                item[x] = item[x].split('"')
-            itemToSave["itemAssetName"] = item[0][2]
-            itemToSave["id"] = item[1][3]
-            itemToSave["position"]["x"] = item[2][4][1:]
-            itemToSave["position"]["y"] = item[3][2][1:]
-            itemToSave["position"]["z"] = item[4][2][1:-1]
-            itemToSave["rotation"]["x"] = item[5][4][1:]
-            itemToSave["rotation"]["y"] = item[6][2][1:]
-            itemToSave["rotation"]["z"] = item[7][2][1:-1]
-            itemToSave["parentName"] = item[8][3]
-            itemToSave["stealableCarName"] = item[9][3]
-            itemToSave["isPicked"] = item[10][2][1:]
-            itemToSave["durability"] = item[11][2][1:]
-            itemToSave["storagedIn"] = item[12][3]
-            self.savedItems.append(itemToSave)
+        self.savedItems = self.main.itemsDataManager.loadItems()
 
     def loadPlayerAndVehicalPos(self):
-        file = open(self.path + "/position_", "r")
-        positionData = file.read()[3:]
-        file.close()
-        
-        file = open(self.path + "/vehicleposition_", "r")
-        vehiclepositionData = file.read()[3:]
-        file.close()
-        
-        file = open(self.path + "/vehiclerotation_", "r")
-        vehiclerotationData = file.read()[3:]
-        file.close()
+        positionData = self.main.readFile("position_")
+        vehiclePositionData = self.main.readFile("vehicleposition_")
+        vehicleRotationData = self.main.readFile("vehiclerotation_")
         
         self.playerX = float(positionData.split("x")[1].split(",")[0][2:])
         self.playerY = float(positionData.split("x")[1].split(",")[0][2:])
         self.playerZ = float(positionData.split("z")[1].split(",")[0][2:-1])
 
-        self.vehicalX = float(vehiclepositionData.split("x")[1].split(",")[0][2:])
-        self.vehicalY = float(vehiclepositionData.split("x")[1].split(",")[0][2:])
-        self.vehicalZ = float(vehiclepositionData.split("z")[1].split(",")[0][2:-1])
+        self.vehicalX = float(vehiclePositionData.split("x")[1].split(",")[0][2:])
+        self.vehicalY = float(vehiclePositionData.split("x")[1].split(",")[0][2:])
+        self.vehicalZ = float(vehiclePositionData.split("z")[1].split(",")[0][2:-1])
 
-        self.vehicalRotationX = float(vehiclerotationData.split("x")[1].split(",")[0][2:])
-        self.vehicalRotationY = float(vehiclerotationData.split("x")[1].split(",")[0][2:])
-        self.vehicalRotationZ = float(vehiclerotationData.split("z")[1].split(",")[0][2:-1])
+        self.vehicalRotationX = float(vehicleRotationData.split("x")[1].split(",")[0][2:])
+        self.vehicalRotationY = float(vehicleRotationData.split("x")[1].split(",")[0][2:])
+        self.vehicalRotationZ = float(vehicleRotationData.split("z")[1].split(",")[0][2:-1])
 
     def loadScene(self):
-        file = open(self.path + "/scene_", "r")
-        self.scene = file.read()[4:-1]
-        file.close()
-        
+        self.scene = self.main.readFile("scene_")[4:-1]
 
     def loadDefaultFile(self):
-        file = open("editor_data/masterList.txt", "r")
-        contents = file.read()
-        file.close()
-
-        self.preData = contents[0:3] 
-        contents = contents[3:].split("[")
-        contents[1] = contents[1].split("]")[0]
-        items = contents[1].split("itemAssetName")
-        self.savedItems = []
-        for i in items[1:]:
-            item = i.split(",")
-            itemToSave = {"itemAssetName":"","id":"","position":{"x":0.0,"y":0.0,"z":0.0},"rotation":{"x":0.0,"y":0.0,"z":0.0},"parentName":"","stealableCarName":"","isPicked":"","durability":0.0,"storagedIn":""}
-            for x in range(len(item)):
-                item[x] = item[x].split('"')
-            itemToSave["itemAssetName"] = item[0][2]
-            itemToSave["id"] = item[1][3]
-            itemToSave["position"]["x"] = item[2][4][1:]
-            itemToSave["position"]["y"] = item[3][2][1:]
-            itemToSave["position"]["z"] = item[4][2][1:-1]
-            itemToSave["rotation"]["x"] = item[5][4][1:]
-            itemToSave["rotation"]["y"] = item[6][2][1:]
-            itemToSave["rotation"]["z"] = item[7][2][1:-1]
-            itemToSave["parentName"] = item[8][3]
-            itemToSave["stealableCarName"] = item[9][3]
-            itemToSave["isPicked"] = item[10][2][1:]
-            itemToSave["durability"] = item[11][2][1:]
-            itemToSave["storagedIn"] = item[12][3]
-            self.savedItems.append(itemToSave)
+        self.savedItems = self.main.itemsDataManager.parseItems(self.main.readEditorFile("masterList"))
 
     def reload(self):
         self.itemSelected = False
@@ -287,10 +214,10 @@ class locationViewMenu(menu):
         self.locationFilter = self.scene
         if self.defaultItems:
             self.loadDefaultFile()
-            self.icons["dsplayItemsButton"].set("load items file")
+            self.icons["displayItemsButton"].set("load items file")
         else:
             self.loadFile()
-            self.icons["dsplayItemsButton"].set("load default items file")
+            self.icons["displayItemsButton"].set("load default items file")
         self.getFilters()
         self.resetCanvas()
     
@@ -446,10 +373,10 @@ class locationViewMenu(menu):
         self.defaultItems = not self.defaultItems
         if self.defaultItems:
             self.loadDefaultFile()
-            self.icons["dsplayItemsButton"].set("load items file")
+            self.icons["displayItemsButton"].set("load items file")
         else:
             self.loadFile()
-            self.icons["dsplayItemsButton"].set("load default items file")
+            self.icons["displayItemsButton"].set("load default items file")
         file = open("editor_data\\mapData.txt", "w")
         file.write(str(self.defaultItems))
         file.close()
@@ -484,7 +411,7 @@ class locationViewMenu(menu):
 
     def toggleVehical(self):
         self.showVehical = not self.showVehical
-        self.icons["dsplayVehicalButton"].set("Hide player vehical" if self.showVehical else "Show player vehical")
+        self.icons["displayVehicalButton"].set("Hide player vehical" if self.showVehical else "Show player vehical")
         self.updateCanvas()
         
     def toggleVehicalName(self):
