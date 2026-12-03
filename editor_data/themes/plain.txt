@@ -1,0 +1,14 @@
+Plain
+SystemButtonFace
+SystemButtonFace
+000000
+SystemButtonFace
+000000
+ffffff
+000000
+SystemButtonFace
+000000
+ffffff
+000000
+ffffff
+000000

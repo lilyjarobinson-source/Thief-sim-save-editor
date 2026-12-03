@@ -1,0 +1,166 @@
+Hint 5 House classic 3 - safe with lots of jewelry:neighborhood1_b362d8a5-0c7f-454c-899e-57c4987bae05;neighborhood1_813dc134-6a91-4f58-8303-4ddda6b6b10b
+Request 1 House classic 3 - break a painting:
+Request 2 House classic 3 - break glasses:
+Request 3 House classic 3 - windows:
+Story Request 3 House classic 3 - steal tablet:neighborhood1_6e0c1060-7c13-46b1-a573-552687a44e3e
+Hint 2 House classic 3 - car 1:
+Hint 1 stolen gamez fat max:neighborhood1_6a545849-99d3-472b-add9-b7a89d1d9ecf
+Hint 3 House classic 4 - vase pricey:neighborhood1_0f954b7e-c0ff-4105-9f7c-efa7d9b78a33
+Request 1 House classic 4 - dishes:
+Request 2 House classic 4 - decor 7:
+Hint 3 House classic 4 - key:neighborhood1_3e619945-4bfe-48fe-83c8-1b4f9f3552f0
+Story Request 3  House classic 4 - Steal documents:neighborhood1_4c8205bd-efa9-4958-8800-ea1dc637b455
+Hint 3 House classic 2 - safe:neighborhood1_2ce7afab-e072-431f-9a76-93e5e4f27060
+Request 1 House classic 5 - lamp:
+Request 1 House classic 5 - sink:
+Hint 1 House san 3 - pricey guitar:neighborhood1_5d569d36-5968-49bc-8557-379702c2a0ea
+Request 2 House san fran 3 - break car window:
+Request 1 House san fran 3 - break window:
+Story Request 1 House san fran 3 - steal old pickup:
+Hint 3 House san 2 safe with jewelry:neighborhood1_d497efb0-ff72-43f7-9fbe-7c49c5ef24f4
+Request 1 House san fran 2 - break the toilet:
+Request 2 House san fran 2 - break the tv:
+Hint 3 House san 1 - pricey painting:neighborhood1_c942033b-72dd-41de-9e00-5f8e507a4dd6
+Hint 3 House san 1 safe with cash:
+Request 1 House san fran 1 - break the sink:
+Request 2 House san fran 1 - break dishes:
+Hint 3 House classic 2 - cash next to front door:
+Request 1 House classic 2 - break a toilet 1:
+Request 3 House classic 2 - break window:
+Request 2 House classic 2 - break vine glasses:
+Story Request 4 House classic 2 - steal jewlery:neighborhood1_1ce91f4b-db10-4e05-90ed-aa0bda2e8f38
+Hint 3 House classic 1 - pricey painting:
+Request 1 House classic 1 - break a decor6:neighborhood1_a4175da0-6742-4378-b9bd-4b8a04f2e046
+Request 2 House classic 1 - break a painting:neighborhood1_f091291e-a542-42d5-ae09-738603895b42
+Request 3 House classic 1 - break or steal a big tv:
+Hint 2 stolen gamez toiletnator:neighborhood1_6a545849-99d3-472b-add9-b7a89d1d9ecf
+Hint 3 House poor 1 - old tv:neighborhood1_3e720aa8-9009-49e9-a565-ebdb83e7f83f
+Hint 2 House poor 1 - door key:neighborhood1_da3825fe-ce91-4a2b-8e0d-537f690e7c0a
+Request 1 House poor 2 - break or steal painting:
+Request 1 House poor 2 - break dishes:
+Hint 2 House poor3  - box inside:neighborhood1_46e7fcb8-8364-48ea-a244-be2519eccfdf
+Hint 3 House detroit 1 - pricey coffee machine:neighborhood1_74d1597e-a9dc-4d42-8ca1-3ceae10628c1
+Hint 5 House detroit 1 safe with jewelry:neighborhood1_e2d7feec-64db-46ae-a90e-c6739a1e3d2c
+Request 1 House detroit 1 - break a window:
+Request 2 House detroit 1 - break or steal painting:neighborhood1_3d157583-dd2c-410e-940e-d422ad30bd64
+Hint 3 House detroit 2 - pricey printer:neighborhood1_259ca152-c257-4422-b187-5cc4d799dd73
+Hint 5 House detroit 2 - key:neighborhood1_11f27781-417e-4f86-881c-e4e7c28df697
+Request 1 House detroit 2 - break a toilet:
+Request 2 House detroit 2 - break or steal pear:neighborhood1_47162ad1-0327-4da1-b966-6538e55109c1
+Hint 1 201 normal 5 - antique chair:neighborhood2_fe1ebdb0-b777-439e-9c1b-245a035bd135
+Hint 2 201 normal 5 - antique violin:neighborhood2_e75a9601-1c9b-4888-9850-7beaa5e584d7
+Request 1 201 normal 5 - break gnome:
+Story Request 1 House normal 5 201 - steal new pickup:
+Hint 2 204 normal 2 - antique poster:neighborhood2_3068e208-8690-4cf6-a964-5da67446e199
+Hint 3 204 normal 2 - antique vase small:neighborhood2_92041beb-cf62-4587-86e1-4e5838882da5
+Request 1 204 normal 2 - break clock:
+Story Request 1 House normal 2 204 deliver box:
+Hint 1 205 rich 2 - gramophone:neighborhood2_6facf9cf-abcf-4fcb-857a-2f9ccba2f961
+Hint 2 205 rich 2 - antique book:neighborhood2_edc41296-20bc-40ad-9a6d-6147521d6923
+Hint 3 205 rich 2 - antique statue:neighborhood2_0b2ac61b-f684-4739-9128-404de6653aef
+Request 1 205 rich 2 - cutting edge tv:neighborhood2_1aa9bea8-8bad-402e-a30a-24f9264881df
+Story Request 1 rich 2 205 - steal vulcan:
+Story Request 1 rich 2 205 - clone signal:
+Hint 2 stolen gamez grass:neighborhood2_f01e0cf9-f36c-439c-988f-2b9a6743fa09
+Hint 1 206 normal 4 - clock 9:
+Hint 2 206 normal 4 - antique big pot:neighborhood2_1bcd0786-25a6-442c-8ffc-b2f7d107f4fc
+Request 1 204 normal 4 - pricey painting break:
+Story Request 1 House normal 4 206 plant camera:
+Story Request 1 House normal 4 206 take camera:neighborhood2_50226a15-b9c7-4150-993e-4b336579469e
+Hint 1 207 rich 3 - antique radio:neighborhood2_e601be0d-d869-463c-b45d-17bc15ef9f81
+Hint 2 207 rich 3 - antique newspaper:neighborhood2_42dda4be-9c0d-42c9-ac16-89328342af84
+Hint 3 207 rich 3 - antique register:neighborhood2_4dfca1ce-97b5-4d5d-b31e-15697a5f7605
+Hint 3 207 rich 3 - car maserati:
+Hint 2 stolen gamez grass:neighborhood2_13f007ec-dee3-4dce-88e2-a454e7bd6669
+Request 1 202 rich 4 - break gnome 1:
+Request 1 202 rich 4 - break clock 1:
+Story Request 1 steal painting:neighborhood2_f112c8d1-593c-4e3d-9047-07f5d38181e5
+Hint 2 stolen gamez killer block:neighborhood2_889dcace-7850-445b-b7f3-fef33ae3e6a3
+Story Request 1 rich 1 put replica in gap:
+Story Request 1 rich 1 replace painting with replica:
+Story Request 1 rich 1 steal painting:
+Hint 1 301 warehouse - Cinema camera special:factory_6df1aa85-ab7d-4d96-bfc0-34bb574ea838
+Hint 2 301 warehouse - Binder important notes:factory_d8413365-62cc-45bb-a8c6-e1e3d1d9485b
+Hint 4 301 warehouse - Blueprint blue:factory_7f1d3ae0-dab9-43c0-9a39-ba05323c2ba4
+Story 5 301 warehouse - Binder account details:factory_ca3ba664-d5d3-42d9-8621-b3e4afca7b41
+Hint 6 301 warehouse - New painting 1:factory_040ad250-072b-4c63-8b73-48bab34978f2
+Story Hint 5 301 warehouse - Detonator:
+Request 3 301 warehouse - Big breakable statues:
+Hint 1 302 motorshop - Znakowarka laserowa special:factory_74544266-ae3a-4520-a414-faec8dceda58
+Story 2 302 motorshop - Explosives package:factory_a277a16a-8bf4-4fa7-80a9-1e6ed02e744a
+Hint 3 302 motorshop - Laptop special:factory_860fae2a-68a6-4a83-bab4-ca796dd0d28a
+Request 4 302 motorshop - Destroy motorcycle:
+Hint 5 302 motorshop - Sculpture female body:factory_3fbae2b6-7185-4566-af13-980fcc2e7d9b
+Story 2 302 motorshop - Keycard server:factory_787256ea-e4ed-42d9-8996-80ec8b0697e7
+Hint 1 303 software house - 3D printer special:factory_e46e34f7-512d-4cec-87f9-ba3085e7769e
+Hint 2 303 software house - Software PCMasterSoft:factory_df7c358a-a595-40a5-90d7-5245a6b3ab42
+Hint 3 303 software house - Binder login notes:factory_60e5e072-3f9c-4f40-9ec3-3ec0e1043e5a
+Request 4 303 software house - Computer to destroy:
+Hint 5 303 software house - New painting 4:factory_6d00d2c9-7ea0-4365-a178-c25f759b2480
+Hint 6 303 software house - New painting 3:factory_4ec84959-e290-4b9a-be3d-ffc26a9f5ecb
+Story Hint 2 303 software house - hard drive with data:factory_ac8850db-337b-4796-8d74-8969c37c041c
+Hint 1 304 mansion - Statue rock face:factory_133f3473-4020-4ac9-ba15-e4199a59ebb5
+Hint 2 304 mansion - Statue gold face:factory_8774602c-4dcd-43c6-9831-492e047ed6b0
+Hint 3 304 mansion - New painting 6:factory_39aba4f8-363f-4b05-b5e2-e3256e40a17f
+Hint 4 304 mansion - New painting 7:factory_36a3c760-0375-4ae7-8d2a-93d4f32aa10b
+Hint 5 304 mansion - New painting 8:factory_0457aa6e-fece-4e36-b316-0d5537fbff8f
+Hint 6 304 mansion - New painting 5:factory_8708fb00-54e2-4937-b12e-be627cdc2d9e
+Hint 7 304 mansion - Sculpture abstract:factory_125060de-ab94-458a-b570-7f2bf2629f3f
+Hint 1 401 generator:farm_scene_cb2c9d96-fb72-44b5-9c9a-7e5d0d233fe7
+Hint 3 401 pesticides:farm_scene_171c00b7-4b34-4843-a7ad-063bf1fee09e
+Story Request 401 - steal tractor yellow:
+Hint 1 402 invoices:farm_scene_75d621ae-9e42-48b1-b9c4-7f5dc6230251
+Story Request 402 - steal tractor red:
+Hint 1 403 fertilizer:farm_scene_45607685-daad-4788-b8b7-91e9de223e10
+Hint 1 403 seeds:farm_scene_72f9ab68-9903-43ec-a6e0-08d0533e8612
+Story Request 403 - steal tractor black:
+Hint item Big sculpture gold cube 701:Luxury_houses_scene_14_02_2023_a21ec226-1b1a-4e63-bc29-a0da2b43f10d
+Hint item Hat black surplus 701:Luxury_houses_scene_14_02_2023_4edfec82-e7db-4a33-a7cf-10e615da73fd
+Hint item Perfume Boja limited 701:Luxury_houses_scene_14_02_2023_6ad85006-b7c3-4037-be3e-ed2689d5ed9e
+Hint item Surpluss Skateboard 701 quest:Luxury_houses_scene_14_02_2023_e4ce8c18-543e-41b0-9aa1-d59ae376c049
+Hint item Surpluss Suitcase 701 quest:Luxury_houses_scene_14_02_2023_7fc7f811-283e-4e70-ab04-2b87c3aa1765
+Hint 1 701 galigati gold key:Luxury_houses_scene_14_02_2023_0d2ec726-5965-48ee-b308-70cb22bfa795
+Story Request 701 - steal porche gold:
+Hint item Egyptian box 702:Luxury_houses_scene_2d24f275-0c2a-411b-83d9-f59f1308a312
+Hint item Sekhmet statue 702:Luxury_houses_scene_f0838c4e-8d15-4c1e-88d6-1de7f2a657e0
+Story Request 702 - steal luxardo_:
+Hint item luxardo key 702_:Luxury_houses_scene_841f999b-3561-4b92-b023-ae152132022a
+Hint item Big sculpture Boloid silver 703:Luxury_houses_scene_f03e98a0-aa71-492b-a564-aed58d109637
+Hint item Brass Shield 703 quest:Luxury_houses_scene_e441d9dc-ec0c-4b51-bbd4-d2aac6ed9471
+Hint item Bronze dagger 703 quest:Luxury_houses_scene_09f5e416-dcda-4abc-ac4d-a07fee64aaf5
+Hint item Ring Ganocci golden 703:Luxury_houses_scene_d84eb5f3-0a4b-4fe3-a423-5d080a4b1f9d
+Hint item Dress gold mio mio 704:Luxury_houses_scene_64226bc5-4a13-4d7c-a4b3-b1d702dc73c8
+Hint item Roman lamp 704 quest:Luxury_houses_scene_93c34e83-1314-4c23-9034-a2d3a6ab7cae
+Hint item Unique painting 704:Luxury_houses_scene_bd041c73-129b-4878-ac86-35ff16d82b0e
+Hint item Warrior statue 704 quest:Luxury_houses_scene_6f6c1c69-79fb-443b-8357-4a6a833c30f1
+Hint item Watch gold Ganocci 704:Luxury_houses_scene_015e23e6-0750-417b-b0b6-5d0082b4195b
+Story Request 704 - steal porche:
+Hint item porche key 704:Luxury_houses_scene_5eaa833a-92de-44bc-8247-13db27f4caa6
+Hint 1 404 train schematics:farm_scene_ebe7c625-0561-4d4e-a25a-6641ab8bc82b
+Hint 2 404 blue train:
+Hint 2 404 green train:
+Hint 1 405 train miniature:farm_scene_d8d1c88d-3820-4801-bf06-b60060854ae9
+Hint item gift cards netflox 800 quest:shopping_center_e33ee6cb-b46e-412f-a0c5-0e69cb3cd8f3
+Hint item pendrive 800 quest:shopping_center_f6ee79ac-4678-423a-9ef5-c7ed8ef4ea6a
+Hint item pricey slurpy 800:shopping_center_d70a2059-0c3d-42cb-80ac-1b827b1d6e78
+Hint item Goocci box 801 quest:shopping_center_5e895305-830d-4659-aebf-0f7128490ecf
+Hint item Key 801 quest:shopping_center_ce9ad2af-9b70-46aa-8bc2-0d0493c748c1
+Hint Jeans pack pricey 801:shopping_center_bad6af54-27bb-4aca-9046-27cee9ea2594
+Hint item Key 802 quest:shopping_center_a06fedc9-fc0b-4e51-8968-3211bc106317
+Hint item Signed Football 802 quest:shopping_center_bc200596-068a-4cb0-8716-fedfc11545e8
+Hint Tent bag pricey 802:shopping_center_9ae76018-aeec-4880-ad9e-680e3cea6bda
+Hint item 803 cash register drawers quest:shopping_center_b596e9c6-bce4-4521-9559-bdc6c4624a11
+Hint item 803 key quest:shopping_center_fee62b8a-db7c-4324-b015-feb8b1a3717a
+Hint item 804 keycard supermarket quest:shopping_center_05fb159c-0967-4284-8ffd-5e6aca809cff
+Hint item 804 portable safe quest:shopping_center_78593a73-5368-4e51-8430-44178964792c
+Hint item 804 van key quest:shopping_center_96abf8ec-099a-40a1-bd7d-36d22ac53877
+Story Request 804 steal transport van:
+Hint Wine pack pricey 804:shopping_center_179273c-dddd-4945-b246-ebae26af6caf
+Hint item Binder with contracts quest 805:shopping_center_f581f3a0-2e6d-45b7-ba91-b174d2926ce5
+Hint item cash register quest 805:shopping_center_fcd2373c-2902-4d1e-8b44-1248bd2695cb
+Hint Coffee pack pricey 805:shopping_center_77227633-298b-4841-91db-058bfc8ed398
+Hint item 806 box of Uphones quest:shopping_center_57cfbd9e-d2d8-4127-8a3a-cde38aed7b84
+Hint item 806 truck key quest:shopping_center_9c369e52-399c-4906-b82f-387f70b436bd
+Story Request 806 steal truck:
+Hint item 806 keycard quest:shopping_center_ab86fe66-b10a-4a14-a5fa-32d1bfddf3fb
+Hint Laptop pack pricey 806:shopping_center_e6c9db51-eac8-4d65-9327-d9520439fdb4
