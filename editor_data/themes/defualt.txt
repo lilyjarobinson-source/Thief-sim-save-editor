@@ -1,0 +1,14 @@
+Defualt
+SystemButtonFace
+e0e0e0
+000000
+SystemButtonFace
+000000
+ffffff
+000000
+e0e0e0
+000000
+ffffff
+000000
+ffffff
+000000

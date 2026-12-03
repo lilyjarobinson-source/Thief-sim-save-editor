@@ -1,0 +1,221 @@
+Story 0 - autodone:
+Story 1 - pickup crowbar:
+Story 2 - equip crowbar:
+Story 2b quickslot crowbar:
+Story 3 - destroy fence:
+Story 4 - crouch:
+Story 5 - avoid light:
+Story 6 - pickup flashlight:
+Story 7 - break window:
+Story 7b - toggle flash:
+Story 8 - steal stuff:
+Story 9 - go to the car:
+Story 10 - go inside the car:
+Story 11 - start the engine:
+Story 12 - drive home:
+Story 13 - go forward:
+Story 13a - HOME sleep:
+Story 14 - HOME check computer:
+Story 16 - HOME check computer 3 tools:
+Story 16a - HOME check computer 3 stealyourforums buy hints:
+Story 17 - HOME check computer 3 stealyourforums:
+Story 18 - HOME check computer 3 hints 2:
+Story 20 - HOME rob 109:Hint 3 House poor 1 - old tv
+Story 20a - sell old tv at auction:Hint 3 House poor 1 - old tv
+Story 20b - sell old tv at auction 1:Hint 3 House poor 1 - old tv
+Story 20c - check RAT:
+Story 20d - accept a job:
+Story 20e - finish a job:
+Story 20f - learn lockpicking lvl 1:
+Story 20g - buy self made lockpick:
+Story 20h - open training lock lvl 1:
+Story 21 - spy on the tenants:
+Story 21a - steal box 111:Hint 2 House poor3  - box inside
+Story 21b - send box 111:
+Story 22 - break a window:
+Story 23 - learn lockpicking lvl 2:
+Story 23a - open standard training lock:
+Story 24 - break a toilet:
+Story 25 - learn agility lvl 2:
+Story 26 - break a car window:
+Story 27 - learn lockpicking lvl 3:
+Story 28 - break a tv:
+Story 29 - learn Apprisal lvl 2:
+Story 30 - steal jewelry:Story Request 4 House classic 2 - steal jewlery
+Story 31 - disassemble jewelry:
+Story 32 - learn lockpicking lvl 4:
+Story 32a -open safe at home:
+Story 33 - steal documents from safe:Story Request 3  House classic 4 - Steal documents
+Story 33b - mark the camera:
+Story 34 - steal electronics:Story Request 3 House classic 3 - steal tablet
+Story 35 - learn electronics:
+Story 36 - hack electronics:
+Story 36a - send electronics:
+Story 37 - learn car theft:
+Story 38 - steal old pickup:Story Request 1 House san fran 3 - steal old pickup
+Story 41 - pick up a package from mailbox:Story Request 1 House normal 2 204 deliver box
+Story 42 - deliver the package to 204:Story Request 1 House normal 2 204 deliver box
+Story 43 - learn electronics 2:
+Story 43a - disable test alarm:
+Story 44 - Buy a micro camera:
+Story 45 - micro camera plant  in 206:Story Request 1 House normal 4 206 plant camera
+Story 45a - sleep:
+Story 45b - micro camera take 206:Story Request 1 House normal 4 206 take camera
+Story 45c - send micro camera:
+Story 46 - learn car steal 2:
+Story 47 - steal new pickup:Story Request 1 House normal 5 201 - steal new pickup
+Story 48 - learn climb:
+Story 49 - learn car steal 3:
+Story 50 - buy car stealer:
+Story 51 - clone vulcan key 205:Story Request 1 rich 2 205 - clone signal
+Story 51a - steal vulcan from rich 2 205:Story Request 1 rich 2 205 - steal vulcan
+Story 51aa - go to the computer:
+Story 51aaa - accept contract:
+Story 51b - steal replica:Story Request 1 steal painting
+Story 51c - send replica:
+Story 52 - learn electronic 3:
+Story 58b - buy hacker laptop:
+Story 55 - swap rich 1 painting:Story Request 1 rich 1 replace painting with replica
+Story 56 - steal painting:Story Request 1 rich 1 steal painting
+Story 56a - send painting via BlackBay 1:
+Story 56b new - buy a house:
+Story 57 - pick up the papers:
+Story 58 new - cutscen ending:
+Story 58b - buy hacker laptop:
+Story 58c - go to a marked location in industrial zone:
+Story 59 new - drive and mark building:
+Story 60 new - hack the 303 gate:
+Story 61 - steal hard drive:Story Hint 2 303 software house - hard drive with data
+Story 62 hack hard drive:
+Story 63 put hard drive to evidence box:
+Story 64 check the pin board:
+Story 65 steal account details from warehoues safe:
+Story 66 put account details to the evidence box:
+Story 67 steal key card from motorshop:Story 2 302 motorshop - Keycard server
+Story 68 learn electronics lvl 4:
+Story 69 new - hack the 303 server on the top floor:
+Story 70 put the pendrive with data to the evidence box:
+Story 71 check the pin board:
+Story 72 steal explosives from the motorshop:Story 2 302 motorshop - Explosives package
+Story 73 put the bomb in the garage workbench:
+Story 74 check the pin board:
+Story 75 steal the explosive charge detonator:Story Hint 5 301 warehouse - Detonator
+Story 76 assemble the explosive charge at the garage workbench:
+Story 77 learn electronics 5:
+Story 78 buy advanced hacking laptop:
+Story 79 plant the evidence:
+Story 80 plant the charge:
+Story 81 go to the detonation spot:
+Story 999 - Freeplay:
+Farm story 1 drive to location:
+Farm story 2 steal farm 401 4 custom pesticides:Hint 3 401 pesticides
+Farm story 2b sell farm 401 4 custom pesticides:
+Farm story 3 steal farm 401 2 generator:Hint 1 401 generator
+Farm story 3b sell farm 401 2 generator:
+Farm story 5 steal farm 402 2 boxes invoices:Hint 1 402 invoices
+Farm story 5b sell farm 402 2 boxes invoices:
+Farm story 6 steal farm 403 4 special seeds:Hint 1 403 seeds
+Farm story 6b sell farm 403 4 special seeds:
+Farm story 7 steal farm 403 2 custom fertilizer:Hint 1 403 fertilizer
+Farm story 7b sell farm 403 2 custom fertilizer:
+Farm story 8 get reputation:
+Farm story 9 buy round lockpick:
+Farm story 10 test round lockpick:
+Farm story 11 steal 401 yellow tractor:Story Request 401 - steal tractor yellow
+Farm story 12 steal 402 red tractor:Story Request 402 - steal tractor red
+Farm story 13 steal 403 black tractor:Story Request 403 - steal tractor black
+Farm story 14 done:
+StolenGamez contract story 1 killer block:Hint 2 stolen gamez killer block
+StolenGamez contract story 1b killer block:
+StolenGamez contract story 2 fat max:Hint 1 stolen gamez fat max
+StolenGamez contract story 2b fat max:
+StolenGamez contract story 3 Toiletnator:Hint 2 stolen gamez toiletnator
+StolenGamez contract story 3b Toiletnator:
+StolenGamez contract story 4 Space Force:
+StolenGamez contract story 4b Space Force:
+StolenGamez contract story 5 Grasshopper:Hint 2 stolen gamez grass
+StolenGamez contract story 5b Grasshopper:
+StolenGamez contract story 6 done:
+Luxury DLC story 1 to parking:
+Luxury DLC story 2 steal Surpluss Skateboard 701:Hint item Surpluss Skateboard 701 quest
+Luxury DLC story 3 sell Surpluss Skateboard 701:
+Luxury DLC story 4 steal Surpluss Suitcase 701:Hint item Surpluss Suitcase 701 quest
+Luxury DLC story 5 sell Surpluss Suitcase 701:
+Luxury DLC story 6 earn rep:
+Luxury DLC story 6a buy window remote:
+Luxury DLC story 6b test window remote:
+Luxury DLC story 7 steal Bronze dagger 703:Hint item Bronze dagger 703 quest
+Luxury DLC story 8 sell Bronze dagger 703:
+Luxury DLC story 9 steal Brass Shield 703:Hint item Brass Shield 703 quest
+Luxury DLC story 10 sell Brass Shield 703:
+Luxury DLC story 11 earn rep:
+Luxury DLC story 11a buy decrypt dev:
+Luxury DLC story 11b test decrypt:
+Luxury DLC story 12 steal Roman lamp 704:Hint item Roman lamp 704 quest
+Luxury DLC story 13 sell Roman lamp 704:
+Luxury DLC story 14 steal Warrior statue 704:Hint item Warrior statue 704 quest
+Luxury DLC story 15 sell Warrior statue 704:
+Luxury DLC story 15b steal car key:Hint item porche key 704
+Luxury DLC story 16 steal car:Story Request 704 - steal porche
+Luxury DLC story 17 earn rep:
+Luxury DLC story 17a buy keycard dublicator:
+Luxury DLC story 17b test keycard dublicator:
+Luxury DLC story 18 copy garage card from 701:
+Luxury DLC story 18b steal car gold key 701:Hint 1 701 galigati gold key
+Luxury DLC story 19 steal car gold from 701:Story Request 701 - steal porche gold
+Luxury DLC story 19b steal luxardo key 702_:Hint item luxardo key 702_
+Luxury DLC story 19c steal luxardo from 702_:Story Request 702 - steal luxardo_
+Luxury DLC story 20 steal Sekhmet statue 702:Hint item Sekhmet statue 702
+Luxury DLC story 21 sell Sekhmet statue 702:
+Luxury DLC story 22 steal Egyptian box 702:Hint item Egyptian box 702
+Luxury DLC story 23 sell Egyptian box 702:
+Luxury DLC story 24 done:
+Trains story 1 drive to location:
+Trains story 2 steal train minitures:Hint 1 405 train miniature
+Trains story 3 sell train minitures:
+Trains story 4 steal train schematics:Hint 1 404 train schematics
+Trains story 5 sell train schematics:
+Trains story 6 get reputation:
+Trains story 7 buy bolt cutters:
+Trains story 8 test bolt cutters:
+Trains story 8a open train gate:
+Trains story 9 steal blue train:Hint 2 404 blue train
+Trains story 9a open train gate:
+Trains story 10 steal green train:Hint 2 404 green train
+Trains story 11 done:
+Shopping DLC story 1 to parking 800:
+Shopping DLC story 2 steal usb flash:Hint item pendrive 800 quest
+Shopping DLC story 3 sell usb flash:
+Shopping DLC story 4 steal gift cards:Hint item gift cards netflox 800 quest
+Shopping DLC story 5 sell gift cards:
+Shopping DLC story 6 steal binder 805:Hint item Binder with contracts quest 805
+Shopping DLC story 7 sell binder 805:
+Shopping DLC story 8 805 steal cash register:Hint item cash register quest 805
+Shopping DLC story 8b 805 sell cash register:
+Shopping DLC story 9 earn rep:
+Shopping DLC story 10 buy saw:
+Shopping DLC story 11 test saw:
+Shopping DLC story 12 804 steal key card:Hint item 804 keycard supermarket quest
+Shopping DLC story 13 804 steal portable safe:Hint item 804 portable safe quest
+Shopping DLC story 14 804 sell portable safe:
+Shopping DLC story 14a 804 steal van key:Hint item 804 van key quest
+Shopping DLC story 14b 804 steal transport van:Story Request 804 steal transport van
+Shopping DLC story 15 earn rep:
+Shopping DLC story 16 buy grappling hook:
+Shopping DLC story 17 test grappling hook:
+Shopping DLC story 18 803 steal cash register boxes:Hint item 803 cash register drawers quest
+Shopping DLC story 19 803 sell cash register boxes:
+Shopping DLC story 19a 801 steal key:Hint item Key 801 quest
+Shopping DLC story 20 801 steal goocci box:Hint item Goocci box 801 quest
+Shopping DLC story 21 801 sell goocci box:
+Shopping DLC story 22 802 steal signed football:Hint item Signed Football 802 quest
+Shopping DLC story 23 802 sell signed football:
+Shopping DLC story 24 earn rep:
+Shopping DLC story 25 buy camera jammer:
+Shopping DLC story 26 test camera jammer:
+Shopping DLC story 27 806 steal keycard:Hint item 806 keycard quest
+Shopping DLC story 28 806 steal box of u phones:Hint item 806 box of Uphones quest
+Shopping DLC story 29 806 sell box of u phones:
+Shopping DLC story 30 806 steal truck key:Hint item 806 truck key quest
+Shopping DLC story 31 806 steal truck:Story Request 806 steal truck
+Shopping DLC story 32 done:

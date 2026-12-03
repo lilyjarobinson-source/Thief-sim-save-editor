@@ -1,0 +1,557 @@
+M:setUpMenu
+setPathButton::button,,1,,1,,201,,19,,Set save folder path
+pathEntry::entry,,1,,21,,201,,19
+findButton::button,,203,,1,,39,,39,,Find
+warningLabel::label,,1,,50,,400,,19,,
+
+M:profileSelectMenu
+programLabel::label,,1,,1,,200,,39,,Thief Simulator Save Editor
+mainMenuLabel::label,,1,,60,,100,,19,,Select profile
+profile_0Button::button,,1,,85,,100,,19,,
+profile_1Button::button,,1,,105,,100,,19,,
+profile_2Button::button,,1,,125,,100,,19,,
+profile_3Button::button,,1,,145,,100,,19,,
+
+M:mainMenu
+programLabel::label,,1,,1,,200,,39,,Thief Simulator Save Editor
+forwardButton::button,,473,,1,,50,,19,,Forward
+backButton::button,,524,,1,,49,,19,,Back
+mainMenuLabel::label,,1,,60,,170,,19,,Main menu
+rawDataLabel::label,,1,,90,,160,,19,,Raw data menus
+itemMenuButton::button,,1,,115,,150,,19,,Edit items file
+playerMenuButton::button,,1,,135,,150,,19,,Edit player data file
+otherMenuButton::button,,1,,155,,150,,19,,Edit other files
+specificDataLabel::label,,1,,185,,160,,19,,Specific data menus
+cheatMenuButton::button,,1,,210,,150,,19,,Cheat menu
+savedStolenItemsMenuButton::button,,1,,230,,150,,19,,Stolen items menu
+resetItemsMenuButton::button,,1,,250,,150,,19,,Reset items menu
+resetQuestsMenuButton::button,,1,,270,,150,,19,,Reset quests menu
+storyMenuButton::button,,1,,290,,150,,19,,Story menu
+carMenuButton::button,,1,,310,,150,,19,,Vehicals menu
+playerVehicalsMenuButton::button,,1,,330,,150,,19,,Player vehicals menu
+viewingDataLabel::label,,171,,90,,160,,19,,Viewing data menus
+masterListMenuButton::button,,176,,115,,150,,19,,Default positions menu
+locationMenuButton::button,,176,,135,,150,,19,,Map
+themeMenuButton::button,,574,,1,,50,,19,,Theme
+settingsMenuButton::button,,574,,21,,50,,19,,Settings
+openLocationButton::button,,1,,430,,100,,19,,Open save folder
+pathChangeButton::button,,423,,430,,100,,19,,Change save path
+profileLabel::label,,524,,410,,100,,19,,
+changeProfileButton::button,,524,,430,,100,,19,,Change profile
+
+M:itemsFileMenu,playerDataFileMenu,otherFilesMenu,cheatMenu,masterListMenu,resetItemsMenu,resetQuestsMenu,storyMenu,locationViewMenu,themeMenu,stealableVehicalMenu,settingsMenu,savedStolenItemsMenu,playerVehicalsMenu
+mainMenuButton::button,,506,,1,,118,,19,,Back to main menu
+forwardButton::button,,405,,1,,50,,19,,Forward
+backButton::button,,456,,1,,49,,19,,Back
+
+M:itemsFileMenu,playerDataFileMenu,otherFilesMenu,cheatMenu,resetItemsMenu,resetQuestsMenu,storyMenu,stealableVehicalMenu,savedStolenItemsMenu,playerVehicalsMenu,settingsMenu
+saveButton::button,,304,,1,,50,,19,,Save
+loadButton::button,,355,,1,,49,,19,,Load
+
+M:itemsFileMenu
+itemsFileMenuLabel::label,,1,,1,,100,,19,,Items menu
+readingFromFileButton::label,,102,,1,,100,,19,,Reading from file
+fileEntry::entry,,203,,1,,100,,19
+itemsListLabel::label,,1,,31,,170,,19,,Items
+itemCountLabel::label,,172,,31,,30,,19,,
+itemList::listBox,,1,,51,,201,,259
+displayLabelsLabel::label,,203,,31,,158,,19,,Item Details
+itemAssetNameLabel::label,,203,,51,,110,,19,,itemAssetName
+idLabel::label,,203,,71,,110,,19,,id
+position xLabel::label,,203,,91,,110,,19,,position x
+position yLabel::label,,203,,111,,110,,19,,position y
+position zLabel::label,,203,,131,,110,,19,,position z
+rotation xLabel::label,,203,,151,,110,,19,,rotation x
+rotation yLabel::label,,203,,171,,110,,19,,rotation y
+rotation zLabel::label,,203,,191,,110,,19,,rotation z
+parentNameLabel::label,,203,,211,,110,,19,,parentName
+stealableCarNameLabel::label,,203,,231,,110,,19,,stealableCarName
+isPickedLabel::label,,203,,251,,110,,19,,isPicked
+durabilityLabel::label,,203,,271,,110,,19,,durability
+storagedInLabel::label,,203,,291,,110,,19,,storagedIn
+itemAssetNameEntry::entry,,314,,51,,310,,19
+idDisplayLabel::label,,314,,71,,310,,19,,
+position xEntry::entry,,314,,91,,310,,19
+position yEntry::entry,,314,,111,,310,,19
+position zEntry::entry,,314,,131,,310,,19
+rotation xEntry::entry,,314,,151,,310,,19
+rotation yEntry::entry,,314,,171,,310,,19
+rotation zEntry::entry,,314,,191,,310,,19
+parentNameEntry::entry,,314,,211,,310,,19
+stealableCarNameEntry::entry,,314,,231,,310,,19
+isPickedEntry::entry,,314,,251,,310,,19
+durabilityEntry::entry,,314,,271,,310,,19
+storagedInEntry::entry,,314,,291,,310,,19
+filterOptionMenu::optionBox,,1,,340,,201,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+filterLabel::label,,1,,320,,100,,19,,Filters
+filterResetButton::button,,102,,320,,100,,19,,Reset filters
+filterApplyButton::button,,203,,320,,100,,39,,Apply filter
+filtersDisplayListbox::listBox,,1,,380,,302,,29
+filterEntryBox::entry,,1,,360,,201,,19
+filterTypeOptionMenu::optionBox,,203,,360,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
+openInLabel::label,,314,,320,,49,,19,,Open in
+mapButton::button,,364,,320,,50,,19,,Map
+masterListButton::button,,415,,320,,104,,19,,Master list
+stolenItemsButton::button,,520,,320,,104,,19,,Stolen items list
+setAllOptionMenu::optionBox,,415,,340,,209,,19,,,,itemAssetName,,position x,,position y,,position z,,rotation x,,rotation y,,rotation z,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+setAllButton::button,,314,,340,,100,,19,,Set all item's
+setAllLabel::label,,314,,360,,100,,19,,to
+setAllEntry::entry,,415,,360,,209,,19
+spoofPlaceholderItemLabel::label,,314,,410,,100,,19,,Placeholder
+spoofPlaceholderItemDIsplay::label,,415,,410,,209,,19,,
+spoofTargetItemLabel::label,,314,,430,,100,,19,,Target
+spoofTargetItemDisplay::label,,415,,430,,209,,19,,
+spoofButton::button,,314,,390,,100,,19,,Spoof items
+spoofSetPlaceholderButton::button,,415,,390,,104,,19,,Set as placeholder
+spoofSetTargetButton::button,,520,,390,,104,,19,,Set as target
+copyIdButton::button,,362,,31,,60,,19,,Copy id
+copyPositionButton::button,,423,,31,,100,,19,,Copy position
+pastePositionButton::button,,524,,31,,100,,19,,Paste position
+exportDisplayedItemsAsSaveButton::button,,1,,430,,302,,19,,Export displayed items into save format
+sortLabel::label,,1,,410,,50,,19,,Sort by
+sortTermOptionBox::optionBox,,52,,410,,150,,19,,Unsorted,,Unsorted,,itemAssetName,,position x,,position y,,position z,,rotation x,,rotation y,,rotation z,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+sortTypeOptionBox::optionBox,,203,,410,,100,,19,,ascending,,ascending,,descending
+
+M:playerDataFileMenu
+playerDataFileMenuLabel::label,,1,,1,,100,,19,,Player Data menu
+readingFromFileButton::label,,102,,1,,100,,19,,Reading from file
+fileEntry::entry,,203,,1,,100,,19
+loadFileButton::button,,304,,1,,100,,19,,Load File
+whatIsShownLabel::label,,1,,31,,100,,19,,
+whatIsShownSwitchButton::button,,102,,31,,50,,19,,Switch
+multiVarListMenu::listBox,,1,,51,,199,,260
+multiVarContentsListMenu::listBox,,1,,51,,199,,260
+multiVarBackButton::button,,153,,31,,47,,19,,Back
+itemDisplayLabel1::label,,201,,51,,200,,19,,
+itemDisplayLabel2::label,,201,,71,,200,,19,,
+itemDisplayLabel3::label,,201,,91,,200,,19,,
+itemDisplayLabel4::label,,201,,111,,200,,19,,
+itemDisplayLabel5::label,,201,,131,,200,,19,,
+itemDisplayLabel6::label,,201,,151,,200,,19,,
+itemDisplayLabel7::label,,201,,171,,200,,19,,
+itemDisplayLabel8::label,,201,,191,,200,,19,,
+itemDisplayEntry1::entry,,402,,51,,350,,19
+itemDisplayEntry2::entry,,402,,71,,350,,19
+itemDisplayEntry3::entry,,402,,91,,350,,19
+itemDisplayEntry4::entry,,402,,111,,350,,19
+itemDisplayEntry5::entry,,402,,131,,350,,19
+itemDisplayEntry6::entry,,402,,151,,350,,19
+itemDisplayEntry7::entry,,402,,171,,350,,19
+itemDisplayEntry8::entry,,402,,191,,350,,19
+itemDisplayIdLabel1::label,,402,,51,,350,,19,,
+itemDisplayIdLabel3::label,,402,,91,,350,,19,,
+singleVarLabel1::label,,1,,51,,200,,19,,
+singleVarLabel2::label,,1,,71,,200,,19,,
+singleVarLabel3::label,,1,,91,,200,,19,,
+singleVarLabel4::label,,1,,111,,200,,19,,
+singleVarLabel5::label,,1,,131,,200,,19,,
+singleVarLabel6::label,,1,,151,,200,,19,,
+singleVarLabel7::label,,1,,171,,200,,19,,
+singleVarLabel8::label,,1,,191,,200,,19,,
+singleVarLabel9::label,,1,,211,,200,,19,,
+singleVarLabel10::label,,1,,231,,200,,19,,
+singleVarLabel11::label,,1,,251,,200,,19,,
+singleVarLabel12::label,,1,,271,,200,,19,,
+singleVarLabel13::label,,1,,291,,200,,19,,
+singleVarLabel14::label,,1,,311,,200,,19,,
+singleVarLabel15::label,,1,,331,,200,,19,,
+singleVarLabel16::label,,1,,351,,200,,19,,
+singleVarLabel17::label,,1,,371,,200,,19,,
+singleVarLabel18::label,,1,,391,,200,,19,,
+singleVarEntry1::entry,,202,,51,,200,,19
+singleVarEntry2::entry,,202,,71,,200,,19
+singleVarEntry3::entry,,202,,91,,200,,19
+singleVarEntry4::entry,,202,,111,,200,,19
+singleVarEntry5::entry,,202,,131,,200,,19
+singleVarEntry6::entry,,202,,151,,200,,19
+singleVarEntry7::entry,,202,,171,,200,,19
+singleVarEntry8::entry,,202,,191,,200,,19
+singleVarEntry9::entry,,202,,211,,200,,19
+singleVarEntry10::entry,,202,,231,,200,,19
+singleVarEntry11::entry,,202,,251,,200,,19
+singleVarEntry12::entry,,202,,271,,200,,19
+singleVarEntry13::optionBox,,202,,291,,200,,19,,,,,,CarKey Maserati 1,,CarKey Vulcan Vinny,,CarKey Vulcan 1
+singleVarEntry14::entry,,202,,311,,200,,19
+singleVarEntry15::entry,,202,,331,,200,,19
+singleVarEntry16::entry,,202,,351,,200,,19
+singleVarEntry17::entry,,202,,371,,200,,19
+singleVarEntry18::optionBox,,202,,391,,200,,19,,,,,,Asian car 1,,Maserati car 1,,Vulcan car 1,,Pickup new car 1,,Pickup old car,,Vulcan car 2
+filterOptionMenu::optionBox,,1,,340,,201,,19,,,,
+filterTypeOptionMenu::optionBox,,203,,360,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
+filterLabel::label,,1,,320,,100,,19,,Filters
+filterResetButton::button,,102,,320,,100,,19,,Reset filters
+filterEntryBox::entry,,1,,360,,201,,19
+filterApplyButton::button,,203,,320,,100,,39,,Apply filter
+filtersDisplayListbox::listBox,,1,,380,,302,,39
+setAllOptionMenu::optionBox,,415,,320,,209,,19,,,,itemAssetName,,position x,,position y,,position z,,rotation x,,rotation y,,rotation z,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+setAllButton::button,,314,,320,,100,,19,,Set all item's
+setAllLabel::label,,314,,340,,100,,19,,to
+setAllEntry::entry,,415,,340,,209,,19
+itemCountLabel::label,,201,,31,,30,,19,,
+copyIdButton::button,,232,,31,,71,,19,,Copy Id
+
+M:otherFilesMenu
+otherFileMenuLabel::label,,1,,1,,302,,19,,Other files menu
+loadFileButtons::button,,304,,1,,100,,19,,Load Files
+profileNameLabel::label,,1,,31,,201,,19,,Profile name
+nameLabel::label,,1,,51,,100,,19,,Name
+nameEntry::entry,,102,,51,,100,,19
+positionLabel::label,,1,,81,,201,,19,,Player position
+positionXLabel::label,,1,,121,,100,,19,,Position X
+positionYLabel::label,,1,,141,,100,,19,,Position Y
+positionZLabel::label,,1,,161,,100,,19,,Position Z
+sceneLabel::label,,1,,181,,100,,19,,Scene
+positionXEntry::entry,,102,,121,,100,,19
+positionYEntry::entry,,102,,141,,100,,19
+positionZEntry::entry,,102,,161,,100,,19
+sceneEntry::entry,,102,,181,,100,,19
+vehicalPositionLabel::label,,1,,211,,201,,19,,Vehical position
+vehicalPositionXLabel::label,,1,,231,,100,,19,,Position X
+vehicalPositionYLabel::label,,1,,251,,100,,19,,Position Y
+vehicalPositionZLabel::label,,1,,271,,100,,19,,Position Z
+vehicalRotationXLabel::label,,1,,291,,100,,19,,Rotation X
+vehicalRotationYLabel::label,,1,,311,,100,,19,,Rotation Y
+vehicalRotationZLabel::label,,1,,331,,100,,19,,Rotation Z
+vehicalPositionXEntry::entry,,102,,231,,100,,19
+vehicalPositionYEntry::entry,,102,,251,,100,,19
+vehicalPositionZEntry::entry,,102,,271,,100,,19
+vehicalRotationXEntry::entry,,102,,291,,100,,19
+vehicalRotationYEntry::entry,,102,,311,,100,,19
+vehicalRotationZEntry::entry,,102,,331,,100,,19
+slotsLabel::label,,1,,361,,201,,19,,Quick access items
+slotsList::listBox,,1,,381,,100,,59
+slotIdLabel::label,,102,,381,,100,,19,,slotId
+itemIdLabel::label,,102,,401,,100,,19,,itemId
+slotIdDisplayLabel::label,,203,,381,,350,,19,,
+itemIdEntry::entry,,203,,401,,350,,19
+copyPositionButton::button,,1,,101,,100,,19,,Copy position
+pastePositionButton::button,,102,,101,,100,,19,,Paste position
+
+M:cheatMenu
+cheatMenuLabel::label,,1,,1,,302,,19,,Cheats
+openDoorsButton::button,,1,,51,,100,,19,,Open doors
+breakWindowsButton::button,,1,,71,,100,,19,,Break windows
+paranoiaButton::button,,1,,101,,100,,19,,Hard mode
+calmButton::button,,1,,121,,100,,19,,Easy mode
+forgetButton::button,,1,,151,,100,,19,,Forget routines
+learnButton::button,,1,,171,,100,,19,,Learn routines
+tpItemsButton::button,,1,,201,,300,,19,,Teleport all saved items to the player
+tpCarButton::button,,1,,221,,300,,19,,Teleport the current vehical to the player
+saveWhenButton::button,,506,,51,,118,,19,,Save manually
+
+M:masterListMenu
+cheatMenuLabel::label,,1,,1,,302,,19,,Default master list of items
+loadButton::button,,304,,1,,100,,19,,Load File
+itemsListLabel::label,,1,,31,,170,,19,,Items
+itemCountLabel::label,,172,,31,,30,,19,,
+itemList::listBox,,1,,51,,201,,259
+displayLabelsLabel::label,,203,,31,,219,,19,,Item Details
+itemAssetNameLabel::label,,203,,51,,110,,19,,itemAssetName
+idLabel::label,,203,,71,,110,,19,,id
+position xLabel::label,,203,,91,,110,,19,,position x
+position yLabel::label,,203,,111,,110,,19,,position y
+position zLabel::label,,203,,131,,110,,19,,position z
+rotation xLabel::label,,203,,151,,110,,19,,rotation x
+rotation yLabel::label,,203,,171,,110,,19,,rotation y
+rotation zLabel::label,,203,,191,,110,,19,,rotation z
+parentNameLabel::label,,203,,211,,110,,19,,parentName
+stealableCarNameLabel::label,,203,,231,,110,,19,,stealableCarName
+isPickedLabel::label,,203,,251,,110,,19,,isPicked
+durabilityLabel::label,,203,,271,,110,,19,,durability
+storagedInLabel::label,,203,,291,,110,,19,,storagedIn
+itemAssetNameDisplayLabel::label,,314,,51,,310,,19,,
+idDisplayLabel::label,,314,,71,,310,,19,,
+position xDisplayLabel::label,,314,,91,,310,,19,,
+position yDisplayLabel::label,,314,,111,,310,,19,,
+position zDisplayLabel::label,,314,,131,,310,,19,,
+rotation xDisplayLabel::label,,314,,151,,310,,19,,
+rotation yDisplayLabel::label,,314,,171,,310,,19,,
+rotation zDisplayLabel::label,,314,,191,,310,,19,,
+parentNameDisplayLabel::label,,314,,211,,310,,19,,
+stealableCarNameDisplayLabel::label,,314,,231,,310,,19,,
+isPickedDisplayLabel::label,,314,,251,,310,,19,,
+durabilityDisplayLabel::label,,314,,271,,310,,19,,
+storagedInDisplayLabel::label,,314,,291,,310,,19,,
+filterOptionMenu::optionBox,,1,,370,,201,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+filterLabel::label,,1,,350,,100,,19,,Filters
+filterResetButton::button,,102,,350,,100,,19,,Reset filters
+filterApplyButton::button,,203,,350,,100,,39,,Apply filter
+filtersDisplayListbox::listBox,,1,,410,,302,,39
+filterEntryBox::entry,,1,,390,,201,,19
+filterTypeOptionMenu::optionBox,,203,,390,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
+updateButton::button,,423,,31,,100,,19,,UpdateList
+ExportDisplayedItemsAsSaveButton::button,,1,,320,,302,,19,,Export displayed items into save format
+openInLabel::label,,314,,320,,49,,19,,Open in
+mapButton::button,,364,,320,,50,,19,,Map
+itemsListButton::button,,415,,320,,104,,19,,Items list
+stolenItemsButton::button,,520,,320,,104,,19,,Stolen items list
+copyIdButton::button,,524,,31,,100,,19,,Copy Id
+
+M:resetItemsMenu
+resetItemsMenuLabel::label,,1,,1,,302,,19,,Menu to reset items
+itemsListLabel::label,,1,,31,,170,,19,,Items
+itemCountLabel::label,,172,,31,,30,,19,,
+itemList::listBox,,1,,51,,201,,259
+filterOptionMenu::optionBox,,1,,340,,201,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+filterLabel::label,,1,,320,,100,,19,,Filters
+filterResetButton::button,,102,,320,,100,,19,,Reset filters
+filterApplyButton::button,,203,,320,,100,,39,,Apply filter
+filtersDisplayListbox::listBox,,1,,380,,302,,39
+filterEntryBox::entry,,1,,360,,201,,19
+filterTypeOptionMenu::optionBox,,203,,360,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
+displayLabelsLabel::label,,203,,31,,421,,19,,Item Details
+itemAssetNameLabel::label,,203,,51,,110,,19,,itemAssetName
+idLabel::label,,203,,71,,110,,19,,id
+position xLabel::label,,203,,91,,110,,19,,position x
+position yLabel::label,,203,,111,,110,,19,,position y
+position zLabel::label,,203,,131,,110,,19,,position z
+rotation xLabel::label,,203,,151,,110,,19,,rotation x
+rotation yLabel::label,,203,,171,,110,,19,,rotation y
+rotation zLabel::label,,203,,191,,110,,19,,rotation z
+parentNameLabel::label,,203,,211,,110,,19,,parentName
+stealableCarNameLabel::label,,203,,231,,110,,19,,stealableCarName
+isPickedLabel::label,,203,,251,,110,,19,,isPicked
+durabilityLabel::label,,203,,271,,110,,19,,durability
+storagedInLabel::label,,203,,291,,110,,19,,storagedIn
+itemAssetNameDisplayLabel::label,,314,,51,,310,,19,,
+idDisplayLabel::label,,314,,71,,310,,19,,
+position xDisplayLabel::label,,314,,91,,310,,19,,
+position yDisplayLabel::label,,314,,111,,310,,19,,
+position zDisplayLabel::label,,314,,131,,310,,19,,
+rotation xDisplayLabel::label,,314,,151,,310,,19,,
+rotation yDisplayLabel::label,,314,,171,,310,,19,,
+rotation zDisplayLabel::label,,314,,191,,310,,19,,
+parentNameDisplayLabel::label,,314,,211,,310,,19,,
+stealableCarNameDisplayLabel::label,,314,,231,,310,,19,,
+isPickedDisplayLabel::label,,314,,251,,310,,19,,
+durabilityDisplayLabel::label,,314,,271,,310,,19,,
+storagedInDisplayLabel::label,,314,,291,,310,,19,,
+resetItemButton::button,,314,,350,,120,,19,,Reset item
+resetAllButton::button,,435,,350,,189,,19,,Reset displayed items
+
+
+M:resetQuestsMenu
+resetQuestsMenuLabel::label,,1,,1,,302,,19,,Menu to reset jobs
+questsLabel::label,,1,,31,,271,,19,,Quests
+questCountLabel::label,,273,,31,,30,,19,,
+questList::listBox,,1,,51,,302,,259
+filterOptionMenu::optionBox,,1,,340,,201,,19,,id,,id,,isKnown,,isDone,,wasSeen
+filterLabel::label,,1,,320,,100,,19,,Filters
+filterResetButton::button,,102,,320,,100,,19,,Reset filters
+filterApplyButton::button,,203,,320,,100,,39,,Apply filter
+filtersDisplayListbox::listBox,,1,,380,,302,,39
+filterEntryBox::entry,,1,,360,,201,,19
+filterTypeOptionMenu::optionBox,,203,,360,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
+questLabel::label,,304,,31,,321,,19,,Quest
+IdLabel::label,,304,,51,,321,,19,,id
+IsKnownLabel::label,,304,,71,,59,,19,,isKnown
+IsDoneLabel::label,,304,,91,,59,,19,,isDone
+WasSeenLabel::label,,304,,111,,59,,19,,wasSeen
+IsKnownDisplayLabel::label,,364,,71,,40,,19,,
+IsDoneDisplayLabel::label,,364,,91,,40,,19,,
+WasSeenDisplayLabel::label,,364,,111,,40,,19,,
+associatedItemsLabel::label,,304,,131,,321,,19,,Quest Items
+associatedItemsListBox::listBox,,304,,151,,321,,77
+resetToUnknownButton::button,,405,,71,,220,,19,,Reset quest to unKnown
+resetProgressButton::button,,405,,91,,220,,19,,Reset quest progress
+clearButtonButton::button,,405,,111,,220,,19,,Complete quest
+resetAllToUnknownButton::button,,304,,241,,321,,19,,Reset all quest to unKnown
+resetAllProgressButton::button,,304,,261,,321,,19,,Reset all quest progress
+
+M:storyMenu
+storyMenuLabel::label,,1,,1,,302,,19,,Menu to progress story and contracts
+storyLabel::label,,1,,31,,170,,19,,Story events
+storyCountLabel::label,,172,,31,,30,,19,,
+questList::listBox,,1,,51,,352,,259
+storyOptionsLabel::label,,354,,111,,270,,19,,Choose storyLine
+storyOptionMenu::optionBox,,354,,131,,270,,19,,Story,,Story,,Farm Contract,,Stolen Gamez Contract,,Luxury Contract,,Trains Contract,,Shopping Contract
+storyGoToLabel::label,,354,,51,,201,,19,,Complete story up to
+storyGoToOptionMenu::optionBox,,354,,71,,270,,19,,,,
+goToStoryButton::button,,556,,51,,68,,19,,Go
+filterOptionMenu::optionBox,,1,,371,,201,,19,,id,,id,,isDone,,dialogWasShown
+filterLabel::label,,1,,351,,100,,19,,Filters
+filterResetButton::button,,102,,351,,100,,19,,Reset filters
+filterApplyButton::button,,203,,351,,100,,39,,Apply filter
+filtersDisplayListbox::listBox,,1,,411,,302,,39
+filterEntryBox::entry,,1,,391,,201,,19
+filterTypeOptionMenu::optionBox,,203,,391,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
+
+M:locationViewMenu
+locationMenuLabel::label,,1,,1,,302,,19,,View items in the world
+displayButton::button,,355,,1,,49,,19,,update
+resetButton::button,,304,,1,,50,,19,,reset
+canvas::canvas,,1,,21,,623,,328
+filterOptionMenu::optionBox,,1,,370,,201,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+filterLabel::label,,1,,350,,100,,19,,Filters
+filterResetButton::button,,102,,350,,100,,19,,Reset filters
+filterApplyButton::button,,203,,350,,100,,39,,Apply filter
+filtersDisplayListbox::listBox,,1,,410,,302,,39
+filterEntryBox::entry,,1,,390,,201,,19
+filterTypeOptionMenu::optionBox,,203,,390,,100,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
+locationOptionsLabel::label,,354,,350,,270,,19,,Choose scene
+locationOptionMenu::optionBox,,354,,370,,270,,19,,neighborhood1,,neighborhood1,,neighborhood2,,factory,,farm_scene,,Luxury_houses_scene,,shopping_center,,house,,hideout_scene,,pawn,,junkyard_done,,stolenAndSold,,All
+displayItemsButton::button,,354,,390,,135,,19,,
+displayNameButton::button,,490,,390,,134,,19,,Show names
+displayPlayerButton::button,,354,,410,,135,,19,,
+displayPlayerNameButton::button,,490,,410,,134,,19,,
+displayVehicalButton::button,,354,,430,,135,,19,,
+displayVehicalNameButton::button,,490,,430,,134,,19,,
+
+M:themeMenu
+themeMenuLabel::label,,1,,1,,302,,19,,Theme
+themeNameLabel::label,,1,,30,,100,,19,,Theme name
+themeNameEntry::entry,,102,,30,,100,,19
+bgLabel::label,,1,,70,,100,,19,,Background
+bgColourEntry::entry,,102,,70,,100,,19
+bgEntryLabel::label,,203,,100,,100,,19,,Background
+textEntryLabel::label,,304,,100,,100,,19,,Text
+buttonLabel::label,,1,,120,,100,,19,,Button
+button::button,,102,,120,,100,,19,,button
+buttonBgColourEntry::entry,,203,,120,,100,,19
+buttonTxColourEntry::entry,,304,,120,,100,,19
+labelLabel::label,,1,,140,,100,,19,,label
+label::label,,102,,140,,100,,19,,label
+labelBgColourEntry::entry,,203,,140,,100,,19
+labelTxColourEntry::entry,,304,,140,,100,,19
+entryLabel::label,,1,,160,,100,,19,,entry
+entry::entry,,102,,160,,100,,19
+entryBgColourEntry::entry,,203,,160,,100,,19
+entryTxColourEntry::entry,,304,,160,,100,,19
+optionBoxLabel::label,,1,,180,,100,,19,,optionBox
+optionBox::optionBox,,102,,180,,100,,19,,optionBox,,optionBox
+optionBoxBgColourEntry::entry,,203,,180,,100,,19
+optionBoxTxColourEntry::entry,,304,,180,,100,,19
+listBoxLabel::label,,1,,200,,100,,19,,listBox
+listBox::listBox,,102,,200,,100,,19
+listBoxBgColourEntry::entry,,203,,200,,100,,19
+listBoxTxColourEntry::entry,,304,,200,,100,,19
+canvasLabel::label,,1,,220,,100,,19,,canvas
+canvas::canvas,,102,,220,,100,,19
+canvasBgColourEntry::entry,,203,,220,,100,,19
+canvasTxColourEntry::entry,,304,,220,,100,,19
+themesLabel::label,,314,,330,,310,,19,,Themes
+themesListbox::listBox,,314,,350,,209,,99
+applyThemeButton::button,,524,,350,,100,,39,,Apply Theme
+saveThemeButton::button,,524,,390,,100,,19,,Save Theme
+loadThemeButton::button,,524,,410,,100,,19,,Load Theme
+deleteThemeButton::button,,524,,430,,100,,19,,Delete Theme
+
+M:stealableVehicalMenu
+stealableVehicalMenuLabel::label,,1,,1,,302,,19,,Stealable vehicals
+vehicalsLabel::label,,1,,40,,100,,19,,Vehicals
+vehicalsListBox::listBox,,1,,60,,149,,200
+vehicalNameLabel::label,,151,,60,,172,,19,,
+wasStolenLabel::label,,151,,80,,100,,19,,Is stolen
+timeStolenLabel::label,,151,,100,,100,,19,,Times stolen
+wasStolenOptionBox::optionBox,,253,,80,,70,,19,,,,true,,false
+timeStolenEntry::entry,,253,,100,,70,,19,,,,
+
+M:settingsMenu
+settingsMenuLabel::label,,1,,1,,302,,19,,Settings
+settingsListBox::listBox,,1,,51,,201,,259
+settingNameDisplayLabel::label,,203,,51,,201,,19,,
+settingFieldDisplayOptionBox::optionBox,,203,,71,,201,,19,,,,
+settingDescriptionDisplayLabel::label,,203,,91,,201,,69,,
+
+M:savedStolenItemsMenu
+savedStolenItemsMenuLabel::label,,1,,1,,302,,19,,Menu to view and removed stolen items
+itemsListLabel::label,,1,,31,,188,,19,,Stolen items
+itemCountLabel::label,,190,,31,,30,,19,,
+itemList::listBox,,1,,51,,219,,259
+masterListLabel::label,,221,,31,,201,,19,,Default metadata of item
+savedListLabel::label,,423,,31,,201,,19,,Saved metadata of item
+itemAssetNameLabel::label,,221,,51,,201,,19,,itemAssetName
+idLabel::label,,221,,71,,30,,19,,id
+defaultPosXLabel::label,,221,,91,,100,,19,,Position X
+defaultPosYLabel::label,,221,,111,,100,,19,,Position Y
+defaultPosZLabel::label,,221,,131,,100,,19,,Position Z
+defaultRotXLabel::label,,221,,151,,100,,19,,Rotation X
+defaultRotYLabel::label,,221,,171,,100,,19,,Rotation Y
+defaultRotZLabel::label,,221,,191,,100,,19,,Rotation Z
+parentNameDefaultLabel::label,,221,,211,,100,,19,,parentName
+stealableCarNameDefaultLabel::label,,221,,231,,100,,19,,stealableCarName
+isPickedDefaultLabel::label,,221,,251,,100,,19,,isPicked
+durabilityDefaultLabel::label,,221,,271,,100,,19,,durability
+storagedInDefaultLabel::label,,221,,291,,100,,19,,storagedIn
+asSavedPosXLabel::label,,423,,91,,100,,19,,Position X
+asSavedPosYLabel::label,,423,,111,,100,,19,,Position Y
+asSavedPosZLabel::label,,423,,131,,100,,19,,Position Z
+asSavedRotXLabel::label,,423,,151,,100,,19,,Rotation X
+asSavedRotYLabel::label,,423,,171,,100,,19,,Rotation Y
+asSavedRotZLabel::label,,423,,191,,100,,19,,Rotation Z
+parentNameasSavedLabel::label,,423,,211,,100,,19,,parentName
+stealableCarNameasSavedLabel::label,,423,,231,,100,,19,,stealableCarName
+isPickedasSavedLabel::label,,423,,251,,100,,19,,isPicked
+durabilityasSavedLabel::label,,423,,271,,100,,19,,durability
+storagedInasSavedLabel::label,,423,,291,,100,,19,,storagedIn
+itemAssetName::label,,423,,51,,201,,19,,
+id::label,,252,,71,,372,,19,,
+defaultPosX::label,,322,,91,,100,,19,,
+defaultPosY::label,,322,,111,,100,,19,,
+defaultPosZ::label,,322,,131,,100,,19,,
+defaultRotX::label,,322,,151,,100,,19,,
+defaultRotY::label,,322,,171,,100,,19,,
+defaultRotZ::label,,322,,191,,100,,19,,
+parentNameDefault::label,,322,,211,,100,,19,,
+stealableCarNameDefault::label,,322,,231,,100,,19,,
+isPickedDefault::label,,322,,251,,100,,19,,
+durabilityDefault::label,,322,,271,,100,,19,,
+storagedInDefault::label,,322,,291,,100,,19,,
+asSavedPosX::label,,524,,91,,100,,19,,
+asSavedPosY::label,,524,,111,,100,,19,,
+asSavedPosZ::label,,524,,131,,100,,19,,
+asSavedRotX::label,,524,,151,,100,,19,,
+asSavedRotY::label,,524,,171,,100,,19,,
+asSavedRotZ::label,,524,,191,,100,,19,,
+parentNameAsSaved::label,,524,,211,,100,,19,,
+stealableCarNameAsSaved::label,,524,,231,,100,,19,,
+isPickedAsSaved::label,,524,,251,,100,,19,,
+durabilityAsSaved::label,,524,,271,,100,,19,,
+storagedInAsSaved::label,,524,,291,,100,,19,,
+filterOptionMenu::optionBox,,1,,340,,213,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+filterLabel::label,,1,,320,,106,,19,,Filters
+filterResetButton::button,,108,,320,,106,,19,,Reset filters
+filterApplyButton::button,,215,,320,,106,,39,,Apply filter
+filtersDisplayListbox::listBox,,1,,380,,320,,29
+filterEntryBox::entry,,1,,360,,213,,19
+filterTypeOptionMenu::optionBox,,215,,360,,106,,19,,Includes,,Includes,,Doesn't include,,Is,,Isn't,,Starts with,,Ends with,,Is null,,Is not null
+loadItemInButton::button,,322,,320,,80,,19,,Show item in
+loadItemInOptionBox::optionBox,,403,,320,,90,,19,,Item list,,Item list,,Master list,,Map
+listOptionBox::optionBox,,494,,320,,130,,19,,From items,,From items,,From master list
+listLabel::label,,494,,320,,130,,19,,From items list
+removeFromListButton::button,,322,,340,,302,,19,,Remove item from stolen items
+removeAllFromListButton::button,,322,,360,,302,,19,,Remove displayed items from stolen items
+
+M:playerVehicalsMenu
+playerVehicalsMenuLabel::label,,1,,1,,302,,19,,Player vehicals menu
+hatchBackLabel::label,,1,,50,,150,,19,,Hatchback
+hatchBackImg1::image,,1,,70,,150,,150
+hatchBackImg2::image,,1,,225,,150,,150
+vanLabel::label,,155,,50,,150,,19,,Van
+vanImg1::image,,155,,70,,150,,150
+vanImg2::image,,155,,225,,150,,150
+vanSkinLabel::label,,306,,110,,302,,19,,Van skins
+vanSkinListBox::listBox,,306,,130,,100,,79
+skinLabel::label,,407,,130,,201,,19,,Skin
+nameIdLabel::label,,407,,150,,100,,19,,nameId
+isBoughtLabel::label,,407,,170,,100,,19,,isBought
+nameIdDisplayLabel::label,,508,,150,,100,,19,,
+isBoughtOptionBox::optionBox,,508,,170,,100,,19,,,,true,,false
+vanLabel2::label,,306,,50,,150,,19,,Van
+vanIsBoughtLabel::label,,306,,70,,100,,19,,isBought
+vanCurrentSkinNameLabel::label,,306,,90,,100,,19,,currentSkinName
+vanIsBoughtOptionBox::optionBox,,407,,70,,100,,19,,,,true,,false
+vanCurrentSkinNameOptionBox::optionBox,,407,,90,,100,,19,,,,van skin 0,,van skin 1,,van skin 2,,van skin 3,,van skin 4,,van skin 5,,van skin 6
+skinShowButton::button,,508,,90,,100,,19,,Show van skin
+skinSelectButton::button,,407,,190,,201,,19,,Equip skin
+vehicalLabel::label,,306,,225,,150,,19,,Vehical
+currentVehicalLabel::label,,306,,245,,100,,19,,Current vehical
+currentVehicalOptionBox::optionBox,,407,,245,,100,,19,,,,Hatchback,,Van
+vehicalPositionLabel::label,,306,,265,,302,,19,,Vehical position
+vehicalRotationLabel::label,,306,,305,,302,,19,,Vehical rotation
+vehicalPositionXEntry::entry,,306,,285,,100,,19
+vehicalPositionYEntry::entry,,407,,285,,100,,19
+vehicalPositionZEntry::entry,,508,,285,,100,,19
+vehicalRotationXEntry::entry,,306,,325,,100,,19
+vehicalRotationYEntry::entry,,407,,325,,100,,19
+vehicalRotationZEntry::entry,,508,,325,,100,,19
