@@ -364,11 +364,11 @@ storyLabel::label,,1,,31,,170,,19,,Story events
 storyCountLabel::label,,172,,31,,30,,19,,
 questList::listBox,,1,,51,,352,,259
 storyOptionsLabel::label,,354,,111,,270,,19,,Choose storyLine
-storyOptionMenu::optionBox,,354,,131,,270,,19,,Story,,Story,,Farm Contract,,Stolen Gamez Contract,,Luxury Contract,,Trains Contract,,Shopping Contract
+storyOptionMenu::optionBox,,354,,131,,270,,19,,All,,All,,Story,,Farm Contract,,Stolen Gamez Contract,,Luxury Contract,,Trains Contract,,Shopping Contract
 storyGoToLabel::label,,354,,51,,201,,19,,Complete story up to
 storyGoToOptionMenu::optionBox,,354,,71,,270,,19,,,,
 goToStoryButton::button,,556,,51,,68,,19,,Go
-filterOptionMenu::optionBox,,1,,371,,201,,19,,id,,id,,isDone,,dialogWasShown
+filterOptionMenu::optionBox,,1,,371,,201,,19,,isDone,,isDone,,dialogWasShown
 filterLabel::label,,1,,351,,100,,19,,Filters
 filterResetButton::button,,102,,351,,100,,19,,Reset filters
 filterApplyButton::button,,203,,351,,100,,39,,Apply filter
@@ -381,7 +381,7 @@ locationMenuLabel::label,,1,,1,,302,,19,,View items in the world
 displayButton::button,,355,,1,,49,,19,,update
 resetButton::button,,304,,1,,50,,19,,reset
 canvas::canvas,,1,,21,,623,,328
-filterOptionMenu::optionBox,,1,,370,,201,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability,,storagedIn
+filterOptionMenu::optionBox,,1,,370,,201,,19,,itemAssetName,,itemAssetName,,id,,parentName,,stealableCarName,,isPicked,,durability
 filterLabel::label,,1,,350,,100,,19,,Filters
 filterResetButton::button,,102,,350,,100,,19,,Reset filters
 filterApplyButton::button,,203,,350,,100,,39,,Apply filter
@@ -546,7 +546,7 @@ skinShowButton::button,,508,,90,,100,,19,,Show van skin
 skinSelectButton::button,,407,,190,,201,,19,,Equip skin
 vehicalLabel::label,,306,,225,,150,,19,,Vehical
 currentVehicalLabel::label,,306,,245,,100,,19,,Current vehical
-currentVehicalOptionBox::optionBox,,407,,245,,100,,19,,,,Hatchback,,Van
+currentVehicalOptionBox::optionBox,,407,,245,,100,,19,,,,None,,Hatchback,,Van
 vehicalPositionLabel::label,,306,,265,,302,,19,,Vehical position
 vehicalRotationLabel::label,,306,,305,,302,,19,,Vehical rotation
 vehicalPositionXEntry::entry,,306,,285,,100,,19

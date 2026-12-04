@@ -1,24 +1,5 @@
 from ThiefMenu import menu
-
-class quest:
-    def __init__(self, Id, isKnown, isDone, wasSeen, associatedItems = []):
-        self.Id = Id
-        self.isKnown = isKnown
-        self.isDone = isDone
-        self.wasSeen = wasSeen
-        self.name = ""
-        self.associatedItems = associatedItems
-        self.filterData = {"id" : Id, "isKnown" : isKnown, "isDone" : isDone, "wasSeen" : wasSeen}
-
-    def setName(self, name):
-        self.name = name
-
-    def toSaveFormat(self):
-        items = ""
-        for i in self.associatedItems:
-            items += i + ";"
-        return self.Id + ":" + items[:-1]
-
+from ListFilterer import listFilterer
 
 class resetQuestsMenu(menu):
     def __init__(self):
@@ -29,7 +10,7 @@ class resetQuestsMenu(menu):
         self.displayItems = []
         self.savedItems = []
         self.itemId = ""
-        self.filters = {}
+        self.listFilterer = listFilterer()
         self.loadedQuest = None
     
     def assignIconFunctions(self):
@@ -56,9 +37,8 @@ class resetQuestsMenu(menu):
         
 
     def initialise(self, kwargs):
-        self.loadItemsAndQuests()
+        self.reload()
         self.applyFilters()
-        self.loadDefaultFile()
 
     def reload(self):
         self.loadItemsAndQuests()
@@ -85,7 +65,6 @@ class resetQuestsMenu(menu):
         file.close()
         self.defaultSavedItems = self.main.itemsDataManager.parseItems(self.main.readEditorFile("masterList"))
 
-
     def loadItem(self):
         self.itemIndex = self.icons["itemList"].getIndex()
         if len(self.itemIndex) == 0:
@@ -99,153 +78,67 @@ class resetQuestsMenu(menu):
         filterTerm = self.icons["filterOptionMenu"].get()
         filterContents = self.icons["filterEntryBox"].get().lower()
         filterType = self.icons["filterTypeOptionMenu"].get().lower()
-        if filterContents == "" and not (filterType == "is null" or filterType == "is not null"):
-            if filterTerm in list(self.filters.keys()):
-                self.filters.pop(filterTerm)
-        else:
-            self.filters.update({filterTerm : [filterContents, filterType]})
-
+        self.listFilterer.getFilters(filterTerm, filterContents, filterType)
+        filterDisplayList = self.listFilterer.getFilterDisplayList()
         self.icons["filtersDisplayListbox"].clear()
-        if len(self.filters) > 0:
-            filtersKeys = list(self.filters.keys())
-            for i in range(len(self.filters)):
-                if filterType == "is null" or filterType == "is not null":
-                    filterLabelContent = filtersKeys[i] + " " + self.filters[filtersKeys[i]][1] + "\n"
-                else:
-                    filterLabelContent = filtersKeys[i] + " " + self.filters[filtersKeys[i]][1] + " " + self.filters[filtersKeys[i]][0] + "\n"
-                self.icons["filtersDisplayListbox"].append(filterLabelContent)
-        else:
-            self.resetFilters()
-
+        for i in filterDisplayList:
+            self.icons["filtersDisplayListbox"].append(i)
         self.applyFilters()
 
     def applyFilters(self):
-        filtersKeys = list(self.filters.keys())
-        self.displayQuests = []
-        for i in self.quests:
-            criteria = 0
-            for x in filtersKeys:
-                if self.filters[x][1] == "includes":
-                    if self.filters[x][0] in i.filterData[x].lower():
-                        criteria += 1
-                if self.filters[x][1] == "doesn't include":
-                    if not self.filters[x][0] in i.filterData[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "is":
-                    if self.filters[x][0] == i.filterData[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "isn't":
-                    if not self.filters[x][0] == i.filterData[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "starts with":
-                    if i.filterData[x].lower().startswith(self.filters[x][0]):
-                        criteria += 1
-                elif self.filters[x][1] == "ends with":
-                    if i.filterData[x].lower().endswith(self.filters[x][0]):
-                        criteria += 1
-                elif self.filters[x][1] == "is null":
-                    if len(i.filterData[x]) == 0:
-                        criteria += 1
-                elif self.filters[x][1] == "is not null":
-                    if len(i.filterData[x]) > 0:
-                        criteria += 1
-            if criteria == len(self.filters):
-                self.displayQuests.append(i)
+        self.displayQuests = self.listFilterer.applyFilters(self.quests)
 
         self.icons["questList"].clear()
         for i in self.displayQuests:
-            self.icons["questList"].append(i.Id)
+            self.icons["questList"].append(i["id"])
 
         self.icons["questCountLabel"].set(len(self.displayQuests))
-                
+
     def resetFilters(self):
         self.icons["filtersDisplayListbox"].clear()
-
-        self.filters = {}
-
+        self.listFilterer.resetFilters()
         self.applyFilters()
 
     def removeFilter(self):
         filterIndex = self.icons["filtersDisplayListbox"].getIndex()
         if len(filterIndex) > 0:
-            filterToRemove = self.icons["filtersDisplayListbox"].getItemFromIndex(filterIndex[0]).split(" ")[0]
-            self.filters.pop(filterToRemove)
+            filterToRemove = self.icons["filtersDisplayListbox"].getItemAtIndex(filterIndex[0]).split(" ")[0]
+            self.listFilterer.removeFilter(filterToRemove)
             self.icons["filtersDisplayListbox"].delete(filterIndex[0])
         self.applyFilters()
-
-    def initialiseQuests(self):
-        file = open("default saves/playerdata full story", "r")
-        contents = file.read()
-        file.close()
-
-        contents = contents.split("savedHouseHints")[1].split("savedStealableCar")[0]
-
-        contents = contents.split("}")
-        contents.pop(-1)
         
-        self.hints = []
-        for i in contents:
-            Id = i.split('"id"')[1].split(",")[0][2:-1]
-            isKnown = i.split("isKnown")[1].split(",")[0][2:]
-            isDone = i.split("isDone")[1].split(",")[0][2:]
-            wasSeen = i.split("wasSeen")[1].split(",")[0][2:]
-            self.hints.append(quest(Id, isKnown, isDone, wasSeen))
-
-    def createQuestData(self):
-
+    def loadQuests(self):
         contents = self.main.playerDataManager.loadData("savedHouseHints")
         
         hints = []
-        for i in contents:            
-            hints.append(quest(i["id"], i["isKnown"], i["isDone"], i["wasSeen"]))
+        for i in contents:
+            i.update({"associatedItems" : []})
+            hints.append(i)
 
-        file = open("editor_data/quests.txt", "r")
-        contents = file.read()
-        file.close()
+        contents = self.main.readEditorFile("quests")
         self.quests = []
         
         contents = contents.split("\n")
         for i in contents:
             i = i.split(":")
             items = i[1].split(";")
-            self.quests.append(quest(i[0], False, False, False, items))
+            self.quests.append([i[0], items])
 
         for i in self.quests:
             for x in hints:
-                if i.Id == x.Id:
-                    i.isKnown = x.isKnown
-                    i.isDone = x.isDone
-                    i.wasSeen = x.wasSeen
+                if i[0] == x["id"]:
+                    x["associatedItems"] = i[1]
                     break
-        
-        
-        
-    def loadQuests(self):
-        self.createQuestData()
-        '''
-        try:
-            file = open("editor_data/" + self.path + " quests.txt", "r")
-            contents = file.read()
-            file.close()
-            self.quests = []
-            
-            contents = contents.split("\n")
-            for i in contents:
-                i = i.split(":")
-                items = i[4].split(";")
-                self.quests.append(quest(i[0], i[1], i[2], i[3], items))
-        except:
-            self.createQuestData()
-        #'''
+        self.quests = hints
 
     def saveQuests(self):
         savedHouseHints = self.main.playerDataManager.loadData("savedHouseHints")
         for i in self.quests:
             for x in range(len(savedHouseHints)):
-                if i.Id == savedHouseHints[x]["id"]:
-                    savedHouseHints[x]["isKnown"] = i.isKnown
-                    savedHouseHints[x]["isDone"] = i.isDone
-                    savedHouseHints[x]["wasSeen"] = i.wasSeen
+                if i["id"] == savedHouseHints[x]["id"]:
+                    savedHouseHints[x]["isKnown"] = i["isKnown"]
+                    savedHouseHints[x]["isDone"] = i["isDone"]
+                    savedHouseHints[x]["wasSeen"] = i["wasSeen"]
 
         self.main.playerDataManager.saveData(savedHouseHints, "savedHouseHints")
 
@@ -257,14 +150,14 @@ class resetQuestsMenu(menu):
                 return None
         self.itemIndex = self.itemIndex[0]
         self.loadedQuest = self.displayQuests[self.itemIndex]
-        self.icons["IdLabel"].set(self.loadedQuest.Id)
-        self.icons["IsKnownDisplayLabel"].set(self.loadedQuest.isKnown)
-        self.icons["IsDoneDisplayLabel"].set(self.loadedQuest.isDone)
-        self.icons["WasSeenDisplayLabel"].set(self.loadedQuest.wasSeen)
+        self.icons["IdLabel"].set(self.loadedQuest["id"])
+        self.icons["IsKnownDisplayLabel"].set(self.loadedQuest["isKnown"])
+        self.icons["IsDoneDisplayLabel"].set(self.loadedQuest["isDone"])
+        self.icons["WasSeenDisplayLabel"].set(self.loadedQuest["wasSeen"])
         
         self.icons["associatedItemsListBox"].clear()
-        for i in self.loadedQuest.associatedItems:
-            self.icons["associatedItemsListBox"].append(i)
+        for i in self.loadedQuest["associatedItems"]:
+            self.icons["associatedItemsListBox"].append(self.getItemNameById(i))
         
     def resetQuestToUnknown(self, quest = True, reload = True):
         if quest == True:
@@ -340,9 +233,9 @@ class resetQuestsMenu(menu):
 
     def loadItemsAndQuests(self):
         self.loadItemsFile()
-        self.createQuestData()
+        self.loadQuests()
         if self.loadedQuest != None:
-            self.loadquest("")
+            self.loadquest()
 
     def saveItemsAndQuests(self):
         self.saveItemsFile()
@@ -351,12 +244,18 @@ class resetQuestsMenu(menu):
     def resetAllQuestProgress(self):
         for i in self.displayQuests:
             self.resetQuestProgress(i, False)
-        self.loadquest("")
+        self.loadquest()
 
     def forgetAllQuests(self):
         for i in self.displayQuests:
             self.resetQuestToUnknown(i, False)
-        self.loadquest("")
+        self.loadquest()
+
+    def getItemNameById(self, itemId):
+        for i in self.defaultSavedItems:
+            if i["id"] == itemId:
+                return i["itemAssetName"]
+        return "Unknown"
 
 
 

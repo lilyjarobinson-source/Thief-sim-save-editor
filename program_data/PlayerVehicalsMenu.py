@@ -21,6 +21,9 @@ class playerVehicalsMenu(menu):
         self.icons["currentVehicalOptionBox"].bindFunctionToChange(self.getCurrentVehicalToId)
         self.icons["vanIsBoughtOptionBox"].bindFunctionToChange(self.setIsVanBought)
         self.icons["vanCurrentSkinNameOptionBox"].bindFunctionToChange(self.equipSkinFromOptionBox)
+
+        self.icons["loadButton"].bindFunction(self.reload)
+        self.icons["saveButton"].bindFunction(self.savePlayerData)
         
         self.icons["backButton"].bindFunction(lambda : self.main.changeMenu("mainMenu"))
         self.icons["vanSkinListBox"].bindFunctionToChange(self.loadVanSkin)
@@ -48,6 +51,7 @@ class playerVehicalsMenu(menu):
     def loadFile(self):
         self.savedPlayerVehicals = self.main.playerDataManager.loadData("savedVehicles")
         self.savedVanSkins = self.main.playerDataManager.loadData("savedVehicleSkins")
+        self.currentVehicleId = self.main.playerDataManager.loadData("currentVehicleId")
         
         vehiclepositionData = self.main.readFile("vehicleposition_")[3:]
         vehiclerotationData = self.main.readFile("vehiclerotation_")[3:]
@@ -90,7 +94,7 @@ class playerVehicalsMenu(menu):
         self.savePlayerData()
 
     def loadCurrentVehical(self):
-        self.icons["currentVehicalOptionBox"].setSelectedOption("Hatchback" if self.currentVehicleId == "0" else "Van")
+        self.icons["currentVehicalOptionBox"].setSelectedOption("Van" if self.currentVehicleId == "1" else ("Hatchback" if self.currentVehicleId == "0" else "None"))
 
     def loadVehicalPosition(self):
         self.icons["vehicalPositionXEntry"].set(self.vehicalX)
@@ -117,7 +121,7 @@ class playerVehicalsMenu(menu):
     def getDataToSave(self):
         self.savedPlayerVehicals[1]["isBought"] = self.icons["vanIsBoughtOptionBox"].get()
         self.savedPlayerVehicals[1]["currentSkinName"] = self.icons["vanCurrentSkinNameOptionBox"].get()
-
+        self.getCurrentVehicalToId()
         
         if self.loadedSkin != None:
             for i in range(len(self.savedVanSkins)):
@@ -127,8 +131,7 @@ class playerVehicalsMenu(menu):
 
     def getCurrentVehicalToId(self):
         vehical = self.icons["currentVehicalOptionBox"].get()
-
-        self.currentVehicleId = "0" if vehical == "Hatchback" else "1"
+        self.currentVehicleId = "0" if vehical == "Hatchback" else "1" if vehical == "Van" else ""
         
     def savePlayerData(self):
         self.getDataToSave()

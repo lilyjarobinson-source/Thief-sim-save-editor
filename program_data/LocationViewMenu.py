@@ -1,5 +1,6 @@
 from ThiefMenu import menu
 from tkinter import PhotoImage
+from ListFilterer import listFilterer
 
 class camera:
     position = [0,0]
@@ -19,7 +20,7 @@ class locationViewMenu(menu):
         super().__init__()
         self.displayItems = []
         self.savedItems = []
-        self.filters = {}
+        self.listFilterer = listFilterer()
         self.canvasDisplayList = []
         self.displayNames = False
         self.defaultItems = False
@@ -94,7 +95,6 @@ class locationViewMenu(menu):
         settings = self.queryRelevantSettings()
         self.showWojack = False
         self.showArrow = False
-        print(settings)
         if len(settings) > 0:
             if settings["mapPointerIcon"] == "Wojack":
                 self.showWojack = True
@@ -226,85 +226,42 @@ class locationViewMenu(menu):
         filterTerm = self.icons["filterOptionMenu"].get()
         filterContents = self.icons["filterEntryBox"].get().lower()
         filterType = self.icons["filterTypeOptionMenu"].get().lower()
-
+        self.listFilterer.getFilters(filterTerm, filterContents, filterType)
+        if "storagedIn" in self.listFilterer.filters:
+            self.listFilterer.filters.pop("storagedIn")
+        filterDisplayList = self.listFilterer.getFilterDisplayList()
+        if self.locationFilter != "All":
+            self.listFilterer.getFilters("storagedIn", self.locationFilter, "is")
         
-        if filterContents == "" and not (filterType == "is null" or filterType == "is not null"):
-            if filterTerm in list(self.filters.keys()):
-                self.filters.pop(filterTerm)
-        else:
-            self.filters.update({filterTerm : [filterContents, filterType]})
-
         self.icons["filtersDisplayListbox"].clear()
-        if len(self.filters) > 0:
-            filtersKeys = list(self.filters.keys())
-            for i in range(len(self.filters)):
-                if filterType == "is null" or filterType == "is not null":
-                    filterLabelContent = filtersKeys[i] + " " + self.filters[filtersKeys[i]][1] + "\n"
-                else:
-                    filterLabelContent = filtersKeys[i] + " " + self.filters[filtersKeys[i]][1] + " " + self.filters[filtersKeys[i]][0] + "\n"
-                self.icons["filtersDisplayListbox"].append(filterLabelContent)
-        else:
-            self.resetFilters()
+        for i in filterDisplayList:
+            self.icons["filtersDisplayListbox"].append(i)
 
         self.applyFilters()
 
     def applyFilters(self):
-        filtersKeys = list(self.filters.keys())
-        self.displayItems = []
-        for i in self.savedItems:
-            if self.locationFilter != "All":
-                if not i["storagedIn"] == self.locationFilter:
-                    continue
-            criteria = 0
-            for x in filtersKeys:
-                if self.filters[x][1] == "includes":
-                    if self.filters[x][0] in i[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "doesn't include":
-                    if not self.filters[x][0] in i[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "is":
-                    if self.filters[x][0] == i[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "isn't":
-                    if not self.filters[x][0] == i[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "starts with":
-                    if i[x].lower().startswith(self.filters[x][0]):
-                        criteria += 1
-                elif self.filters[x][1] == "ends with":
-                    if i[x].lower().endswith(self.filters[x][0]):
-                        criteria += 1
-                elif self.filters[x][1] == "is null":
-                    if len(i[x]) == 0:
-                        criteria += 1
-                elif self.filters[x][1] == "is not null":
-                    if len(i[x]) > 0:
-                        criteria += 1
-            if criteria == len(self.filters):
-                self.displayItems.append(i)
+        self.displayItems = self.listFilterer.applyFilters(self.savedItems)
         self.updateCanvas()
 
     def resetFilters(self):
         self.itemSelected = False
         self.icons["filtersDisplayListbox"].clear()
-
-        self.filters = {}
-
+        self.listFilterer.resetFilters()
+        self.listFilterer.getFilters("storagedIn", self.locationFilter, "is")
         self.applyFilters()
 
     def removeFilter(self):
         filterIndex = self.icons["filtersDisplayListbox"].getIndex()
         if len(filterIndex) > 0:
-            filterToRemove = self.icons["filtersDisplayListbox"].getItemFromIndex(filterIndex[0]).split(" ")[0]
-            self.filters.pop(filterToRemove)
+            filterToRemove = self.icons["filtersDisplayListbox"].getItemAtIndex(filterIndex[0]).split(" ")[0]
+            self.listFilterer.removeFilter(filterToRemove)
             self.icons["filtersDisplayListbox"].delete(filterIndex[0])
         self.applyFilters()
 
     def getLocationFilter(self):
         self.itemSelected = False
         self.locationFilter = self.icons["locationOptionMenu"].get()
-        self.applyFilters()
+        self.getFilters()
         self.resetCanvas()
 
     def updateCanvas(self):
@@ -474,15 +431,6 @@ class locationViewMenu(menu):
                             self.selectedItemDataString += x + " : " + i[x] + "\n"
                     break
         self.updateCanvas()
-
-    def returnSelectedItemId(self):
-        return self.displayItems[self.selectedItemIndex]["id"]
-
-    def returnIfItemInMasterList(self):
-        return self.defaultItems
-    
-    def returnPreviousIndex(self):
-        return self.previousIndex
 
 
 

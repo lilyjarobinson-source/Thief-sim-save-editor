@@ -1,12 +1,13 @@
 from ThiefMenu import menu
 import subprocess
+from ListFilterer import listFilterer
 class playerDataFileMenu(menu):
     def __init__(self):
         super().__init__()
         self.option = None
         self.loadedItem = None
         self.singleVarsShown = False
-        self.filters = {}
+        self.listFilterer = listFilterer()
         self.optionBoxIndexes = [12, 17]
         self.filtersLoaded = False
 
@@ -381,68 +382,22 @@ class playerDataFileMenu(menu):
         self.resetFilters()
 
     def getFilters(self):
-        print("filtering")
         if self.option == None:
             return None
         
         filterTerm = self.icons["filterOptionMenu"].get()
         filterContents = self.icons["filterEntryBox"].get().lower()
         filterType = self.icons["filterTypeOptionMenu"].get().lower()
-        if filterContents == "" and not (filterType == "is null" or filterType == "is not null"):
-            if filterTerm in list(self.filters.keys()):
-                self.filters.pop(filterTerm)
-        else:
-            self.filters.update({filterTerm : [filterContents, filterType]})
-
-
+        self.listFilterer.getFilters(filterTerm, filterContents, filterType)
+        filterDisplayList = self.listFilterer.getFilterDisplayList()
         self.icons["filtersDisplayListbox"].clear()
-        if len(self.filters) > 0:
-            filtersKeys = list(self.filters.keys())
-            for i in range(len(self.filters)):
-                if filterType == "is null" or filterType == "is not null":
-                    filterLabelContent = filtersKeys[i] + " " + self.filters[filtersKeys[i]][1] + "\n"
-                else:
-                    filterLabelContent = filtersKeys[i] + " " + self.filters[filtersKeys[i]][1] + " " + self.filters[filtersKeys[i]][0] + "\n"
-                self.icons["filtersDisplayListbox"].append(filterLabelContent)
-        else:
-            self.resetFilters()
+        for i in filterDisplayList:
+            self.icons["filtersDisplayListbox"].append(i)
         self.applyFilters()
 
     def applyFilters(self):
-        filtersKeys = list(self.filters.keys())
-        #print(self.filters)
         self.multiVarContents = self.dataMultiVariables[self.option].copy()
-        self.displayMultiVarContents = []
-        for i in self.multiVarContents:
-            criteria = 0
-            for x in filtersKeys:
-                if self.filters[x][1] == "includes":
-                    if self.filters[x][0] in i[x].lower():
-                        criteria += 1
-                if self.filters[x][1] == "doesn't include":
-                    if not self.filters[x][0] in i[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "is":
-                    if self.filters[x][0] == i[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "isn't":
-                    if not self.filters[x][0] == i[x].lower():
-                        criteria += 1
-                elif self.filters[x][1] == "starts with":
-                    if i[x].lower().startswith(self.filters[x][0]):
-                        criteria += 1
-                elif self.filters[x][1] == "ends with":
-                    if i[x].lower().endswith(self.filters[x][0]):
-                        criteria += 1
-                elif self.filters[x][1] == "is null":
-                    if len(i[x]) == 0:
-                        criteria += 1
-                elif self.filters[x][1] == "is not null":
-                    if len(i[x]) > 0:
-                        criteria += 1
-            if criteria == len(self.filters):
-                self.displayMultiVarContents.append(i)
-
+        self.displayMultiVarContents = self.listFilterer.applyFilters(self.multiVarContents)
         self.icons["itemCountLabel"].set(len(self.displayMultiVarContents))
         
         self.icons["multiVarContentsListMenu"].clear()
@@ -451,16 +406,14 @@ class playerDataFileMenu(menu):
                 
     def resetFilters(self):
         self.icons["filtersDisplayListbox"].clear()
-
-        self.filters = {}
-
+        self.listFilterer.resetFilters()
         self.applyFilters()
 
     def removeFilter(self):
         filterIndex = self.icons["filtersDisplayListbox"].getIndex()
         if len(filterIndex) > 0:
-            filterToRemove = self.icons["filtersDisplayListbox"].getItemFromIndex(filterIndex[0]).split(" ")[0]
-            self.filters.pop(filterToRemove)
+            filterToRemove = self.icons["filtersDisplayListbox"].getItemAtIndex(filterIndex[0]).split(" ")[0]
+            self.listFilterer.removeFilter(filterToRemove)
             self.icons["filtersDisplayListbox"].delete(filterIndex[0])
         self.applyFilters()
 
